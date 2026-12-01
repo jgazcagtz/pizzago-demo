@@ -1,0 +1,14 @@
+.mimosa/
+.playwright-cli/
+output/
+node_modules/
+.vercel
+.env
+.env.*
+!.env.example
+firebase-debug.log
+firestore-debug.log
+
+.build/
+__pycache__/
+*.pyc

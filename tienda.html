@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#FF6B35" id="theme-color-meta">
+    <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/assets/icons/favicon-16.png" sizes="16x16" type="image/png">
+    <link rel="icon" href="/assets/icons/favicon.ico" sizes="32x32">
+    <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <title>PizzaGo! — Pizza Premium · Pickup en minutos</title>
+    <meta name="description" content="Ordena la mejor pizza premium en línea: delivery a domicilio o pickup en minutos. Pizzas artesanales, combos, alitas y postres. Paga con PayPal o efectivo.">
+    <link rel="canonical" href="https://pizzago.online/tienda">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pizzago.online/tienda">
+    <meta property="og:title" content="PizzaGo! — Pizza Premium · Pickup en minutos">
+    <meta property="og:description" content="Pizzas artesanales, combos, alitas y postres. Delivery o pickup, pide online en minutos.">
+    <meta property="og:image" content="https://pizzago.online/assets/og/og-es.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="PizzaGo! System: el sistema completo para pizzerías — tienda online, delivery, panel en vivo, agente IA y pagos propios.">
+        <meta property="og:locale" content="es_ES">
+    <meta property="og:locale:alternate" content="en_US">
+        <meta property="og:locale:alternate" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="PizzaGo! — Pizza Premium · Pickup en minutos">
+    <meta property="twitter:description" content="Pizzas artesanales, combos, alitas y postres. Delivery o pickup, pide online en minutos.">
+    <meta name="twitter:image" content="https://pizzago.online/assets/og/og-es.jpg">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "PizzaGo! (demo)",
+      "description": "Tienda demo de PizzaGo: pizzería con pedidos online, delivery y pickup. Dirección y teléfono ficticios: contenido de demostración del software, no un restaurante real.",
+      "disambiguatingDescription": "Entidad de demostración del software PizzaGo! System; los datos de contacto son de ejemplo.",
+      "servesCuisine": "Pizza",
+      "priceRange": "$$",
+      "url": "https://pizzago.online/tienda",
+      "inLanguage": ["es", "en", "pt"],
+      "hasMenu": "https://pizzago.online/tienda",
+      "image": ["https://pizzago.online/assets/og/og-es.jpg", "https://pizzago.online/assets/logo.jpg"],
+      "telephone": "+52 55 1234 5678",
+      "address": { "@type": "PostalAddress", "streetAddress": "Av. Siempre Viva 742", "addressLocality": "Ciudad de México", "addressCountry": "MX" },
+      "geo": { "@type": "GeoCoordinates", "latitude": 19.4326, "longitude": -99.1332 },
+      "openingHoursSpecification": [
+        { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "12:00", "closes": "22:30" }
+      ]
+    }
+    </script>
+
+    <link rel="stylesheet" href="/assets/fontawesome.css">
+    <link rel="preload" href="/assets/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/fonts.css">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Firebase SDK: se carga bajo demanda desde core.js (PizzaGoCore.loadFirebaseCompat)
+         cuando la app inicializa — evita ~1 MB de scripts bloqueantes al pintar. -->
+</head>
+<body>
+    <!--static-menu:start-->
+<!-- Generado por tools/generate-a11y-static.mjs — no editar a mano. -->
+  <noscript>
+  <section id="static-menu" aria-label="Menú PizzaGo (versión estática)">
+    <h2>Menú PizzaGo! — pizzería demo (pickup y delivery)</h2>
+    <p>PizzaGo! es el software de pedidos para pizzerías. Esta tienda de demostración muestra el menú de ejemplo; los precios están en pesos mexicanos (MXN). Con JavaScript activo puedes pedir en línea; sin JavaScript, este es el catálogo estático.</p>
+    <section>
+      <h3>Combos</h3>
+      <article>
+        <h3>Combo Individual — popular</h3>
+        <p>Pizza chica de 1 ingrediente + refresco 600 ml. El almuerzo perfecto.</p>
+        <p><small>EN: Solo Combo · PT: Combo Individual</small></p>
+        <p><b>199 MXN</b></p>
+      </article>
+      <article>
+        <h3>Combo Pareja</h3>
+        <p>Pizza mediana de 2 ingredientes + pan de ajo + 2 refrescos 600 ml.</p>
+        <p><small>EN: Date Night Combo · PT: Combo Casal</small></p>
+        <p><b>359 MXN</b></p>
+      </article>
+      <article>
+        <h3>Combo Familiar — oferta</h3>
+        <p>Pizza grande 3 ingredientes + alitas BBQ + pan de ajo + 3 refrescos. −15% hoy.</p>
+        <p><small>EN: Family Combo · PT: Combo Família</small></p>
+        <p><b>549 MXN</b></p>
+      </article>
+      <article>
+        <h3>2×1 en Pizzas Grandes — oferta</h3>
+        <p>Dos pizzas grandes de hasta 3 ingredientes cada una. Solo martes y jueves.</p>
+        <p><small>EN: 2×1 Large Pizzas · PT: 2×1 em Pizzas Grandes</small></p>
+        <p><b>478 MXN</b></p>
+      </article>
+    </section>
+    <section>
+      <h3>Pizzas</h3>
+      <article>
+        <h3>Pepperoni Clásica — popular</h3>
+        <p>Pepperoni artesanal, salsa de tomate de la casa y doble queso mozzarella fundido.</p>
+        <p><small>EN: Classic Pepperoni · PT: Pepperoni Clássica</small></p>
+        <p><b>Desde 159 MXN (Chica 25cm $159, Mediana 30cm $199, Grande 40cm $239)</b></p>
+      </article>
+      <article>
+        <h3>Hawaiana</h3>
+        <p>Jamón dulce, piña asada, salsa de tomate y un toque de miel sobre mozzarella.</p>
+        <p><small>EN: Hawaiian · PT: Havaiana</small></p>
+        <p><b>Desde 159 MXN (Chica 25cm $159, Mediana 30cm $199, Grande 40cm $239)</b></p>
+      </article>
+      <article>
+        <h3>Margarita — veggie</h3>
+        <p>La original napolitana: tomate San Marzano, mozzarella fresca y albahaca.</p>
+        <p><small>EN: Margherita · PT: Margherita</small></p>
+        <p><b>Desde 159 MXN (Chica 25cm $159, Mediana 30cm $199, Grande 40cm $239)</b></p>
+      </article>
+      <article>
+        <h3>Doble Queso</h3>
+        <p>Mozzarella, cheddar madurado, parmesano y salsa de tomate con orégano fresco.</p>
+        <p><small>EN: Double Cheese · PT: Queijo Duplo</small></p>
+        <p><b>Desde 159 MXN (Chica 25cm $159, Mediana 30cm $199, Grande 40cm $239)</b></p>
+      </article>
+      <article>
+        <h3>Mexicana</h3>
+        <p>Chorizo, jalapeño asado, cebolla morada, cilantro y queso Oaxaca. Con todo el sabor.</p>
+        <p><small>EN: Mexican · PT: Mexicana</small></p>
+        <p><b>Desde 159 MXN (Chica 25cm $159, Mediana 30cm $199, Grande 40cm $239)</b></p>
+      </article>
+      <article>
+        <h3>Vegetariana — veggie</h3>
+        <p>Champiñones, pimiento, cebolla, aceitunas negras, elote y jitomate sobre albahaca.</p>
+        <p><small>EN: Veggie · PT: Vegetariana</small></p>
+        <p><b>Desde 159 MXN (Chica 25cm $159, Mediana 30cm $199, Grande 40cm $239)</b></p>
+      </article>
+      <article>
+        <h3>Cuatro Quesos</h3>
+        <p>Mozzarella, gorgonzola, parmesano y provolone con un toque de miel de trufa.</p>
+        <p><small>EN: Four Cheeses · PT: Quatro Queijos</small></p>
+        <p><b>Desde 159 MXN (Chica 25cm $159, Mediana 30cm $199, Grande 40cm $239)</b></p>
+      </article>
+      <article>
+        <h3>Arma tu Pizza — nuevo</h3>
+        <p>Tú eres el chef: elige masa, salsa y todos tus ingredientes favoritos.</p>
+        <p><small>EN: Build your Own · PT: Monte sua Pizza</small></p>
+        <p><b>Desde 159 MXN (Chica 25cm $159, Mediana 30cm $199, Grande 40cm $239)</b></p>
+      </article>
+    </section>
+    <section>
+      <h3>Premium</h3>
+      <article>
+        <h3>BBQ Chicken — popular</h3>
+        <p>Pollo a la parrilla, salsa BBQ ahumada, cebolla morada, tocino y queso ahumado.</p>
+        <p><small>EN: BBQ Chicken · PT: Frango BBQ</small></p>
+        <p><b>Desde 189 MXN (Chica 25cm $189, Mediana 30cm $229, Grande 40cm $269)</b></p>
+      </article>
+      <article>
+        <h3>Carnes Suprema</h3>
+        <p>Pepperoni, salchicha italiana, jamón, tocino y carne molida sazonada. Para valientes.</p>
+        <p><small>EN: Meat Supreme · PT: Carnes Suprema</small></p>
+        <p><b>Desde 189 MXN (Chica 25cm $189, Mediana 30cm $229, Grande 40cm $269)</b></p>
+      </article>
+      <article>
+        <h3>Diavola</h3>
+        <p>Salame picante, chile de árbol, miel y queso provolone. Pica en serio.</p>
+        <p><small>EN: Diavola · PT: Diavola</small></p>
+        <p><b>Desde 189 MXN (Chica 25cm $189, Mediana 30cm $229, Grande 40cm $269)</b></p>
+      </article>
+      <article>
+        <h3>Capricciosa — nuevo</h3>
+        <p>Jamón serrano, champiñones frescos, alcachofas y aceitunas Kalamata al estilo romano.</p>
+        <p><small>EN: Capricciosa · PT: Capricciosa</small></p>
+        <p><b>Desde 189 MXN (Chica 25cm $189, Mediana 30cm $229, Grande 40cm $269)</b></p>
+      </article>
+      <article>
+        <h3>Quattro Stagioni — nuevo</h3>
+        <p>Cuatro estaciones en una pizza: prosciutto, champiñones, alcachofa y aceitunas.</p>
+        <p><small>EN: Quattro Stagioni · PT: Quattro Stagioni</small></p>
+        <p><b>Desde 189 MXN (Chica 25cm $189, Mediana 30cm $229, Grande 40cm $269)</b></p>
+      </article>
+    </section>
+    <section>
+      <h3>Acompañamientos</h3>
+      <article>
+        <h3>Pan de Ajo — popular</h3>
+        <p>Pan artesanal con mantequilla de ajo y perejil, horneado crispy. 8 rebanadas.</p>
+        <p><small>EN: Garlic Bread · PT: Pão de Alho</small></p>
+        <p><b>79 MXN</b></p>
+      </article>
+      <article>
+        <h3>Cheesy Sticks</h3>
+        <p>Palitos rellenos de mozzarella y cheddar con dip marinara. 10 piezas.</p>
+        <p><small>EN: Cheesy Sticks · PT: Cheesy Sticks</small></p>
+        <p><b>99 MXN</b></p>
+      </article>
+      <article>
+        <h3>Alitas BBQ (8 pzs)</h3>
+        <p>Alitas jugosas glaseadas con BBQ ahumada y ajonjolí tostado.</p>
+        <p><small>EN: BBQ Wings (8 pcs) · PT: Asas BBQ (8 un)</small></p>
+        <p><b>139 MXN</b></p>
+      </article>
+      <article>
+        <h3>Alitas Buffalo (8 pzs)</h3>
+        <p>Alitas con salsa Buffalo clásica, crema de queso azul y apio. Pican rico.</p>
+        <p><small>EN: Buffalo Wings (8 pcs) · PT: Asas Buffalo (8 un)</small></p>
+        <p><b>139 MXN</b></p>
+      </article>
+      <article>
+        <h3>Papas Rústicas — nuevo</h3>
+        <p>Papas con piel, romero, parmesano y dip de chipotle artesanal.</p>
+        <p><small>EN: Rustic Fries · PT: Batatas Rústicas</small></p>
+        <p><b>89 MXN</b></p>
+      </article>
+      <article>
+        <h3>Dip Extra</h3>
+        <p>Elige tu dip favorito: marinara, ranch, chipotle o queso fundido.</p>
+        <p><small>EN: Extra Dip · PT: Molho Extra</small></p>
+        <p><b>19 MXN</b></p>
+      </article>
+    </section>
+    <section>
+      <h3>Bebidas</h3>
+      <article>
+        <h3>Coca-Cola 600 ml</h3>
+        <p>Bien fría, recién salida del hielo.</p>
+        <p><small>EN: Coca-Cola 600 ml · PT: Coca-Cola 600 ml</small></p>
+        <p><b>35 MXN</b></p>
+      </article>
+      <article>
+        <h3>Agua Mineral 600 ml</h3>
+        <p>Agua mineral natural con gas.</p>
+        <p><small>EN: Sparkling Water 600 ml · PT: Água com Gás 600 ml</small></p>
+        <p><b>25 MXN</b></p>
+      </article>
+      <article>
+        <h3>Limonada de la Casa — nuevo</h3>
+        <p>Limón fresco, hierbabuena y un toque de jengibre. Hecha al momento.</p>
+        <p><small>EN: House Lemonade · PT: Limonada da Casa</small></p>
+        <p><b>45 MXN</b></p>
+      </article>
+      <article>
+        <h3>Té Helado de Durazno</h3>
+        <p>Té negro frío con durazno natural, sin exceso de azúcar.</p>
+        <p><small>EN: Peach Iced Tea · PT: Chá Gelado de Pêssego</small></p>
+        <p><b>39 MXN</b></p>
+      </article>
+    </section>
+    <section>
+      <h3>Postres</h3>
+      <article>
+        <h3>Churros con Cajeta — popular</h3>
+        <p>Recién fritos, azúcar y canela, con cajeta para bañar. 6 piezas.</p>
+        <p><small>EN: Churros with Cajeta · PT: Churros com Doce de Leite</small></p>
+        <p><b>69 MXN</b></p>
+      </article>
+      <article>
+        <h3>Volcán de Chocolate</h3>
+        <p>Centro líquido de chocolate belga con helado de vainilla. Sale humeante.</p>
+        <p><small>EN: Chocolate Lava Cake · PT: Vulcão de Chocolate</small></p>
+        <p><b>89 MXN</b></p>
+      </article>
+      <article>
+        <h3>Brownie Nuez</h3>
+        <p>Brownie denso de chocolate 70% con nuez caramelizada.</p>
+        <p><small>EN: Walnut Brownie · PT: Brownie com Nozes</small></p>
+        <p><b>75 MXN</b></p>
+      </article>
+      <article>
+        <h3>Gelato Artesanal — nuevo</h3>
+        <p>Hecho diario: vainilla de Veracruz, chocolate oscuro o fresa.</p>
+        <p><small>EN: Artisan Gelato · PT: Gelato Artesanal</small></p>
+        <p><b>59 MXN</b></p>
+      </article>
+      <article>
+        <h3>Pastel de Tres Leches</h3>
+        <p>Esponjoso, bañado en tres leches con crema y canela. Porción generosa.</p>
+        <p><small>EN: Tres Leches Cake · PT: Bolo de Três Leites</small></p>
+        <p><b>65 MXN</b></p>
+      </article>
+    </section>
+    <h2>Sucursales</h2>
+    <p>Demo Centro — Av. Siempre Viva 742, Centro · Lun–Dom 12:00–22:30 · delivery 35 MXN (mínimo 200 MXN)</p>
+    <p>Demo Norte — Plaza Norte Local 14, Av. Norte 45 · Lun–Dom 13:00–23:00 · delivery 45 MXN (mínimo 250 MXN)</p>
+  </section>
+  </noscript>
+  <!--static-menu:end-->
+    <!-- ===== Preloader ===== -->
+    <div id="preloader" aria-hidden="true">
+        <img src="assets/logo.webp" alt="" class="preloader-logo">
+        <div class="preloader-brand">PizzaGo<span>!</span></div>
+        <div class="preloader-bar"><i></i></div>
+    </div>
+
+    <!-- ===== Top bar ===== -->
+    <header class="topbar" id="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="#top" aria-label="PizzaGo inicio">
+                <span class="brand-badge"><img src="assets/logo.webp" alt="PizzaGo" data-brand-logo></span>
+                <span class="brand-name" data-brand-name>PizzaGo<b>!</b></span>
+            </a>
+
+            <button class="pickup-pill" id="pickup-pill" type="button" title="Cambiar sucursal">
+                <i class="fa-solid fa-location-dot"></i>
+                <span class="pickup-pill-txt"><b data-i18n="pickupMode">Pickup en tienda</b>
+                <small data-i18n="pickupTime">Listo en 15–25 min · sin cargo</small></span>
+                <i class="fa-solid fa-chevron-down pill-chev"></i>
+            </button>
+
+            <div class="topbar-actions">
+                <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar tema">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="icon-btn lang-btn" id="lang-toggle" type="button" aria-label="Switch language">EN</button>
+                <button class="icon-btn" id="orders-button" type="button" aria-label="Mis pedidos" style="display:none;">
+                    <i class="fa-solid fa-receipt"></i>
+                </button>
+                <button class="btn btn-primary btn-sm" id="auth-button" type="button">
+                    <i class="fa-solid fa-user"></i><span data-i18n="login">Entrar</span>
+                </button>
+                <div id="user-info" class="user-chip" style="display:none;" role="button" tabindex="0">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <span id="user-name">Usuario</span>
+                </div>
+                <button class="cart-btn" id="cart-icon" type="button" aria-label="Ver carrito">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- ===== Hero: search + promos ===== -->
+        <section class="hero">
+            <div class="hero-inner">
+                <h1 class="hero-title"><span data-i18n="heroTop">Sabor artesanal,</span><br><em data-i18n="heroEm">listo en minutos</em></h1>
+                <div class="search-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="search-input" data-i18n-ph="searchPh" placeholder="Busca pepperoni, alitas, postres…" autocomplete="off">
+                    <button class="search-clear" id="search-clear" type="button" aria-label="Limpiar" hidden><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="hero-badges">
+                    <span class="hero-badge"><i class="fa-solid fa-bolt"></i><span data-i18n="badgeFast">15 min</span></span>
+                    <span class="hero-badge"><i class="fa-solid fa-store"></i><span data-i18n="badgeRated">Pickup</span></span>
+                    <span class="hero-badge"><i class="fa-solid fa-shield-halved"></i><span data-i18n="badgePay">PayPal · Efectivo</span></span>
+                </div>
+            </div>
+            <div class="promo-track" id="promo-track"><!-- promos via JS --></div>
+        </section>
+
+        <!-- ===== Category chips (sticky) ===== -->
+        <nav class="cat-nav" id="cat-nav" aria-label="Categorías del menú">
+            <div class="cat-track" id="cat-track"><!-- chips via JS --></div>
+        </nav>
+
+        <!-- ===== Menu ===== -->
+        <div class="menu-layout">
+            <aside class="cat-rail" id="cat-rail" aria-label="Categorías"><!-- rail via JS --></aside>
+            <div class="menu-content" id="menu-content">
+                <!-- Favoritos -->
+                <section class="menu-section" id="section-favorites">
+                    <header class="section-head">
+                        <h2><span class="h2-ic" data-icon="flame"></span> <span data-i18n="favTitle">Los favoritos</span></h2>
+                        <p data-i18n="favSub">Lo que todos piden una y otra vez</p>
+                    </header>
+                    <div class="fav-track" id="fav-track"><!-- fav cards via JS --></div>
+                </section>
+                <!-- Categorías via JS -->
+                <!-- search empty state -->
+                <div class="empty-state" id="search-empty" hidden>
+                    <span class="empty-ic" data-icon="search"></span>
+                    <h3 data-i18n="noResults">No encontramos eso…</h3>
+                    <p data-i18n="noResultsSub">Prueba con “pepperoni”, “alitas” o “postre”.</p>
+                    <button class="btn btn-primary" id="search-reset" type="button" data-i18n="seeAll">Ver todo el menú</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+            <div class="footer-grid">
+            <div>
+                <div class="brand-name footer-brand" data-brand-name>PizzaGo<b>!</b></div>
+                <p class="footer-note" data-i18n="footerNote">Pizza artesanal hecha al momento. Solo pickup: calientita, sin esperas.</p>
+            </div>
+            <div>
+                <h4 data-i18n="footerHours">Horario</h4>
+                <p id="footer-hours">Lun–Jue 12:00–22:00 · Vie–Dom 12:00–23:00</p>
+            </div>
+            <div>
+                <h4 data-i18n="footerContact">Contacto</h4>
+                <p><i class="fa-solid fa-location-dot"></i> <span id="footer-address">Av. Siempre Viva 742</span></p>
+                <p><i class="fa-brands fa-whatsapp"></i> <span id="footer-whatsapp">+52 1 55 1234 5678</span></p>
+            </div>
+        </div>
+        <div class="footer-bottom">© <span id="year"></span> PizzaGo! · <span data-i18n="footerMade">Hecho con pasión y mucha mozzarella</span></div>
+    </footer>
+
+    <!-- ===== Overlay ===== -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ===== Mobile bottom nav ===== -->
+    <nav class="bottom-nav" aria-label="Navegación">
+        <a href="#top" class="nav-item active" data-nav="home"><i class="fa-solid fa-house"></i><span data-i18n="navHome">Inicio</span></a>
+        <a href="#section-combos" class="nav-item" data-nav="menu"><i class="fa-solid fa-pizza-slice"></i><span data-i18n="navMenu">Menú</span></a>
+        <a href="#" class="nav-item" id="nav-orders"><i class="fa-solid fa-receipt"></i><span data-i18n="navOrders">Pedidos</span></a>
+        <a href="#" class="nav-item" id="nav-profile"><i class="fa-solid fa-user"></i><span data-i18n="navProfile">Perfil</span></a>
+    </nav>
+
+    <!-- ===== Floating cart bar ===== -->
+    <button class="float-cart" id="float-cart" type="button" aria-hidden="true" tabindex="-1">
+        <span class="float-cart-count" id="float-cart-count">0</span>
+        <span class="float-cart-label" data-i18n="viewCart">Ver carrito</span>
+        <span class="float-cart-sep">·</span>
+        <span class="float-cart-total" id="float-cart-total">$0</span>
+        <i class="fa-solid fa-arrow-right"></i>
+    </button>
+
+    <!-- ===== Branch picker sheet ===== -->
+    <div class="sheet-overlay" id="branch-sheet" role="dialog" aria-modal="true" aria-label="Sucursales">
+        <div class="sheet">
+            <button class="sheet-close" id="close-branch-sheet" type="button" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            <div class="sheet-body" style="padding-top:26px;">
+                <h3 style="font-size:1.25rem;font-weight:800;letter-spacing:-.02em;margin-bottom:4px;" data-i18n="branchTitle">¿Dónde recoges?</h3>
+                <p class="muted" style="font-size:.86rem;margin-bottom:16px;" data-i18n="branchSub">Elige la sucursal más cercana. Tu pedido se prepara ahí.</p>
+                <div id="branch-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Item detail sheet ===== -->
+    <div class="sheet-overlay" id="item-sheet" role="dialog" aria-modal="true" aria-label="Detalle de producto">
+        <div class="sheet" id="sheet-panel">
+            <button class="sheet-close" id="sheet-close" type="button" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            <div class="sheet-media" id="sheet-media"><!-- media via JS --></div>
+            <div class="sheet-body" id="sheet-body"><!-- detail via JS --></div>
+            <div class="sheet-foot" id="sheet-foot"><!-- qty + add via JS --></div>
+        </div>
+    </div>
+
+    <!-- ===== Cart drawer ===== -->
+    <aside class="cart-drawer" id="cart-sidebar" role="dialog" aria-label="Carrito">
+        <header class="cart-head">
+            <h3><i class="fa-solid fa-basket-shopping"></i> <span data-i18n="yourCart">Tu carrito</span></h3>
+            <button class="icon-btn" id="close-cart" type="button" aria-label="Cerrar carrito"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        <div class="cart-scroll" id="cart-items-wrap">
+            <div class="cart-empty" id="empty-cart">
+                <span class="empty-ic" data-icon="bag"></span>
+                <h3 data-i18n="cartEmptyTitle">Tu carrito está vacío</h3>
+                <p data-i18n="cartEmptySub">Una pizza te está esperando en el menú.</p>
+                <button class="btn btn-primary" id="empty-cart-cta" type="button" data-i18n="cartEmptyCta">Explorar el menú</button>
+            </div>
+            <div id="cart-items"><!-- items via JS --></div>
+            <div id="cart-upsell"><!-- upsell via JS --></div>
+        </div>
+        <footer class="cart-foot" id="cart-foot">
+            <div class="totals">
+                <div class="total-row"><span data-i18n="subtotal">Subtotal</span><b id="cart-subtotal">$0</b></div>
+                <div class="total-row muted" id="cart-fee-row"><span id="cart-fee-label" data-i18n="pickupFee">Pickup en tienda</span><b id="cart-fee-value" data-i18n="free">$0 · Gratis</b></div>
+                <div class="total-row grand"><span data-i18n="total">Total</span><b id="cart-total">$0.00 MXN</b></div>
+            </div>
+            <button id="checkout-btn" class="btn btn-primary btn-lg btn-disabled" disabled>
+                <span data-i18n="checkout">Continuar al pago</span> <i class="fa-solid fa-lock"></i>
+            </button>
+        </footer>
+    </aside>
+
+    <!-- ===== Auth modal ===== -->
+    <div class="modal-overlay" id="auth-modal" role="dialog" aria-modal="true">
+        <div class="modal">
+            <div class="modal-head">
+                <h3 data-i18n="authTitle">Bienvenido a PizzaGo</h3>
+                <button class="icon-btn" id="close-auth" type="button" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div id="profile-view" style="display:none;" class="profile-view">
+                    <div class="user-avatar-large" id="profile-avatar">U</div>
+                    <h3 id="profile-name" style="margin:6px 0 2px;">Usuario</h3>
+                    <p id="profile-email" class="muted">email@example.com</p>
+                    <button onclick="openOrdersModal()" class="btn btn-secondary" style="width:100%;margin:18px 0 10px;">
+                        <i class="fa-solid fa-receipt"></i> <span data-i18n="myOrders">Mis pedidos</span>
+                    </button>
+                    <button id="modal-logout-btn" class="btn btn-dark" style="width:100%;">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> <span data-i18n="logout">Cerrar sesión</span>
+                    </button>
+                </div>
+
+                <div id="auth-forms-container">
+                    <div id="login-container">
+                        <form id="login-form" class="auth-form">
+                            <div class="form-group">
+                                <label data-i18n="email">Email</label>
+                                <input type="email" name="email" required placeholder="tu@email.com" autocomplete="username">
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="password">Contraseña</label>
+                                <input type="password" name="password" required placeholder="••••••••" autocomplete="current-password">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg" data-i18n="loginCta">Iniciar sesión</button>
+                        </form>
+                        <div class="auth-toggle"><span data-i18n="noAccount">¿No tienes cuenta?</span> <a id="show-signup" data-i18n="signupHere">Regístrate aquí</a></div>
+                    </div>
+
+                    <div id="signup-container" style="display:none;">
+                        <form id="signup-form" class="auth-form">
+                            <div class="form-group">
+                                <label data-i18n="name">Nombre</label>
+                                <input type="text" name="name" required placeholder="Tu nombre">
+                            </div>
+                            <div class="form-group">
+                                <label>WhatsApp</label>
+                                <input type="tel" name="phone" required placeholder="55 1234 5678" pattern="[+0-9 ()-]{8,25}" title="Mínimo 10 dígitos">
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="email">Email</label>
+                                <input type="email" name="email" required placeholder="tu@email.com" autocomplete="username">
+                            </div>
+                            <div class="form-group">
+                                <label data-i18n="password">Contraseña</label>
+                                <input type="password" name="password" required placeholder="••••••••" autocomplete="new-password">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg" data-i18n="signupCta">Crear cuenta</button>
+                            <p class="auth-note" style="font-size:.74rem;color:var(--muted);text-align:center;margin-top:8px;">
+                                <span data-i18n="gmailNote">Cuentas nuevas: regístrate con tu correo de Gmail.</span>
+                            </p>
+                        </form>
+                        <div class="auth-toggle"><span data-i18n="haveAccount">¿Ya tienes cuenta?</span> <a id="show-login" data-i18n="loginHere">Inicia sesión aquí</a></div>
+                    </div>
+
+                    <div class="divider"><span data-i18n="orContinue">o continúa con</span></div>
+                    <button id="google-login-btn" data-auth-provider="google.com" class="btn btn-google"><i class="fa-brands fa-google"></i> Google</button>
+                    <button class="btn btn-secondary" type="button" data-auth-provider="facebook.com">Facebook</button>
+                    <button class="btn btn-secondary" type="button" data-auth-provider="microsoft.com">Microsoft</button>
+                    <p id="oauth-status" role="status" aria-live="polite"></p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Orders modal ===== -->
+    <div class="modal-overlay" id="orders-modal" role="dialog" aria-modal="true">
+        <div class="modal">
+            <div class="modal-head">
+                <h3 data-i18n="myOrders">Mis pedidos</h3>
+                <button class="icon-btn" id="close-orders" type="button" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body"><div id="orders-list" class="orders-list"><div class="loading-inline"><div class="spinner"></div></div></div></div>
+        </div>
+    </div>
+
+    <!-- ===== Checkout modal ===== -->
+    <div class="modal-overlay" id="checkout-modal" role="dialog" aria-modal="true">
+        <div class="modal">
+            <div class="modal-head">
+                <h3 data-i18n="checkoutTitle">Finalizar pedido · Pickup</h3>
+                <button class="icon-btn" id="close-checkout" type="button" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div id="checkout-form">
+                    <div class="checkout-summary" id="checkout-summary"></div>
+                    <button id="checkout-branch" class="btn btn-secondary" type="button">Elegir sucursal</button>
+                    <div class="fulfill-toggle" role="group" aria-label="Pickup o delivery">
+                        <button type="button" id="mode-pickup" class="fulfill-btn"><i class="fa-solid fa-store"></i> <span data-i18n="modePickup">Recoger</span></button>
+                        <button type="button" id="mode-delivery" class="fulfill-btn"><i class="fa-solid fa-motorcycle"></i> <span data-i18n="modeDelivery">Domicilio</span></button>
+                    </div>
+                    <div class="form-group" id="delivery-address-group" hidden>
+                        <label for="delivery-address" data-i18n="deliveryAddress">Dirección de entrega</label>
+                        <textarea id="delivery-address" rows="2" data-i18n-ph="deliveryAddressPh" placeholder="Calle, número, colonia y referencias"></textarea>
+                    </div>
+                    <div class="form-group"><label for="phone" data-i18n="phone">Teléfono de contacto</label><input type="tel" id="phone" autocomplete="tel" required></div>
+                    <div class="coupon-row">
+                        <input type="text" id="coupon-input" data-i18n-ph="couponPh" placeholder="Código de descuento" autocomplete="off" maxlength="40">
+                        <button type="button" id="coupon-apply" class="btn btn-secondary" data-i18n="couponApply">Aplicar</button>
+                    </div>
+                    <p id="checkout-status" role="status" aria-live="polite"></p>
+                    <button id="checkout-refresh" class="btn btn-secondary" type="button">Verificar precios y pagos de nuevo</button>
+                    <div class="pay-cards" id="pay-cards"></div>
+                    <div id="paypal-button-container"></div>
+                    <div id="checkout-next"></div>
+                </div>
+                <div class="confirmation" id="confirmation" style="display:none;">
+                    <div class="confetti" id="confetti"></div>
+                    <svg class="check-anim" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-16"/></svg>
+                    <h2 data-i18n="orderDone">Pedido recibido</h2>
+                    <p data-i18n="orderDoneSub">Consulta el estado de tu pedido en Mis pedidos.</p>
+                    <p id="confirmation-branch" class="muted" style="display:none;font-size:.84rem;margin:-4px 0 8px;"></p>
+                    <div class="order-id" id="order-id">ORD-XXXXXX</div>
+                    <div id="confirmation-payment"></div>
+                    <button id="whatsapp-btn" class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="notifyWa">Notificar por WhatsApp</span></button>
+                    <button id="new-order" class="btn btn-secondary" style="margin-top:12px;"><i class="fa-solid fa-pizza-slice"></i> <span data-i18n="orderAgain">Hacer otro pedido</span></button>
+                </div>
+            </div>
+            <div class="modal-foot" id="checkout-footer">
+                <button id="back-to-cart" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> <span data-i18n="backToCart">Volver al carrito</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Phone update modal (mandatory) ===== -->
+    <div class="modal-overlay" id="phone-update-modal" style="z-index:10001;">
+        <div class="modal">
+            <div class="modal-head"><h3 data-i18n="updateData">Actualiza tus datos</h3></div>
+            <div class="modal-body">
+                <p class="muted" data-i18n="updateDataSub">Para notificarte sobre tus pedidos necesitamos tu WhatsApp o teléfono.</p>
+                <form id="update-phone-form">
+                    <div class="form-group">
+                        <label>WhatsApp</label>
+                        <input type="tel" id="update-phone-input" required placeholder="55 1234 5678" pattern="[+0-9 ()-]{8,25}" title="Mínimo 10 dígitos">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg" style="width:100%;margin-top:14px;" data-i18n="saveContinue">Guardar y continuar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Toasts ===== -->
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+
+    <!-- ===== Agente IA (tiendas multi-tenant) ===== -->
+    <button class="ai-fab" id="ai-fab" type="button" style="display:none" aria-label="Ordena con IA">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span data-ai-fab-label>Ordena con IA</span>
+    </button>
+
+    <div class="ai-drawer" id="ai-drawer" role="dialog" aria-modal="true" aria-label="Chat">
+        <div class="ai-head">
+            <span class="ai-avatar" id="ai-drawer-avatar">AI</span>
+            <div class="ai-head-info">
+                <b id="ai-drawer-name">Asistente</b>
+                <small>IA · AI</small>
+            </div>
+            <button class="ai-close" id="ai-close" type="button" aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="ai-log" id="ai-log" role="log" aria-live="polite"></div>
+        <div class="ai-cart" id="ai-cart" style="display:none">
+            <ul id="ai-cart-list"></ul>
+            <div class="ai-cart-total-row"><span>Total</span><b id="ai-cart-total">$0</b></div>
+            <button class="ai-confirm" id="ai-confirm-btn" type="button" style="display:none">
+                <i class="fa-solid fa-check"></i> Confirmar pedido
+            </button>
+        </div>
+        <form class="ai-input-row" id="ai-form">
+            <input id="ai-input" placeholder="Escribe tu pedido…" autocomplete="off">
+            <button type="submit" aria-label="Enviar"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </div>
+
+    <!-- ===== Puerta de tienda (prueba vencida / suspendida) ===== -->
+    <div class="tenant-gate" id="tenant-gate">
+        <div class="tenant-gate-card">
+            <img src="assets/logo.webp" alt="" data-brand-logo>
+            <h2 id="gate-title">Pedidos en pausa</h2>
+            <p id="gate-msg">Esta tienda no está recibiendo pedidos por el momento.</p>
+            <a href="/" class="btn btn-secondary">PizzaGo</a>
+        </div>
+    </div>
+
+    <!-- Data + logic -->
+    <script src="core.js" defer></script>
+    <script src="config.js" defer></script>
+    <script src="icons.js" defer></script>
+    <script src="menu-data.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="chat.js" defer></script>
+<script src="analytics.js" defer></script>
+</body>
+</html>

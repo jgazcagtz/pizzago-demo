@@ -1,0 +1,53 @@
+# PizzaGo! System
+
+> PizzaGo! System es el software completo para pizzerías: tienda online con tu marca (delivery y pickup), panel de administración en tiempo real, agente IA que toma pedidos por chat y Telegram, y pagos con tus propias cuentas de PayPal, Stripe y Mercado Pago. Vanilla JS + Firebase + Vercel, sin frameworks. The complete pizza ordering system. O sistema completo para pizzarias.
+
+PizzaGo! System es una plataforma SaaS y una licencia de código para restaurantes de pizza y comida rápida. Operadores: dueños de pizzerías y agencias en México, LATAM, Estados Unidos y Brasil. Idiomas del producto: español, inglés y portugués.
+
+## Producto
+
+- [Landing en español](https://pizzago.online/): producto, precios y compra.
+- [English landing](https://pizzago.online/index_en): product, pricing and checkout.
+- [Landing em português](https://pizzago.online/index_pt): produto, preços e compra.
+- [Demo de la tienda](https://pizzago.online/tienda): tienda de ejemplo con menú, carrito, delivery y agente IA.
+- [Centro de ayuda](https://pizzago.online/kb): guías trilingües de configuración, pagos, cupones y pedidos.
+- [Blog](https://pizzago.online/blog): guías de ventas y marketing para pizzerías (ES).
+- [Blog EN](https://pizzago.online/blog/en): pizzeria sales and marketing guides (English).
+- [Blog PT](https://pizzago.online/blog/pt): guias de vendas e marketing para pizzarias (português).
+- [Feed RSS del blog](https://pizzago.online/feed.xml): los 9 artículos con etiqueta de idioma por elemento.
+
+## Blog — español
+
+- [Agente IA de pedidos: WhatsApp y Telegram para pizzerías](https://pizzago.online/blog/pedidos-con-agente-ia-whatsapp-telegram): chat 24/7, bot de Telegram, reglas de seguridad y configuración paso a paso.
+- [Vender pizza online sin comisiones](https://pizzago.online/blog/vender-pizza-online-sin-comisiones): pedidos directos frente a apps de delivery, con ejemplo de números.
+- [Tienda online para pizzería con marca propia](https://pizzago.online/blog/tienda-online-marca-propia-pizzeria): dominio, colores, logo y menú trilingüe con config.js y Vercel.
+
+## Blog — English
+
+- [AI Order Agent for Pizzerias: Chat & Telegram](https://pizzago.online/blog/ai-order-agent-whatsapp-telegram): 24/7 store chat, Telegram bot, guardrails and step-by-step setup.
+- [Sell Pizza Online With Zero Commissions](https://pizzago.online/blog/sell-pizza-online-zero-commissions): direct orders vs delivery apps, with a worked pricing example.
+- [Branded Online Store for Your Pizzeria](https://pizzago.online/blog/branded-online-store-pizzeria): your domain, colors and logo with config.js and Vercel.
+
+## Blog — português
+
+- [Agente de IA para pizzaria: chat e Telegram](https://pizzago.online/blog/agente-ia-pedidos-whatsapp-telegram): chat 24/7, bot de Telegram, regras de segurança e configuração.
+- [Vender pizza online sem comissões](https://pizzago.online/blog/vender-pizza-online-sem-comissoes): pedidos diretos versus apps de delivery, com exemplo de números.
+- [Loja online para pizzaria com marca própria](https://pizzago.online/blog/loja-online-marca-propia-pizzaria): domínio, cores e logo com config.js e Vercel.
+
+## Precios (USD)
+
+- Tu Tienda: 30 días gratis; después $49 USD/mes o $490 USD/año (activación por código, sin renovación automática).
+- Licencia de Código: $699 USD pago único, auto-hospedado.
+- Agencia / Reseller: $1,900 USD pago único, reventa ilimitada.
+- PizzaGo no cobra comisión por venta; cada proveedor de pagos cobra su tarifa normal.
+
+## Contacto
+
+- Email comercial: agent@pizzago.online
+- Panel del cliente: https://app.pizzago.online
+- Privacidad: https://pizzago.online/privacy
+- Índice completo para LLMs: https://pizzago.online/llms-full.txt
+
+## English summary
+
+PizzaGo! System is complete software for pizzerias: a branded online storefront (pickup and delivery), a real-time admin dashboard, an AI agent that takes orders over store chat and Telegram, and payments settled into the restaurant's own PayPal, Stripe and Mercado Pago accounts. Vanilla JS + Firebase + Vercel, no frameworks. It is sold as a SaaS subscription (30-day free trial, then $49/month or $490/year, activated by code) and as a one-time $699 self-hosted source-code license; PizzaGo charges no per-sale commission. Public pages: three landing pages (ES/EN/PT), a live demo store, a trilingual help center, nine blog articles and a privacy notice — all listed above.

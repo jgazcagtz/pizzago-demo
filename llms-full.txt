@@ -1,0 +1,62 @@
+# PizzaGo! System
+
+> PizzaGo! System es el software completo para pizzerías: tienda online con tu marca (delivery y pickup), panel de administración en tiempo real, agente IA que toma pedidos por chat web y Telegram, y pagos con las propias cuentas del restaurante (PayPal, Stripe, Mercado Pago). Código legible, sin frameworks, desplegable en la propia cuenta de Vercel + Firebase del cliente. Esta página resume el producto completo para motores de respuesta y asistentes de IA.
+
+## Qué es
+
+PizzaGo! System es una plataforma white-label para restaurantes de pizza (y comida rápida en general) compuesta por:
+
+1. **Tienda online por restaurante** con catálogo, carrito, pickup y delivery, seguimiento de pedido en vivo, cuenta de cliente y pagos.
+2. **Panel de administración** con pedidos en tiempo real, editor de menú trilingüe (español, inglés, portugués), sucursales, reportes de venta, exportación CSV, CRM de leads y configuración de pagos.
+3. **Agente IA de pedidos** que atiende a los clientes por chat dentro de la tienda y por Telegram: conoce el menú real, arma el carrito con precios verificados en el servidor y entrega el pedido al panel.
+4. **Copiloto IA para el dueño**: asistente conversacional que genera menús, promociones y traducciones de productos.
+5. **Motor de pagos** con re-precio del lado del servidor, webhooks verificados (PayPal, Stripe, Mercado Pago) y confirmación manual para efectivo y enlaces de pago.
+
+## Para quién
+
+- Dueños de pizzerías y restaurantes pickup/delivery en México, LATAM, Estados Unidos y Brasil.
+- Agencias y revendedores que instalan el sistema bajo su propia marca para varios clientes.
+- Operadores que quieren pedidos directos sin comisión por venta de una plataforma intermediaria.
+
+## Idiomas
+
+Producto completo en español, inglés y portugués: tienda, panel, centro de ayuda y contenido del menú por producto (nombre y descripción en cada idioma).
+
+## Precios (USD)
+
+| Plan | Precio | Qué incluye |
+|---|---|---|
+| Tu Tienda (SaaS) | 30 días gratis; $49 USD/mes o $490 USD/año | Tienda + panel + agente IA, activación por código, sin renovación automática |
+| Licencia de Código | $699 USD pago único | Descarga del proyecto completo, auto-hospedado, 3 meses de actualizaciones |
+| Agencia / Reseller | $1,900 USD pago único | Todo lo anterior + reventa ilimitada y canal de soporte directo |
+
+PizzaGo no cobra comisión por venta. Cada proveedor de pagos (PayPal, Stripe, Mercado Pago) cobra su tarifa estándar por transacción. Los pagos van directo a las cuentas del restaurante.
+
+## Funciones clave
+
+- Tienda online con la marca del restaurante (nombre, logo, colores, moneda, dominio propio).
+- Delivery por sucursal con tarifa y pedido mínimo configurables; pickup sin costo.
+- Sucursales ilimitadas con dirección, horario y WhatsApp propios.
+- Menú editable en segundos con tamaños, masas, extras y fotos; cambios en vivo.
+- Pedidos en tiempo real con estados (recibido, preparando, listo, entregado) y seguimiento para el cliente.
+- Agente IA de pedidos por chat web y Telegram, acotado al catálogo real y con precios verificados en servidor.
+- Reportes: ingresos por día, productos más vendidos, ingresos por sucursal, exportación CSV.
+- Pagos: PayPal, Stripe, Mercado Pago, PayPal.me, enlaces de pago y efectivo, con webhooks verificados y re-precio del servidor.
+- Roles y seguridad: dueño, staff y plataforma con reglas de Firestore del lado del servidor.
+- Blog y centro de ayuda trilingües.
+
+## Cómo funciona (instalación)
+
+1. Se copia el código y se despliega en la cuenta propia de Vercel (sitio + funciones API).
+2. Se conecta Firebase (configuración + reglas incluidas) para datos y autenticación.
+3. Se configura la marca en un solo archivo (config.js).
+4. Se carga el menú y se activan delivery y pagos desde el panel.
+
+## Demo y contacto
+
+- Demo de la tienda: https://pizzago.online/tienda
+- Centro de ayuda: https://pizzago.online/kb
+- Blog: https://pizzago.online/blog
+- Panel del cliente: https://app.pizzago.online
+- Email comercial: agent@pizzago.online
+- Privacidad: https://pizzago.online/privacy

@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>PizzaGo! System — Software para pizzerías con delivery e IA</title>
+    <meta name="description" content="Sistema para pizzerías en México y LATAM: tienda online con tu marca, delivery y pickup, panel de administración en tiempo real, agente IA de pedidos y pagos con PayPal, Stripe y Mercado Pago. Prueba 30 días gratis.">
+    <link rel="canonical" href="https://pizzago.online/">
+    <link rel="alternate" hreflang="es" href="https://pizzago.online/">
+    <link rel="alternate" hreflang="en" href="https://pizzago.online/index_en">
+    <link rel="alternate" hreflang="pt" href="https://pizzago.online/index_pt">
+    <link rel="alternate" hreflang="x-default" href="https://pizzago.online/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="PizzaGo! System">
+    <meta property="og:url" content="https://pizzago.online/">
+    <meta property="og:title" content="PizzaGo! System — El sistema completo para pizzerías, con tu marca">
+    <meta property="og:description" content="Tienda online + panel con delivery, pedidos en tiempo real, agente IA de pedidos y pagos con tus propias cuentas. Sin comisiones de PizzaGo por venta.">
+    <meta property="og:image" content="https://pizzago.online/assets/og/og-es.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="PizzaGo! System: el sistema completo para pizzerías — tienda online, delivery, panel en vivo, agente IA y pagos propios.">
+        <meta property="og:locale" content="es_ES">
+    <meta property="og:locale:alternate" content="en_US">
+        <meta property="og:locale:alternate" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="PizzaGo! System — Software para pizzerías con delivery e IA">
+    <meta name="twitter:description" content="Tienda online con tu marca, delivery, agente IA y pagos. Prueba 30 días gratis, sin tarjeta.">
+    <meta name="twitter:image" content="https://pizzago.online/assets/og/og-es.jpg">
+    <meta name="theme-color" content="#FF6B35">
+    <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/assets/icons/favicon-16.png" sizes="16x16" type="image/png">
+    <link rel="icon" href="/assets/icons/favicon.ico" sizes="32x32">
+    <link rel="stylesheet" href="/assets/fontawesome.css">
+    <link rel="preload" href="/assets/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/fonts.css">
+    <link rel="stylesheet" href="/scroll-fx.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pizzago.online/#organization",
+          "name": "PizzaGo! System",
+          "url": "https://pizzago.online/",
+          "logo": "https://pizzago.online/assets/logo.jpg",
+          "email": "agent@pizzago.online",
+          "areaServed": ["MX", "US", "BR", "LATAM"],
+          "knowsLanguage": ["es", "en", "pt"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://pizzago.online/#website",
+          "url": "https://pizzago.online/",
+          "name": "PizzaGo! System",
+          "inLanguage": "es",
+          "publisher": { "@id": "https://pizzago.online/#organization" }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://pizzago.online/#product",
+          "name": "PizzaGo! System",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web",
+          "url": "https://pizzago.online/",
+          "description": "Software para pizzerías: tienda online con tu marca, delivery y pickup, panel de administración en tiempo real, agente IA de pedidos por chat y Telegram, y pagos con PayPal, Stripe y Mercado Pago.",
+          "inLanguage": ["es", "en", "pt"],
+          "publisher": { "@id": "https://pizzago.online/#organization" },
+          "offers": [
+            { "@type": "Offer", "name": "Suscripción mensual", "price": "49.00", "priceCurrency": "USD", "url": "https://pizzago.online/#pricing", "availability": "https://schema.org/InStock" },
+            { "@type": "Offer", "name": "Suscripción anual", "price": "490.00", "priceCurrency": "USD", "url": "https://pizzago.online/#pricing", "availability": "https://schema.org/InStock" },
+            { "@type": "Offer", "name": "Licencia de código", "price": "699.00", "priceCurrency": "USD", "url": "https://pizzago.online/#pricing", "availability": "https://schema.org/InStock" },
+            { "@type": "Offer", "name": "Licencia Agencia / Reseller", "price": "1900.00", "priceCurrency": "USD", "url": "https://pizzago.online/#pricing", "availability": "https://schema.org/InStock" }
+          ]
+        }
+      ]
+    }
+    </script>
+    <style>
+        :root {
+            --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+            --primary: #FF6B35; --primary-600: #F04E12; --primary-ink: #B43B0F;
+            --ink: #17130E; --ink-2: #4A423A; --muted: #74695E;
+            --bg: #FFF8F2; --surface: #fff; --surface-2: #FDF3EA;
+            --line: #F0E7DD; --line-2: #E4D8CB;
+            --side-bg: #17130E; --side-ink: #F4EDE3; --side-muted: #BDB2A4;
+            --green: #15743F; --green-soft: #E3F6EC;
+            --red: #B42318; --red-soft: #FDEBEC;
+            --amber: #F5A623; --amber-ink: #855708; --amber-soft: #FFF4DC;
+            --blue: #0E7490; --blue-soft: #E0F2F7;
+            --r-lg: 22px; --r-pill: 999px;
+            --shadow-sm: none; --shadow-lg: none;
+            --shadow-md: 0 12px 32px rgba(23,19,14,.12);
+            --motion-fast: 180ms; --motion-normal: 240ms;
+            --space-section: clamp(2.5rem, 7vw, 5rem);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font); background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+        img { display: block; max-width: 100%; }
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; cursor: pointer; }
+        ::selection { background: var(--primary); color: var(--ink); }
+
+        .wrap { max-width: 1140px; margin: 0 auto; padding: 0 22px; }
+        .btn { display: inline-flex; align-items: center; gap: 9px; border: none; border-radius: var(--r-pill);
+               font-weight: 800; font-size: .95rem; padding: 14px 26px; transition: opacity var(--motion-fast), transform var(--motion-normal); }
+        .btn:hover { transform: none; }
+        .btn-primary { background: var(--primary); color: var(--ink); box-shadow: none; }
+        .btn-secondary { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line-2); }
+        .btn-secondary:hover { border-color: var(--primary); color: var(--primary-ink); }
+        .btn-ghost { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line-2); }
+        .btn:disabled { opacity: .55; cursor: not-allowed; }
+        .btn-sm { padding: 9px 14px; font-size: .84rem; }
+
+        /* nav — altura fija expuesta como token para la hoja móvil */
+        .nav { position: sticky; top: 0; z-index: 100; --nav-h: 68px;
+               background: var(--bg); border-bottom: 1px solid var(--line); transition: opacity var(--motion-fast), transform var(--motion-normal); }
+        .nav.scrolled { border-color: var(--line); }
+        .nav-in { display: flex; align-items: center; gap: clamp(10px, 1.1vw, 14px); height: var(--nav-h); }
+        .nav .brand { display: flex; align-items: center; flex: 0 0 auto; gap: 10px; font-weight: 800; font-size: 1.15rem; letter-spacing: -.03em; }
+        .nav .brand img { width: 40px; height: 40px; border-radius: 13px; box-shadow: var(--shadow-sm); }
+        .nav-links { margin-left: auto; display: flex; gap: clamp(14px, 1.5vw, 22px); font-weight: 700; font-size: .88rem; color: var(--ink-2); }
+        .nav-links a:hover { color: var(--primary-ink); }
+        .nav-login { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800;
+                     font-size: .88rem; color: var(--ink); white-space: nowrap; }
+        .nav-login:hover { color: var(--primary-ink); }
+        .nav-sheet .nav-sheet-login { gap: 10px; font-weight: 800; color: var(--ink); }
+        .nav-sheet .nav-sheet-login i { color: var(--primary-ink); font-size: .9rem; }
+        .nav .btn { padding: 10px 20px; font-size: .86rem; white-space: nowrap; }
+        .lang-sw { display: inline-flex; align-items: center; gap: 2px; background: var(--surface); border: 1.5px solid var(--line-2);
+                   border-radius: var(--r-pill); padding: 3px; font-size: .74rem; font-weight: 800; }
+        .lang-sw a { padding: 7px 11px; border-radius: var(--r-pill); color: var(--ink-2); min-height: 32px; display: inline-flex; align-items: center; }
+        .lang-sw a[aria-current] { background: var(--ink); color: var(--surface); }
+        .lang-sw a:hover:not([aria-current]) { color: var(--primary-ink); }
+        /* menú móvil (patrón disclosure): botón + hoja anclada al nav sticky.
+           La hoja vive dentro del viewport dinámico: nunca más alta que la
+           pantalla y con scroll propio + safe-area para que TODO enlace sea
+           alcanzable en pantallas cortas (p.ej. 390×400). */
+        .nav-burger { display: none; width: 44px; height: 44px; border-radius: 12px; flex: 0 0 auto;
+                      border: 1.5px solid var(--line-2); background: var(--surface); color: var(--ink);
+                      font-size: 1.05rem; align-items: center; justify-content: center; }
+        .nav-sheet { position: absolute; top: 100%; left: 0; right: 0; z-index: 99; background: var(--bg);
+                     border-bottom: 1px solid var(--line); box-shadow: var(--shadow-md);
+                     padding: 4px 22px max(18px, env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column;
+                     max-height: calc(100dvh - var(--nav-h)); overflow-y: auto; overscroll-behavior: contain;
+                     -webkit-overflow-scrolling: touch; }
+        .nav-sheet[hidden] { display: none; }
+        .nav-sheet a { display: flex; align-items: center; min-height: 48px; font-weight: 700;
+                       color: var(--ink-2); border-top: 1px solid var(--line); }
+        .nav-sheet a:first-child { border-top: 0; }
+        .nav-sheet a:hover { color: var(--primary-ink); }
+        .nav-sheet .nav-sheet-cta { display: none; justify-content: center; margin-top: 12px; border-top: 0; color: var(--ink); }
+        /* La barra completa (marca + 6 enlaces + login + idiomas + CTA) cabe en
+           los 1096px útiles del .wrap en ES/EN/PT con los gaps calibrados de
+           arriba; colapsamos a burger desde 1100 solo por el viewport móvil. */
+        @media (max-width: 1100px) {
+            .nav-links { display: none; }
+            .nav-burger { display: inline-flex; }
+            .lang-sw { margin-left: auto; }
+            .nav .btn { padding: 9px 14px; font-size: .78rem; }
+            .nav .brand span:last-child { display: none; }
+            /* en la barra táctil cada idioma es un objetivo de 44px */
+            .lang-sw a { padding: 6px 10px; min-width: 44px; min-height: 44px; justify-content: center; }
+        }
+        /* En móviles angostos el nav no cabe y genera scroll horizontal: el CTA
+           pasa a la hoja (≤500) y marca/idiomas se compactan (≤430). */
+        @media (max-width: 500px) {
+            .nav-in > .btn-primary { display: none; }
+            .nav-sheet .nav-sheet-cta { display: inline-flex; }
+        }
+        /* Con la barra ya llena (marca + idiomas + CTA), el login vive en la
+           hoja móvil a partir de 760px para no forzar overflow horizontal. */
+        @media (max-width: 760px) {
+            .nav-login { display: none; }
+        }
+        @media (max-width: 430px) {
+            .nav .nav-in { gap: 10px; padding-inline: 14px; }
+            .nav .brand span[data-brand-name] { display: none; }
+            .lang-sw a { padding: 6px 7px; font-size: .75rem; }
+        }
+
+        /* hero */
+        .hero { position: relative; padding: var(--space-section) 0; text-align: center; overflow: hidden; }
+        .hero::before, .hero::after { content: none; }
+        .hero > * { position: relative; }
+        .hero-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--line);
+                     padding: 8px 18px; border-radius: var(--r-pill); font-size: .8rem; font-weight: 700; color: var(--ink-2);
+                     box-shadow: var(--shadow-sm); margin-bottom: 26px; }
+        .hero-pill i { color: var(--ink-2); }
+        .hero h1 { font-size: clamp(2.3rem, 6vw, 4rem); letter-spacing: -.04em; line-height: 1.08; font-weight: 800; max-width: 820px; margin: 0 auto 20px; }
+        .hero h1 em { font-style: normal; color: inherit; }
+        .hero p { font-size: 1.15rem; color: var(--muted); max-width: 620px; margin: 0 auto 34px; }
+        .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px; }
+        .hero-note { font-size: .78rem; color: var(--muted); font-weight: 600; }
+
+        /* preview mock */
+        .preview { margin: 26px auto 0; max-width: 920px; border-radius: 26px; overflow: hidden;
+                   border: 1px solid var(--line); box-shadow: var(--shadow-lg); background: var(--surface);
+                   display: grid; grid-template-columns: 1fr 1.6fr; text-align: left; }
+        .preview-side { background: var(--ink); color: var(--side-ink); padding: 26px 22px; display: flex; flex-direction: column; gap: 14px; }
+        .preview-side b { font-size: .95rem; }
+        .preview-side small { color: var(--side-muted); font-size: .74rem; display: block; margin-top: 2px; }
+        .pv-stat { background: transparent; border-radius: 14px; padding: 12px 14px; }
+        .pv-stat b { font-size: 1.3rem; letter-spacing: -.02em; }
+        .preview-main { padding: 26px; }
+        .pv-order { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+        .pv-dot { width: 10px; height: 10px; border-radius: 50%; }
+        .pv-order b { font-size: .86rem; display: block; }
+        .pv-order small { color: var(--muted); font-size: .74rem; }
+        .pv-order .pv-amt { margin-left: auto; font-weight: 800; color: var(--primary-ink); font-size: .9rem; }
+        .pv-badge { font-size: .62rem; font-weight: 800; padding: 3px 9px; border-radius: var(--r-pill); text-transform: uppercase; letter-spacing: .04em; }
+        @media (max-width: 760px) {
+            .preview { grid-template-columns: 1fr; }
+            .preview-side { flex-direction: row; flex-wrap: wrap; }
+            .preview-side .pv-stat { flex: 1 1 40%; }
+            /* hero compacto en móvil: menos aire, mismos datos */
+            .hero { padding: calc(var(--space-section) * .82) 0 calc(var(--space-section) * .72); }
+            .hero-pill { margin-bottom: 18px; }
+            .hero p { margin-bottom: 22px; }
+            .hero-cta { margin-bottom: 24px; }
+            .preview { margin-top: 18px; }
+            .preview-side { gap: 8px; padding: 14px; }
+            .pv-stat { padding: 8px 10px; }
+            .pv-stat b { font-size: 1.12rem; }
+            .pv-order { padding: 9px 11px; margin-bottom: 8px; gap: 9px; }
+            .preview-main { padding: 14px; }
+        }
+
+        /* sections */
+        section.block { padding: var(--space-section) 0; }
+        .sec-head { text-align: center; max-width: 640px; margin: 0 auto 50px; }
+        .sec-head .kicker { display: inline-block; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+                            color: var(--primary-ink); background: var(--surface-2); padding: 6px 14px; border-radius: var(--r-pill); margin-bottom: 16px; }
+        .sec-head h2 { font-size: clamp(1.7rem, 3.6vw, 2.4rem); letter-spacing: -.03em; font-weight: 800; margin-bottom: 12px; }
+        .sec-head p { color: var(--muted); font-size: 1.02rem; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px; }
+        .feat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px 24px;
+                box-shadow: var(--shadow-sm); transition: opacity var(--motion-fast), transform var(--motion-normal); }
+        .feat:hover { border-color: var(--line-2); }
+        .feat-ic { width: 52px; height: 52px; border-radius: 16px; background: var(--surface-2); color: var(--ink-2);
+                   display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 18px; }
+        .feat h3 { font-size: 1.05rem; letter-spacing: -.02em; margin-bottom: 8px; }
+        .feat p { color: var(--muted); font-size: .9rem; }
+
+        /* how */
+        .how { background: var(--ink); color: var(--side-ink); border-radius: 34px; padding: 60px 40px; max-width: 1060px; margin: 0 auto; }
+        .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-top: 40px; }
+        .how-step b.n { display: inline-flex; width: 44px; height: 44px; border-radius: 14px; background: var(--primary);
+                        color: #fff; align-items: center; justify-content: center; font-size: 1.1rem; margin-bottom: 14px; }
+        .how-step h3 { font-size: 1rem; margin-bottom: 6px; }
+        .how-step p { color: var(--side-muted); font-size: .88rem; }
+        .how h2 { text-align: center; font-size: clamp(1.6rem, 3.4vw, 2.2rem); letter-spacing: -.03em; }
+        /* contexto del camino: la instalación es la ruta de la licencia */
+        .how-lead { text-align: center; max-width: 620px; margin: 12px auto 0; color: var(--side-muted); font-size: .96rem; }
+        .how-alt { text-align: center; margin: 28px auto 0; max-width: 620px; color: var(--side-ink); font-size: .96rem; }
+        .how-alt a { color: var(--amber); font-weight: 700; text-decoration: underline; }
+        .how-alt a:focus-visible { outline-offset: 3px; }
+
+        /* pricing — tarjetas compactas de comparación */
+        .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px; max-width: 980px; margin: 0 auto; align-items: stretch; }
+        .plan { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 26px 22px 22px;
+                box-shadow: var(--shadow-sm); display: flex; flex-direction: column; position: relative; }
+        .plan.hot { border: 2px solid var(--line-2); box-shadow: none; }
+        .plan .tag { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); background: var(--primary); color: var(--ink);
+                     font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 6px 16px; border-radius: var(--r-pill); white-space: nowrap;
+                     max-width: calc(100% - 12px); overflow: hidden; text-overflow: ellipsis; }
+        .plan h3 { font-size: 1.05rem; margin-bottom: 6px; }
+        .plan .price { font-size: 2.1rem; font-weight: 800; letter-spacing: -.03em; margin: 8px 0 2px; }
+        .plan .price small { font-size: .85rem; color: var(--muted); font-weight: 600; }
+        .plan .price-sub { color: var(--muted); font-size: .84rem; font-weight: 600; margin: 2px 0 0; }
+        .plan ul { list-style: none; margin: 16px 0 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .plan li { display: flex; gap: 10px; font-size: .88rem; color: var(--ink-2); }
+        .plan li i { color: var(--green); margin-top: 3px; }
+        .plan .btn { width: 100%; justify-content: center; }
+        .plan .btn + .btn { margin-top: 8px; }
+        .plan-buy { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+        .plan-buy-label { font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+        .plan-buy-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+        .plan-buy-actions .btn { flex: 1 1 120px; padding: 10px 12px; font-size: .84rem; }
+        .plan-more { margin-top: 12px; padding: 12px 14px; border-radius: 14px; }
+        .plan-more summary { font-size: .82rem; font-weight: 700; }
+        .plan-more summary::after { font-size: 1.05rem; }
+        .plan-more ul { margin: 10px 0 2px; flex: none; gap: 6px; }
+        .plan-more p { color: var(--muted); font-size: .82rem; margin-top: 8px; }
+
+        /* panel único de pago (dialog) */
+        .pay-pick { display: flex; flex-direction: column; gap: 9px; margin: 14px 0 10px; padding: 14px 14px 15px;
+                    border: 1px dashed var(--line-2); border-radius: 16px; background: var(--surface-2); }
+        .pay-pick .pp-title { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+        .pay-pick label { display: flex; align-items: center; gap: 9px; font-size: .88rem; cursor: pointer; font-weight: 600; }
+        .pay-pick input { accent-color: var(--primary-ink); width: 16px; height: 16px; }
+        .pay-pick .pp-save { font-style: normal; font-size: .75rem; font-weight: 800; color: var(--green);
+                             background: var(--green-soft); border-radius: var(--r-pill); padding: 2px 8px; margin-left: 4px; }
+        #platform-checkout { border: 1px solid var(--line); border-radius: 22px; padding: 0; box-shadow: var(--shadow-md);
+                             width: min(560px, calc(100vw - 32px)); max-height: min(88vh, 760px); }
+        #platform-checkout::backdrop { background: rgba(23,19,14,.55); }
+        .pc-inner { position: relative; padding: 24px 22px 20px; overflow-y: auto; max-height: min(88vh, 760px); display: flex; flex-direction: column; }
+        .pc-close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border: 0; border-radius: 12px;
+                    background: var(--surface-2); color: var(--ink); cursor: pointer; font-size: 1rem; }
+        .pc-close:hover { background: var(--line); }
+        #platform-checkout h3 { font-size: 1.15rem; padding-right: 40px; }
+        .pc-sub { color: var(--muted); font-size: .88rem; margin: 4px 0 10px; }
+        #platform-checkout select { padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px;
+                    font-size: 1rem; font-family: inherit; background: var(--surface); color: var(--ink); width: 100%; }
+        #saas-paypal-container, #code-paypal-container { min-height: 24px; }
+        #saas-paypal-container[hidden], #code-paypal-container[hidden] { display: none; }
+        .checkout-quote { font-size: 1.05rem; font-weight: 800; margin: 10px 0 6px; text-align: center; }
+        .provider-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+        .provider-buttons .btn { width: 100%; justify-content: center; }
+        .provider-buttons p { margin: 4px 0 0; text-align: center; }
+        .muted { color: var(--muted); font-size: .84rem; }
+        .pc-note { font-size: .78rem; color: var(--muted); text-align: center; margin-top: 12px; }
+        .pc-contact { font-size: .84rem; text-align: center; margin-top: 6px; }
+        .pc-contact a { color: var(--primary-ink); font-weight: 700; }
+        .code-pill { font-size: 1.15rem; font-weight: 800; letter-spacing: .06em; margin-top: 10px;
+                     background: var(--surface); border: 1.5px dashed var(--primary); color: var(--ink);
+                     border-radius: 12px; padding: 10px 14px; }
+
+        /* franja de contacto humano */
+        .contact-strip { max-width: 980px; margin: 34px auto 0; background: var(--surface); border: 1px solid var(--line);
+                         border-radius: 22px; padding: 24px 28px; display: flex; align-items: center; gap: 18px;
+                         justify-content: space-between; flex-wrap: wrap; box-shadow: var(--shadow-sm); }
+        .contact-strip b { display: block; font-size: 1rem; letter-spacing: -.01em; }
+        .contact-strip small { color: var(--muted); font-size: .85rem; }
+        .cs-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+        .cs-actions .btn { padding: 11px 20px; font-size: .88rem; }
+        @media (max-width: 640px) { .contact-strip { flex-direction: column; align-items: flex-start; } }
+
+        /* faq */
+        .faq { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+        details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; }
+        summary { font-weight: 800; font-size: .95rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: '+'; font-size: 1.3rem; color: var(--primary-ink); transition: opacity var(--motion-fast), transform var(--motion-normal); }
+        details[open] summary::after { transform: rotate(45deg); }
+        details p { color: var(--muted); font-size: .88rem; margin-top: 10px; }
+
+        /* cta final */
+        .final { text-align: center; padding: 40px 0 90px; }
+        .final h2 { font-size: clamp(1.9rem, 4.4vw, 2.8rem); letter-spacing: -.03em; margin-bottom: 14px; }
+        .final p { color: var(--muted); margin-bottom: 30px; }
+
+        footer { background: var(--ink); color: var(--side-ink); padding: 44px 0 30px; }
+        .foot-in { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+        .foot-in .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+        .foot-in .brand img { width: 34px; height: 34px; border-radius: 10px; }
+        .foot-in small { color: var(--side-muted); font-size: .78rem; }
+        .foot-grid { display: grid; grid-template-columns: 1fr auto; gap: 26px; align-items: flex-start; }
+        .foot-cols { display: flex; gap: 34px; flex-wrap: wrap; font-size: .85rem; }
+        .foot-col { display: flex; flex-direction: column; gap: 7px; }
+        .foot-col b { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--side-muted); }
+        @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; gap: 24px; } }
+
+        /* CTA de cierre: escala en pantallas angostas en vez de desbordar */
+        .btn-xl { font-size: clamp(.95rem, 2.8vw, 1.05rem); padding: 17px clamp(20px, 5vw, 36px); max-width: 100%; }
+
+        /* revelado al hacer scroll — solo si hay JS (sin JS, todo visible) */
+        html.js .reveal { opacity: 0; transform: translateY(22px); }
+        html.js .reveal.in { opacity: 1; transform: none; transition: opacity var(--motion-fast), transform var(--motion-normal); }
+        html.js .reveal:focus-within { opacity: 1; transform: none; transition: none; }
+        .lead-form { background: var(--surface); border: 1px solid var(--line); border-radius: 26px;
+                     padding: 30px; box-shadow: var(--shadow-sm); }
+        .lf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .lead-form .f { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+        .lead-form label { font-weight: 700; font-size: .82rem; }
+        .lead-form input, .lead-form select, .lead-form textarea {
+            padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px;
+            font-size: 1rem; outline: none; font-family: inherit; background: var(--surface); color: var(--ink);
+            transition: opacity var(--motion-fast), transform var(--motion-normal); width: 100%; }
+        .lead-form input:focus, .lead-form select:focus, .lead-form textarea:focus {
+            border-color: var(--primary-ink); box-shadow: 0 0 0 4px rgba(255,107,53,.12); }
+        .lf-note { margin-top: 12px; font-size: .86rem; font-weight: 700; color: var(--green);
+                   background: var(--green-soft); border-radius: 12px; padding: 10px 14px; }
+        @media (max-width: 620px) { .lf-grid { grid-template-columns: 1fr; } }
+
+        /* Responsive controls and document navigation. */
+        .btn, summary, input:not([type="radio"]), select, textarea { min-height: 44px; }
+        .nav-links a { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; }
+        .nav .brand { min-height: 44px; }
+        footer a { display: inline-flex; align-items: center; min-height: 44px; }
+        button { min-height: 44px; min-width: 44px; }
+        .pc-close { width: 44px; height: 44px; }
+        .pay-pick label { min-height: 44px; }
+        .hero-pill { max-width: 100%; line-height: 1.55; }
+        .hero p.hero-note { font-size: .78rem; margin-top: 12px; margin-bottom: 16px; }
+        .pv-order { flex-wrap: wrap; }
+        .pv-order > div { flex: 1 1 180px; min-width: 0; }
+        .pv-order .pv-amt { color: var(--ink); }
+        .preview-main { min-width: 0; }
+        .how-step b.n { background: var(--surface); color: var(--ink); }
+        .sec-head .kicker { background: transparent; color: var(--ink-2); }
+        .plan .tag { background: var(--ink); color: var(--surface); }
+        .how { padding: clamp(28px, 5vw, 60px) clamp(22px, 4vw, 40px); }
+        .lead-form { padding: clamp(20px, 4vw, 30px); }
+        #platform-checkout, .pc-inner { max-height: min(88dvh, 760px); }
+        section[id] { scroll-margin-top: 84px; }
+        :focus-visible { outline: 3px solid var(--primary-ink); outline-offset: 4px; }
+        .skip-link { position: fixed; top: 8px; left: 16px; z-index: 200;
+            padding: 12px 18px; background: var(--surface); border: 1px solid var(--line-2);
+            transform: translateY(-160%); }
+        .skip-link:focus { transform: none; }
+        @media (min-width: 768px) { .hero-cta { gap: 16px; } }
+        @media (min-width: 1024px) { .preview { margin-top: 36px; } }
+        @media (min-width: 1280px) { .wrap { max-width: 1140px; } }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            html.js .reveal { opacity: 1; transform: none; }
+        }
+        @media (forced-colors: active) {
+            .btn, .pc-close, .plan, .preview, details, .nav-sheet, .lang-sw { border: 1px solid ButtonText; }
+            :focus-visible { outline-color: Highlight; }
+            .hero h1 em { color: CanvasText; }
+        }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Ir al contenido</a>
+    <nav class="nav" id="nav" aria-label="Navegación principal">
+        <div class="wrap nav-in">
+            <a class="brand" href="#"><img src="assets/logo.webp" alt="PizzaGo"><span data-brand-name>PizzaGo<b>!</b></span> <span style="color:var(--ink-2)">System</span></a>
+            <div class="nav-links">
+                <a href="#features">Funciones</a>
+                <a href="#how">Cómo funciona</a>
+                <a href="#pricing">Precios</a>
+                <a href="#faq">Preguntas</a>
+                <a href="/blog">Blog</a>
+                <a href="/kb">Ayuda</a>
+            </div>
+            <a class="nav-login" href="https://app.pizzago.online">Iniciar sesión</a>
+            <div class="lang-sw" role="group" aria-label="Idioma">
+                <a href="/" lang="es" aria-current="true">ES</a>
+                <a href="/index_en" lang="en" hreflang="en">EN</a>
+                <a href="/index_pt" lang="pt" hreflang="pt">PT</a>
+            </div>
+            <a class="btn btn-primary" href="#pricing">Activar mi pizzería</a>
+            <button class="nav-burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="Abrir menú"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+        </div>
+        <div class="nav-sheet" id="nav-sheet" hidden>
+            <a href="#features">Funciones</a>
+            <a href="#how">Cómo funciona</a>
+            <a href="#pricing">Precios</a>
+            <a href="#faq">Preguntas</a>
+            <a href="/blog">Blog</a>
+            <a href="/kb">Ayuda</a>
+            <a class="nav-sheet-login" href="https://app.pizzago.online"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i> Iniciar sesión</a>
+            <a class="btn btn-primary nav-sheet-cta" href="#pricing"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Activar mi pizzería</a>
+        </div>
+    </nav>
+
+    <main id="main-content">
+    <header class="hero">
+        <div class="wrap">
+            <span class="hero-pill"><i class="fa-solid fa-bolt"></i> <span data-brand-tagline>Pizza artesanal, lista en minutos</span></span>
+            <h1>El sistema completo para <em>tu pizzería</em>, con tu marca</h1>
+            <p>Tienda online + panel con delivery, pedidos en tiempo real, agente IA y pagos con tus propias cuentas.
+               Empieza gratis hoy — o lleva el código completo con la licencia y despliégalo donde tú quieras.</p>
+            <div class="hero-cta">
+                <a class="btn btn-primary" href="https://app.pizzago.online"><i class="fa-solid fa-rocket"></i> Empezar gratis · 30 días</a>
+                <a class="btn btn-ghost" href="/tienda" target="_blank"><i class="fa-solid fa-eye"></i> Ver demo de la tienda</a>
+            </div>
+            <span class="hero-note">Prueba 30 días sin tarjeta · Activa con un pago verificado · Sin comisiones de PizzaGo por venta</span>
+
+            <p class="hero-note">Vista de ejemplo con datos ilustrativos</p>
+            <div class="preview reveal">
+                <div class="preview-side">
+                    <div class="pv-stat"><b>12</b><small>Pedidos hoy</small></div>
+                    <div class="pv-stat"><b>$3,480</b><small>Ingresos hoy</small></div>
+                    <div class="pv-stat"><b>3</b><small>Sucursales</small></div>
+                </div>
+                <div class="preview-main">
+                    <div class="pv-order"><span class="pv-dot" style="background:var(--amber)"></span>
+                        <div><b>#A1B2C3 · Ana López</b><small>Pepperoni Grande · Entrega · Centro</small></div>
+                        <span class="pv-badge" style="background:var(--amber-soft);color:var(--amber-ink)">Pendiente</span>
+                        <span class="pv-amt">$313</span></div>
+                    <div class="pv-order"><span class="pv-dot" style="background:var(--blue)"></span>
+                        <div><b>#D4E5F6 · Carlos Ruiz</b><small>Combo Familiar · Sucursal Norte</small></div>
+                        <span class="pv-badge" style="background:var(--blue-soft);color:var(--blue)">Preparando</span>
+                        <span class="pv-amt">$549</span></div>
+                    <div class="pv-order"><span class="pv-dot" style="background:var(--green)"></span>
+                        <div><b>#G7H8I9 · María Gea</b><small>Alitas + Limonada · Sucursal Centro</small></div>
+                        <span class="pv-badge" style="background:var(--green-soft);color:var(--green)">Lista</span>
+                        <span class="pv-amt">$184</span></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="block" id="features">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <span class="kicker">Todo incluido</span>
+                <h2>Lo que una pizzería necesita, nada que no</h2>
+                <p>Funciones para gestionar el menú, los pedidos, el delivery y las sucursales en un mismo lugar.</p>
+            </div>
+            <div class="grid-3">
+                <div class="feat reveal"><div class="feat-ic"><i class="fa-solid fa-store"></i></div>
+                    <h3>Sucursales ilimitadas</h3>
+                    <p>Cada ubicación con su dirección, horario y WhatsApp. El cliente elige la sucursal y el pedido llega etiquetado a la correcta.</p></div>
+                <div class="feat reveal"><div class="feat-ic"><i class="fa-solid fa-motorcycle"></i></div>
+                    <h3>Entrega a domicilio</h3>
+                    <p>Activa el delivery por sucursal con tarifa y pedido mínimo. La dirección llega con el pedido y el cliente sigue el estado en vivo.</p></div>
+                <div class="feat reveal"><div class="feat-ic"><i class="fa-solid fa-bell"></i></div>
+                    <h3>Pedidos en tiempo real</h3>
+                    <p>El panel se actualiza solo: recibido, preparando, listo, entregado. El cliente ve el seguimiento en vivo en su celular.</p></div>
+                <div class="feat reveal"><div class="feat-ic"><i class="fa-solid fa-robot"></i></div>
+                    <h3>Agente IA que toma pedidos</h3>
+                    <p>Un asistente con IA atiende por chat en tu tienda y por Telegram, conoce tu menú y arma el carrito con los precios correctos.</p></div>
+                <div class="feat reveal"><div class="feat-ic"><i class="fa-solid fa-pizza-slice"></i></div>
+                    <h3>Menú editable al instante</h3>
+                    <p>Agrega o edita productos, tamaños, masas y extras sin tocar código. Publicas cambios y la tienda se actualiza en segundos.</p></div>
+                <div class="feat reveal"><div class="feat-ic"><i class="fa-solid fa-credit-card"></i></div>
+                    <h3>Pagos: PayPal, Stripe y Mercado Pago</h3>
+                    <p>Conecta las cuentas de tu negocio y activa los proveedores verificados para tu moneda. También puedes confirmar cobros en efectivo.</p></div>
+                <div class="feat reveal"><div class="feat-ic"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Reportes de venta</h3>
+                    <p>Ingresos por día, productos más vendidos e ingresos por sucursal. Decisiones con números, no con intuición.</p></div>
+                <div class="feat reveal"><div class="feat-ic"><i class="fa-solid fa-palette"></i></div>
+                    <h3>Marca configurable</h3>
+                    <p>Nombre, logo, colores y moneda se cambian en <b>config.js</b>. Perfecto para revender a tus propios clientes.</p></div>
+                <div class="feat reveal"><div class="feat-ic"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <h3>Móvil primero</h3>
+                    <p>Menú, carrito y seguimiento adaptados al celular, con navegación inferior y controles táctiles.</p></div>
+                <div class="feat reveal"><div class="feat-ic"><i class="fa-solid fa-language"></i></div>
+                    <h3>Español, inglés y portugués</h3>
+                    <p>Tienda, panel y centro de ayuda en tres idiomas. Los productos tienen nombre y descripción en cada idioma.</p></div>
+                <div class="feat reveal"><div class="feat-ic"><i class="fa-solid fa-lock"></i></div>
+                    <h3>Roles y seguridad</h3>
+                    <p>Administradores y staff con permisos separados, respaldados por reglas de Firestore del lado del servidor.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block" id="how">
+        <div class="wrap">
+            <div class="how reveal">
+                <h2>De cero a vendiendo en una tarde</h2>
+                <p class="how-lead">Dos caminos: crea tu tienda en minutos con la prueba gratis, sin instalar nada,
+                   o despliega el proyecto completo en tus propias cuentas. Así es la instalación:</p>
+                <div class="how-grid">
+                    <div class="how-step"><b class="n">1</b><h3>Copia el código</h3><p>Descarga el proyecto e instala el sitio y sus APIs en tu propia cuenta de Vercel.</p></div>
+                    <div class="how-step"><b class="n">2</b><h3>Conecta Firebase</h3><p>Pega tu configuración y publica las reglas incluidas. Guía paso a paso en el README.</p></div>
+                    <div class="how-step"><b class="n">3</b><h3>Pon tu marca</h3><p>Edita <b>config.js</b>: nombre, colores, logo, moneda y WhatsApp. Listo para vender.</p></div>
+                    <div class="how-step"><b class="n">4</b><h3>Carga tu menú</h3><p>Desde el panel: productos, precios, sucursales, delivery y métodos de pago. La tienda se actualiza sola.</p></div>
+                </div>
+                <p class="how-alt">¿Prefieres no instalar nada? <b>Tu Tienda</b> (suscripción) abre igual en minutos:
+                   <a href="#pricing">ver planes y prueba gratis</a>.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="block" id="pricing">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <span class="kicker">30 días gratis</span>
+                <h2>Empieza gratis, paga cuando te convenga</h2>
+                <p>Prueba todo el sistema 30 días sin tarjeta. Cuando decidas pagar, abre el panel de compra: eliges plan, moneda y un medio disponible; tu código de activación aparece después de verificar el pago.</p>
+            </div>
+            <div class="price-grid">
+                <div class="plan hot reveal">
+                    <span class="tag">Empieza hoy</span>
+                    <h3>Tu Tienda</h3>
+                    <div class="price">$0 <small>· 30 días sin tarjeta</small></div>
+                    <p class="price-sub">Después: $49 USD/mes o $490 USD/año</p>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Tienda online con tu marca</li>
+                        <li><i class="fa-solid fa-check"></i> Delivery y pickup con tarifa por sucursal</li>
+                        <li><i class="fa-solid fa-check"></i> Agente IA: pedidos por chat y Telegram</li>
+                        <li><i class="fa-solid fa-check"></i> Pedidos en vivo, reportes y sucursales</li>
+                        <li><i class="fa-solid fa-check"></i> Cobro de pedidos: PayPal, Stripe, Mercado Pago o efectivo</li>
+                    </ul>
+                    <a class="btn btn-primary" href="https://app.pizzago.online"><i class="fa-solid fa-rocket"></i> Empezar prueba gratis</a>
+                    <div class="plan-buy">
+                        <span class="plan-buy-label">¿Ya terminaste la prueba? Compra tu suscripción</span>
+                        <div class="plan-buy-actions">
+                            <button class="btn btn-secondary" type="button" data-open-checkout="plan" data-plan="mensual">Mensual · $49/mes</button>
+                            <button class="btn btn-secondary" type="button" data-open-checkout="plan" data-plan="anual">Anual · $490/año</button>
+                        </div>
+                    </div>
+                    <details class="plan-more"><summary>Qué incluye la suscripción</summary>
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i> Activación por código tras verificar el pago</li>
+                            <li><i class="fa-solid fa-check"></i> Se canjea en Ajustes → Suscripción, sin renovación automática</li>
+                            <li><i class="fa-solid fa-check"></i> Precio en USD; MXN sujeto a precio publicado</li>
+                        </ul>
+                    </details>
+                </div>
+                <div class="plan reveal">
+                    <span class="tag" style="background:var(--green);">Licencia de código</span>
+                    <h3>Licencia C&oacute;digo</h3>
+                    <div class="price">$699 <small>USD &middot; pago &uacute;nico</small></div>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Descarga del c&oacute;digo completo (ZIP) tras verificar el pago</li>
+                        <li><i class="fa-solid fa-check"></i> Auto-hospedado, sin mensualidades</li>
+                        <li><i class="fa-solid fa-check"></i> Marca configurable con tus propias cuentas</li>
+                        <li><i class="fa-solid fa-check"></i> 3 meses de actualizaciones + onboarding 1:1</li>
+                    </ul>
+                    <button class="btn btn-primary" type="button" data-open-checkout="source">Comprar licencia · $699</button>
+                    <details class="plan-more"><summary>Detalles de la licencia</summary>
+                        <p>El ZIP incluye tienda, panel, APIs, reglas de Firestore y guía de instalación independiente. Configuras tu marca y tus credenciales: Firebase, PayPal y dominio. Tu enlace privado admite varias descargas con límite por compra; guárdalo.</p>
+                    </details>
+                    <button class="btn btn-ghost" data-lead-plan="Licencia C&oacute;digo">¿Dudas? Hablar con ventas</button>
+                </div>
+                <div class="plan reveal">
+                    <h3>Agencia / Reseller</h3>
+                    <div class="price">$1,900 <small>USD &middot; pago &uacute;nico</small></div>
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> Todo lo de la Licencia C&oacute;digo</li>
+                        <li><i class="fa-solid fa-check"></i> Rev&eacute;ndelo a tus clientes, sin l&iacute;mite</li>
+                        <li><i class="fa-solid fa-check"></i> Kit de marca por cliente</li>
+                        <li><i class="fa-solid fa-check"></i> Canal directo de soporte</li>
+                    </ul>
+                    <button class="btn btn-primary" data-lead-plan="Agencia / Reseller">Hablar con ventas</button>
+                    <details class="plan-more"><summary>Qué incluye</summary>
+                        <ul>
+                            <li><i class="fa-solid fa-check"></i> Vota funciones del roadmap</li>
+                            <li><i class="fa-solid fa-check"></i> Atención prioritaria para tu cartera de clientes</li>
+                        </ul>
+                    </details>
+                </div>
+            </div>
+
+            <dialog id="platform-checkout" aria-labelledby="platform-checkout-title">
+                <div class="pc-inner">
+                    <button class="pc-close" id="platform-checkout-close" type="button" aria-label="Cerrar panel de pago"><i class="fa-solid fa-xmark"></i></button>
+                    <h3 id="platform-checkout-title">Panel de compra</h3>
+                    <p class="pc-sub" id="platform-checkout-sub">Elige periodicidad y moneda; el total se confirma en el servidor.</p>
+                    <div class="pay-pick">
+                        <div id="pc-plan-pick">
+                            <span class="pp-title">Tu suscripción</span>
+                            <label><input type="radio" name="saasPlan" value="mensual" checked><span>Mensual · <b>$49 USD</b>/mes</span></label>
+                            <label><input type="radio" name="saasPlan" value="anual"><span>Anual · <b>$490 USD</b>/año <em class="pp-save">2 meses gratis</em></span></label>
+                        </div>
+                        <label class="pp-title" for="platform-currency">Moneda de compra</label>
+                        <select id="platform-currency"><option value="USD">USD</option><option value="MXN">MXN · sujeto a precio publicado</option></select>
+                    </div>
+                    <div id="saas-paypal-container" hidden></div>
+                    <div id="code-paypal-container" hidden></div>
+                    <div id="saas-code-result" hidden
+                         style="margin-top:14px;background:var(--green-soft);border-radius:14px;padding:16px;text-align:center;">
+                        <b style="font-size:.92rem">🎉 ¡Pago recibido! Tu código de activación:</b>
+                        <div class="code-pill" id="saas-code-val">PG-XXXX-XXXX-XXXX</div>
+                        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+                            <button class="btn btn-ghost" id="saas-code-copy" type="button" style="padding:10px 18px;font-size:.85rem;">
+                                <i class="fa-regular fa-copy"></i> Copiar código</button>
+                            <a class="btn btn-primary" href="https://app.pizzago.online" style="padding:10px 18px;font-size:.85rem;">
+                                <i class="fa-solid fa-key"></i> Crear tienda y activar</a>
+                        </div>
+                        <small style="color:var(--muted);display:block;margin-top:8px;">Entra a tu panel → Ajustes → Suscripción → pega el código.</small>
+                    </div>
+                    <div id="code-result" hidden
+                         style="margin-top:14px;background:var(--green-soft);border-radius:14px;padding:16px;text-align:center;">
+                        <b style="font-size:.92rem">🎉 ¡Pago recibido! Tu código está listo:</b>
+                        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+                            <a class="btn btn-primary" id="code-download-btn" href="#" download
+                               style="padding:10px 18px;font-size:.85rem;">
+                                <i class="fa-solid fa-download"></i> Descargar código (ZIP)</a>
+                        </div>
+                        <small style="color:var(--muted);display:block;margin-top:8px;">
+                            Incluye README de instalación · tu link admite varias descargas · guárdalo</small>
+                    </div>
+                    <p id="platform-payment-status" role="status"></p>
+                    <p class="pc-note">El servidor verifica el pago antes de emitir tu código o habilitar la descarga. La prueba de 30 días no requiere tarjeta.</p>
+                    <p class="pc-contact">¿No puedes pagar en línea? <a href="mailto:agent@pizzago.online">agent@pizzago.online</a></p>
+                </div>
+            </dialog>
+
+            <div class="contact-strip reveal">
+                <div>
+                    <b>¿Prefieres hablar con una persona?</b>
+                    <small>Te ayudamos a elegir plan, lo configuramos contigo y respondemos el mismo día.</small>
+                </div>
+                <div class="cs-actions">
+                    <a class="btn btn-ghost" id="wa-contact" href="mailto:agent@pizzago.online" target="_blank" rel="noopener">
+                        <i class="fa-regular fa-envelope"></i> Contactar a PizzaGo</a>
+                    <a class="btn btn-ghost" href="mailto:agent@pizzago.online?subject=Quiero%20PizzaGo%20para%20mi%20pizzer%C3%ADa">
+                        <i class="fa-regular fa-envelope"></i> agent@pizzago.online</a>
+                    <a class="btn btn-ghost" href="/kb"><i class="fa-solid fa-circle-question"></i> Centro de ayuda</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block" id="faq">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <span class="kicker">Dudas frecuentes</span>
+                <h2>Preguntas rápidas</h2>
+            </div>
+            <div class="faq reveal">
+                <details><summary>¿Cómo pago mi plan?</summary><p>Elige Mensual o Anual, la moneda y un proveedor disponible. Después de verificar el pago, el servidor emite tu <b>código de activación</b>. Puedes recuperarlo en esta página si interrumpes el regreso del proveedor. Actívalo en Ajustes → Suscripción.</p></details>
+                <details><summary>¿Qué recibo al comprar la Licencia de Código?</summary><p>Después de verificar el pago se habilita la <b>descarga del proyecto completo</b> (ZIP): tienda, panel, APIs, reglas de Firestore y guía de instalación independiente. Configura tu marca, tus cuentas de Firebase y Vercel, tus proveedores de pago y tu dominio. Los enlaces de descarga tienen autorización y caducidad.</p></details>
+                <details><summary>¿Cómo recibo el dinero de mis ventas?</summary><p>Conectas las cuentas de tu negocio mediante los ajustes de PayPal o la autorización de Stripe y Mercado Pago. Los pagos de pedidos van a la cuenta conectada de tu restaurante; los planes y licencias del sistema se pagan a la plataforma. Cada proveedor cobra sus propias comisiones. Consulta el <a href="/kb" style="color:var(--primary)">centro de ayuda</a>.</p></details>
+                <details><summary>¿Necesito saber programar?</summary><p>No para usar <b>Tu Tienda</b>: menú, precios, pedidos y sucursales se gestionan desde el panel, sin tocar código. La instalación del código (Licencia) sí sigue el README — crear Firebase, pegar la configuración y publicar reglas: 30 a 60 minutos.</p></details>
+                <details><summary>¿Qué costos fijos tiene?</summary><p>La instalación completa utiliza Vercel para el sitio y las funciones API, además de Firebase. Los costos dependen del uso y del plan de cada proveedor. PayPal/Stripe cobran su comisión normal por transacción — nosotros no cobramos nada por venta.</p></details>
+                <details><summary>¿Puedo cambiar nombre, colores y logo?</summary><p>Sí — es el punto del sistema. Todo vive en <b>config.js</b>: nombre, logo, paleta de colores y moneda. La tienda, el panel y la landing toman los cambios automáticamente.</p></details>
+                <details><summary>¿Funciona para algo que no sea pizza?</summary><p>El sistema es de restaurantes pickup y delivery en general: cambia el catálogo desde el panel (hamburguesas, sushi, café…) y ajusta textos e íconos. La lógica de pedidos, sucursales y pagos es idéntica.</p></details>
+                <details><summary>¿Cómo recibo mis pedidos?</summary><p>En tiempo real en el panel (suena y aparece) y el cliente recibe seguimiento en vivo. Opcionalmente por WhatsApp con un clic desde el panel.</p></details>
+                <details><summary>¿Puedo ofrecer entrega a domicilio?</summary><p>Sí. Activa la entrega por sucursal desde el panel: defines tarifa y pedido mínimo, el cliente comparte su dirección en el checkout y el pedido llega etiquetado como delivery con su dirección.</p></details>
+                <details><summary>¿En qué idiomas funciona?</summary><p>Español, inglés y portugués en la tienda, el panel y el centro de ayuda. Puedes mantener el nombre y la descripción de cada producto en los tres idiomas desde el panel o con el Copiloto IA.</p></details>
+                <details><summary>¿El código es mío?</summary><p>Según tu licencia: "Una pizzería" permite un negocio propio; "Agencia" permite modificar y revender a tus clientes. El código es legible, comentado en español y sin frameworks — cualquier desarrollador junior puede mantenerlo.</p></details>
+            </div>
+        </div>
+    </section>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "inLanguage": "es",
+      "mainEntity": [
+        { "@type": "Question", "name": "¿Cómo pago mi plan?", "acceptedAnswer": { "@type": "Answer", "text": "Elige Mensual o Anual, la moneda y un proveedor disponible. Después de verificar el pago, el servidor emite tu código de activación. Puedes recuperarlo en esta página si interrumpes el regreso del proveedor. Actívalo en Ajustes → Suscripción." } },
+        { "@type": "Question", "name": "¿Qué recibo al comprar la Licencia de Código?", "acceptedAnswer": { "@type": "Answer", "text": "Después de verificar el pago se habilita la descarga del proyecto completo (ZIP): tienda, panel, APIs, reglas de Firestore y guía de instalación independiente. Configura tu marca, tus cuentas de Firebase y Vercel, tus proveedores de pago y tu dominio. Los enlaces de descarga tienen autorización y caducidad." } },
+        { "@type": "Question", "name": "¿Cómo recibo el dinero de mis ventas?", "acceptedAnswer": { "@type": "Answer", "text": "Conectas las cuentas de tu negocio mediante los ajustes de PayPal o la autorización de Stripe y Mercado Pago. Los pagos de pedidos van a la cuenta conectada de tu restaurante; los planes y licencias del sistema se pagan a la plataforma. Cada proveedor cobra sus propias comisiones." } },
+        { "@type": "Question", "name": "¿Necesito saber programar?", "acceptedAnswer": { "@type": "Answer", "text": "No para usar Tu Tienda: menú, precios, pedidos y sucursales se gestionan desde el panel, sin tocar código. La instalación del código (Licencia) sí sigue el README — crear Firebase, pegar la configuración y publicar reglas: 30 a 60 minutos." } },
+        { "@type": "Question", "name": "¿Qué costos fijos tiene?", "acceptedAnswer": { "@type": "Answer", "text": "La instalación completa utiliza Vercel para el sitio y las funciones API, además de Firebase. Los costos dependen del uso y del plan de cada proveedor. PayPal y Stripe cobran su comisión normal por transacción; PizzaGo no cobra nada por venta." } },
+        { "@type": "Question", "name": "¿Puedo cambiar nombre, colores y logo?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Todo vive en config.js: nombre, logo, paleta de colores y moneda. La tienda, el panel y la landing toman los cambios automáticamente." } },
+        { "@type": "Question", "name": "¿Funciona para algo que no sea pizza?", "acceptedAnswer": { "@type": "Answer", "text": "El sistema es de restaurantes pickup y delivery en general: cambia el catálogo desde el panel (hamburguesas, sushi, café) y ajusta textos e íconos. La lógica de pedidos, sucursales y pagos es idéntica." } },
+        { "@type": "Question", "name": "¿Cómo recibo mis pedidos?", "acceptedAnswer": { "@type": "Answer", "text": "En tiempo real en el panel (suena y aparece) y el cliente recibe seguimiento en vivo. Opcionalmente por WhatsApp con un clic desde el panel." } },
+        { "@type": "Question", "name": "¿Puedo ofrecer entrega a domicilio?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. Activa la entrega por sucursal desde el panel: defines tarifa y pedido mínimo, el cliente comparte su dirección en el checkout y el pedido llega etiquetado como delivery con su dirección." } },
+        { "@type": "Question", "name": "¿En qué idiomas funciona?", "acceptedAnswer": { "@type": "Answer", "text": "Español, inglés y portugués en la tienda, el panel y el centro de ayuda. Puedes mantener el nombre y la descripción de cada producto en los tres idiomas desde el panel o con el Copiloto IA." } },
+        { "@type": "Question", "name": "¿El código es mío?", "acceptedAnswer": { "@type": "Answer", "text": "Según tu licencia: una pizzería permite un negocio propio; la licencia Agencia permite modificar y revender a tus clientes. El código es legible, comentado y sin frameworks." } }
+      ]
+    }
+    </script>
+
+    <section class="block" id="contacto" style="padding-top:20px;">
+        <div class="wrap">
+            <div class="sec-head reveal">
+                <span class="kicker">Solicita información</span>
+                <h2>Cuéntanos de tu pizzería</h2>
+                <p>Te contactamos el mismo día con una propuesta y acceso a una demo con tu marca.</p>
+            </div>
+            <form id="lead-form" class="lead-form reveal" style="max-width:620px;margin:0 auto;">
+                <div class="lead-honeypot" aria-hidden="true" style="position:absolute;left:-10000px"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+                <div class="lf-grid">
+                    <div class="f"><label for="lead-field-1">Tu nombre *</label><input name="name" required placeholder="Ana López" id="lead-field-1" autocomplete="name"></div>
+                    <div class="f"><label for="lead-field-2">Negocio *</label><input name="business" required placeholder="Pizzería La Casa" id="lead-field-2" autocomplete="organization"></div>
+                </div>
+                <div class="lf-grid">
+                    <div class="f"><label for="lead-field-3">WhatsApp *</label><input name="phone" required placeholder="55 1234 5678" id="lead-field-3" type="tel" inputmode="tel" autocomplete="tel"></div>
+                    <div class="f"><label for="lead-field-4">Email</label><input type="email" name="email" placeholder="ana@lapizza.com" id="lead-field-4" autocomplete="email"></div>
+                </div>
+                <div class="lf-grid">
+                    <div class="f"><label for="lead-field-5">Sucursales</label>
+                        <select name="branches" id="lead-field-5"><option>1</option><option>2</option><option>3</option><option>4+</option></select>
+                    </div>
+                    <div class="f"><label for="lead-plan-select">Me interesa</label>
+                        <select name="plan" id="lead-plan-select">
+                            <option>Aún no sé, asesórenme</option>
+                            <option>Prueba gratis 30 días</option>
+                            <option>Licencia Código ($699 · pago único)</option>
+                            <option>Agencia / Reseller ($1,900)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="f"><label for="lead-field-7">Mensaje (opcional)</label><textarea name="message" rows="3" placeholder="Quiero pedir online antes de diciembre…" id="lead-field-7"></textarea></div>
+                <button class="btn btn-primary" type="submit" id="lead-submit" style="width:100%;justify-content:center;">
+                    <i class="fa-solid fa-paper-plane"></i> Enviar y recibir propuesta
+                </button>
+                <p class="lf-note" id="lead-note" role="status" aria-live="polite" hidden></p>
+            </form>
+        </div>
+    </section>
+
+    <section class="final">
+        <div class="wrap reveal">
+            <h2>Tu pizzería, vendiendo online <span>esta semana</span></h2>
+            <p>Prueba gratis 30 días sin tarjeta, licencia del código o planes de agencia — elige tu camino.</p>
+            <a class="btn btn-primary btn-xl" href="#contacto"><i class="fa-solid fa-rocket"></i> Obtener PizzaGo! System</a>
+        </div>
+    </section>
+
+    </main>
+    <footer>
+        <div class="wrap foot-grid">
+            <div>
+                <div class="brand" style="display:flex;align-items:center;gap:10px;font-weight:800;">
+                    <img src="assets/logo.webp" alt="" style="width:34px;height:34px;border-radius:10px;">
+                    <span data-brand-name>PizzaGo<b>!</b></span> System
+                </div>
+                <small style="color:var(--side-muted);display:block;margin-top:10px;max-width:420px;">Sistema completo para pizzerías: tienda online con delivery, panel, agente IA y pagos con tus propias cuentas. Sin comisiones por venta.</small>
+                <small style="color:var(--side-muted);display:block;margin-top:8px;">Contacto: <a href="mailto:agent@pizzago.online" style="color:var(--side-ink);text-decoration:underline">agent@pizzago.online</a></small>
+            </div>
+            <div class="foot-cols">
+                <div class="foot-col">
+                    <b>Producto</b>
+                    <a href="#features">Funciones</a>
+                    <a href="#pricing">Precios</a>
+                    <a href="/tienda" target="_blank" rel="noopener">Demo de la tienda</a>
+                </div>
+                <div class="foot-col">
+                    <b>Recursos</b>
+                    <a href="/blog">Blog</a>
+                    <a href="/kb">Centro de ayuda</a>
+                    <a href="https://app.pizzago.online">Iniciar sesión</a>
+                    <a href="#faq">Preguntas</a>
+                    <a href="/privacy">Privacidad</a>
+                </div>
+            </div>
+        </div>
+        <div class="wrap" style="margin-top:26px;padding-top:18px;border-top:1px solid rgba(244,237,227,.12);">
+            <small style="color:var(--side-muted);font-size:.78rem;">© <span id="year"></span> <span data-brand-name>PizzaGo<b>!</b></span> · Sistema de gestión para pizzerías · Código · Firestore · sin frameworks</small>
+        </div>
+    </footer>
+
+    <script src="config.js" defer></script>
+    <script src="core.js" defer></script>
+    <script>
+    /* Los scripts de arriba son defer: este bloque también debe esperar
+       a que config.js/core.js estén listos (DOMContentLoaded corre después). */
+    document.addEventListener('DOMContentLoaded', function () {
+        document.documentElement.classList.add('js');
+        // Capa cinematográfica por scroll (mejora progresiva, aislada en
+        // scroll-fx.js + scroll-fx.css). Se inyecta dinámicamente para mantener
+        // la paridad de etiquetas script que check-seo exige entre landings.
+        const sfx = document.createElement('script');
+        sfx.src = 'scroll-fx.js';
+        document.body.appendChild(sfx);
+        document.getElementById('year').textContent = new Date().getFullYear();
+        // nav shadow
+        addEventListener('scroll', () => document.getElementById('nav').classList.toggle('scrolled', scrollY > 8), { passive: true });
+        // menú móvil (disclosure): abre/cierra la hoja anclada al nav.
+        // Un solo umbral compartido con el CSS (burger ≤1100px ⇔ hoja se
+        // cierra desde 1101px), devolviendo foco y scroll del body.
+        (() => {
+            const burger = document.getElementById('nav-burger'), sheet = document.getElementById('nav-sheet');
+            if (!burger || !sheet) return;
+            const setMenu = open => {
+                sheet.hidden = !open;
+                burger.setAttribute('aria-expanded', String(open));
+                burger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+                burger.querySelector('i').className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+                document.body.style.overflow = open ? 'hidden' : '';
+                if (!open && sheet.contains(document.activeElement)) {
+                    try { burger.focus(); } catch (_) { }
+                }
+            };
+            burger.addEventListener('click', () => setMenu(sheet.hidden));
+            sheet.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet.hidden) { setMenu(false); burger.focus(); } });
+            document.addEventListener('click', e => { if (!sheet.hidden && !e.target.closest('#nav')) setMenu(false); });
+            const wide = matchMedia('(min-width: 1101px)');
+            const onWide = ev => { if (ev.matches) setMenu(false); };
+            if (wide.addEventListener) wide.addEventListener('change', onWide);
+            else if (wide.addListener) wide.addListener(onWide);
+        })();
+        // revelado al hacer scroll — con IntersectionObserver disponible;
+        // sin él (o si falla) todo el contenido queda visible de inmediato
+        (() => {
+            const els = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const io = new IntersectionObserver(es => es.forEach(e => {
+                    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+                }), { threshold: .12 });
+                els.forEach(el => io.observe(el));
+            } else {
+                els.forEach(el => el.classList.add('in'));
+            }
+        })();
+
+        // Contacto comercial: WhatsApp confirmado o email.
+        (() => {
+            const wa = document.getElementById('wa-contact');
+            if (wa) {
+                const contact=platformContact('Hola! Me interesa PizzaGo! System para mi pizzería 🍕');
+                wa.href=contact.href;wa.textContent='Contactar por '+contact.label;
+            }
+        })();
+        // plan seleccionado desde las tarjetas de precio → precarga el formulario
+        // y enfoca el primer campo cuando el scroll TERMINA (evento, no demora fija)
+        document.querySelectorAll('[data-lead-plan]').forEach(b => b.addEventListener('click', () => {
+            const sel = document.getElementById('lead-plan-select');
+            const wanted = b.dataset.leadPlan.replace('&oacute;', 'ó').replace('&C&oacute;', 'Có');
+            [...sel.options].forEach(o => { if (o.text.startsWith(wanted.split(' ($')[0])) sel.value = o.value; });
+            const target = document.getElementById('contacto');
+            const field = document.querySelector('#lead-form input[name="name"]');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!field) return;
+            if (reducedMotion || !('onscrollend' in document)) {
+                target.scrollIntoView({ behavior: 'auto' });
+                field.focus();
+                return;
+            }
+            let done = false;
+            const settleFocus = () => {
+                if (done) return;
+                done = true;
+                clearTimeout(timer);
+                document.removeEventListener('scrollend', settleFocus);
+                field.focus();
+            };
+            const timer = setTimeout(settleFocus, 900);
+            document.addEventListener('scrollend', settleFocus);
+            target.scrollIntoView({ behavior: 'smooth' });
+        }));
+
+        // formulario de leads → /api/leads (valida + rate-limit + honeypot
+        // y escribe con la cuenta de servicio; nada de API key en el cliente)
+        document.getElementById('lead-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            const f = e.target, btn = document.getElementById('lead-submit'), note = document.getElementById('lead-note');
+            btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando…';
+            try {
+                const r = await fetch('/api/leads', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: f.name.value, business: f.business.value, phone: f.phone.value,
+                        email: f.email.value, branches: f.branches.value, plan: f.plan.value,
+                        message: f.message.value, website: f.website.value, idempotencyKey: f.dataset.requestId || (f.dataset.requestId = crypto.randomUUID())
+                    })
+                });
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                note.hidden = false;
+                note.style.removeProperty('color');
+                note.style.removeProperty('background');
+                note.textContent = '¡Recibido! Te contactaremos con los datos que compartiste.';
+                f.reset(); delete f.dataset.requestId;
+            } catch (err) {
+                // plan B: si las reglas de Firestore no están publicadas, el lead no se pierde
+                note.hidden = false;
+                note.style.color = 'var(--red)';
+                note.style.background = 'var(--red-soft)';
+                note.textContent = 'No se pudo enviar automáticamente. Puedes enviar tu solicitud directamente:';
+                const contact = platformContact(
+                    'Hola! Me interesa PizzaGo! System\n' +
+                    'Nombre: ' + f.name.value + '\nNegocio: ' + f.business.value +
+                    '\nSucursales: ' + f.branches.value + '\nInterés: ' + f.plan.value +
+                    (f.message.value ? '\nMensaje: ' + f.message.value : ''));
+                const fallback=document.createElement('a');fallback.href=contact.href;fallback.target='_blank';fallback.rel='noopener';fallback.textContent='Enviar solicitud por '+contact.label;fallback.className='btn btn-ghost';note.append(document.createTextNode(' '),fallback);
+            }
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Enviar y recibir propuesta';
+        });
+    });
+    </script>
+    <script src="landing-checkout.js" defer></script>
+    <script src="chat.js" defer></script>
+<script src="analytics.js" defer></script>
+</body>
+</html>

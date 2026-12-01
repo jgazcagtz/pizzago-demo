@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>404 · Página no encontrada — PizzaGo! System</title>
+    <meta name="description" content="Esta página no existe. Vuelve al inicio, a la tienda demo o al centro de ayuda de PizzaGo.">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/assets/icons/favicon-16.png" sizes="16x16" type="image/png">
+    <link rel="icon" href="/assets/icons/favicon.ico" sizes="32x32">
+    <link rel="preload" href="/assets/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/fonts.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #FFF8F2; color: #17130E;
+               min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px;
+               background-image: radial-gradient(circle at 85% 15%, rgba(255,167,35,.25), transparent 42%),
+                                 radial-gradient(circle at 10% 90%, rgba(240,78,18,.14), transparent 40%); }
+        .card { max-width: 560px; width: 100%; text-align: center; background: #fff; border-radius: 28px;
+                padding: 56px 36px; box-shadow: 0 18px 48px rgba(23,19,14,.12); }
+        .code { font-size: clamp(4.2rem, 14vw, 6.4rem); font-weight: 800; letter-spacing: -.04em; line-height: 1;
+                background: linear-gradient(135deg, #FFA723 0%, #FF6B35 55%, #F04E12 100%);
+                -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .logo { width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 22px; display: block;
+                box-shadow: 0 6px 18px rgba(23,19,14,.16); }
+        h1 { font-size: 1.35rem; letter-spacing: -.02em; margin-bottom: 10px; }
+        p { color: #74695E; font-size: .95rem; margin-bottom: 28px; }
+        .links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+        .links a { text-decoration: none; font-weight: 800; font-size: .88rem; padding: 12px 20px;
+                   border-radius: 999px; transition: .18s; }
+        .links a.primary { background: #17130E; color: #FFF3E6; }
+        .links a.primary:hover { transform: translateY(-1px); }
+        .links a.secondary { border: 1.5px solid #E4D8CB; color: #17130E; }
+        .links a.secondary:hover { background: #FDF3EA; }
+        small { display: block; margin-top: 26px; color: #8A8076; font-size: .78rem; }
+        @media (prefers-reduced-motion: reduce) { .links a { transition: none; } .links a.primary:hover { transform: none; } }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <img class="logo" src="/assets/logo.webp" alt="PizzaGo">
+        <div class="code">404</div>
+        <h1>Esta página se nos quemó</h1>
+        <p>El enlace no existe o cambió de dirección. Estas rutas sí funcionan:</p>
+        <nav class="links" aria-label="Enlaces principales">
+            <a class="primary" href="/">Inicio</a>
+            <a class="secondary" href="/tienda">Tienda demo</a>
+            <a class="secondary" href="/kb">Ayuda</a>
+            <a class="secondary" href="/blog">Blog</a>
+            <a class="secondary" href="https://app.pizzago.online">Iniciar sesión</a>
+        </nav>
+        <small>PizzaGo! System — software para pizzerías · <a href="/privacy" style="color:inherit">Privacidad</a></small>
+    </main>
+</body>
+</html>

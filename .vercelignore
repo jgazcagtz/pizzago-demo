@@ -1,0 +1,9 @@
+.git
+.mimosa
+.playwright-cli
+node_modules
+output
+.env
+.env.*
+*.log
+AUDIT-PLAN.md

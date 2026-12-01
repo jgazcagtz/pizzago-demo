@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PizzaGo! System — blog feed. One channel, three languages; each item
+     carries its own language (dc:language) and links to the canonical page
+     (hreflang alternates are listed inside the article HTML). -->
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Blog de PizzaGo — guías para pizzerías</title>
+    <link>https://pizzago.online/blog</link>
+    <description>Pedidos directos sin comisiones, agente IA de pedidos y tienda online con tu marca. Artículos en español, inglés y portugués.</description>
+    <language>es</language>
+    <lastBuildDate>Wed, 24 Sep 2026 08:00:00 GMT</lastBuildDate>
+    <docs>https://www.rssboard.org/rss-specification</docs>
+    <generator>PizzaGo! System</generator>
+    <image>
+      <url>https://pizzago.online/assets/og/og-es.jpg</url>
+      <title>Blog de PizzaGo</title>
+      <link>https://pizzago.online/blog</link>
+    </image>
+    <atom:link href="https://pizzago.online/feed.xml" rel="self" type="application/rss+xml"/>
+
+    <item>
+      <title>Agente IA de pedidos: WhatsApp y Telegram para pizzerías</title>
+      <link>https://pizzago.online/blog/pedidos-con-agente-ia-whatsapp-telegram</link>
+      <guid isPermaLink="true">https://pizzago.online/blog/pedidos-con-agente-ia-whatsapp-telegram</guid>
+      <description>Chat 24/7 en tu tienda, bot de Telegram, reglas de seguridad que importan y configuración paso a paso del agente IA de pedidos en PizzaGo.</description>
+      <dc:language>es</dc:language>
+      <pubDate>Wed, 24 Sep 2026 08:00:00 GMT</pubDate>
+      <category>Agente IA</category>
+    </item>
+    <item>
+      <title>AI Order Agent for Pizzerias: Chat &amp; Telegram</title>
+      <link>https://pizzago.online/blog/ai-order-agent-whatsapp-telegram</link>
+      <guid isPermaLink="true">https://pizzago.online/blog/ai-order-agent-whatsapp-telegram</guid>
+      <description>24/7 chat on your store, a Telegram bot, the guardrails that matter and a step-by-step setup of the AI order agent in PizzaGo.</description>
+      <dc:language>en</dc:language>
+      <pubDate>Wed, 24 Sep 2026 08:00:00 GMT</pubDate>
+      <category>AI agent</category>
+    </item>
+    <item>
+      <title>Agente de IA para pizzaria: chat e Telegram</title>
+      <link>https://pizzago.online/blog/agente-ia-pedidos-whatsapp-telegram</link>
+      <guid isPermaLink="true">https://pizzago.online/blog/agente-ia-pedidos-whatsapp-telegram</guid>
+      <description>Chat 24/7 na sua loja, bot de Telegram, regras de segurança que importam e configuração passo a passo do agente de IA no PizzaGo.</description>
+      <dc:language>pt</dc:language>
+      <pubDate>Wed, 24 Sep 2026 08:00:00 GMT</pubDate>
+      <category>Agente IA</category>
+    </item>
+    <item>
+      <title>Vender pizza online sin comisiones</title>
+      <link>https://pizzago.online/blog/vender-pizza-online-sin-comisiones</link>
+      <guid isPermaLink="true">https://pizzago.online/blog/vender-pizza-online-sin-comisiones</guid>
+      <description>Las apps de delivery cobran 20–30% por pedido. Mueve tus ventas a pedidos directos con tus propias cuentas de pago y cero comisiones de plataforma.</description>
+      <dc:language>es</dc:language>
+      <pubDate>Wed, 24 Sep 2026 08:00:00 GMT</pubDate>
+      <category>Ventas directas</category>
+    </item>
+    <item>
+      <title>Sell Pizza Online With Zero Commissions</title>
+      <link>https://pizzago.online/blog/sell-pizza-online-zero-commissions</link>
+      <guid isPermaLink="true">https://pizzago.online/blog/sell-pizza-online-zero-commissions</guid>
+      <description>Delivery apps take 20–30% per order. Move your sales to direct orders with your own payment accounts and zero platform commissions.</description>
+      <dc:language>en</dc:language>
+      <pubDate>Wed, 24 Sep 2026 08:00:00 GMT</pubDate>
+      <category>Direct orders</category>
+    </item>
+    <item>
+      <title>Vender pizza online sem comissões</title>
+      <link>https://pizzago.online/blog/vender-pizza-online-sem-comissoes</link>
+      <guid isPermaLink="true">https://pizzago.online/blog/vender-pizza-online-sem-comissoes</guid>
+      <description>Apps de delivery cobram 20–30% por pedido. Mova as vendas para pedidos diretos com contas de pagamento próprias e zero comissões de plataforma.</description>
+      <dc:language>pt</dc:language>
+      <pubDate>Wed, 24 Sep 2026 08:00:00 GMT</pubDate>
+      <category>Vendas diretas</category>
+    </item>
+    <item>
+      <title>Tienda online para pizzería con marca propia</title>
+      <link>https://pizzago.online/blog/tienda-online-marca-propia-pizzeria</link>
+      <guid isPermaLink="true">https://pizzago.online/blog/tienda-online-marca-propia-pizzeria</guid>
+      <description>Tu dominio, tus colores y tu logo: config.js, dominio propio en Vercel y menú en tres idiomas para tu pizzería.</description>
+      <dc:language>es</dc:language>
+      <pubDate>Wed, 24 Sep 2026 08:00:00 GMT</pubDate>
+      <category>Tienda online</category>
+    </item>
+    <item>
+      <title>Branded Online Store for Your Pizzeria</title>
+      <link>https://pizzago.online/blog/branded-online-store-pizzeria</link>
+      <guid isPermaLink="true">https://pizzago.online/blog/branded-online-store-pizzeria</guid>
+      <description>Your domain, your colors and your logo: config.js, a custom domain on Vercel and a three-language menu for your pizzeria.</description>
+      <dc:language>en</dc:language>
+      <pubDate>Wed, 24 Sep 2026 08:00:00 GMT</pubDate>
+      <category>Online store</category>
+    </item>
+    <item>
+      <title>Loja online para pizzaria com marca própria</title>
+      <link>https://pizzago.online/blog/loja-online-marca-propia-pizzaria</link>
+      <guid isPermaLink="true">https://pizzago.online/blog/loja-online-marca-propia-pizzaria</guid>
+      <description>Seu domínio, suas cores e seu logo: config.js, domínio próprio no Vercel e cardápio em três idiomas para a sua pizzaria.</description>
+      <dc:language>pt</dc:language>
+      <pubDate>Wed, 24 Sep 2026 08:00:00 GMT</pubDate>
+      <category>Loja online</category>
+    </item>
+  </channel>
+</rss>

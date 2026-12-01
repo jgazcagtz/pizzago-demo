@@ -1,0 +1,73 @@
+# PizzaGo! System — robots.txt
+# Editorial stance on AI crawlers: PizzaGo publishes public marketing content,
+# a trilingual help center, a blog and an llms.txt index specifically so that
+# answer engines and AI assistants can cite accurate, first-party information.
+# AI crawlers are therefore ALLOWED by default on public pages, exactly like
+# search engines. Private surfaces (API, admin panel, onboarding and employee
+# views) stay closed to every crawler, AI or not.
+# LLM-readable site index: https://pizzago.online/llms.txt (full version: /llms-full.txt)
+
+User-agent: *
+Disallow: /api/
+Disallow: /admin
+Disallow: /setup
+Disallow: /employee
+
+# --- AI / answer-engine crawlers (allowed on public pages by policy) ---
+# OpenAI — training + ChatGPT browse
+User-agent: GPTBot
+Disallow: /api/
+Disallow: /admin
+Disallow: /setup
+Disallow: /employee
+
+# Anthropic — Claude training/browsing
+User-agent: ClaudeBot
+Disallow: /api/
+Disallow: /admin
+Disallow: /setup
+Disallow: /employee
+
+# Perplexity — answer engine
+User-agent: PerplexityBot
+Disallow: /api/
+Disallow: /admin
+Disallow: /setup
+Disallow: /employee
+
+# Google-Extended — Gemini/AI training surface (does not affect Search indexing)
+User-agent: Google-Extended
+Disallow: /api/
+Disallow: /admin
+Disallow: /setup
+Disallow: /employee
+
+# Common Crawl — corpus used by many AI vendors
+User-agent: CCBot
+Disallow: /api/
+Disallow: /admin
+Disallow: /setup
+Disallow: /employee
+
+# ByteDance — training crawler
+User-agent: Bytespider
+Disallow: /api/
+Disallow: /admin
+Disallow: /setup
+Disallow: /employee
+
+# Amazonbot — Alexa/AWS crawler
+User-agent: Amazonbot
+Disallow: /api/
+Disallow: /admin
+Disallow: /setup
+Disallow: /employee
+
+# Apple — extended (AI) crawler; Applebot itself stays allowed for Siri/Spotlight
+User-agent: Applebot-Extended
+Disallow: /api/
+Disallow: /admin
+Disallow: /setup
+Disallow: /employee
+
+Sitemap: https://pizzago.online/sitemap.xml

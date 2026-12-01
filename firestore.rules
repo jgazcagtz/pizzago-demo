@@ -1,0 +1,178 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Email roles always require a verified email. Ordinary profile roles never grant privilege.
+    function signedIn() { return request.auth != null; }
+    function verified() { return signedIn() && request.auth.token.email_verified == true; }
+    function isGod() { return verified() && request.auth.token.email in ['superadmin@pizzago.com', 'admin@pizzago.com']; }
+    function isStaff() { return verified() && request.auth.token.email == 'employee@pizzago.com'; }
+    function isSvc() { return verified() && request.auth.token.email == 'gascagtz+svcapi@gmail.com'; }
+    function isSelf(uid) { return signedIn() && request.auth.uid == uid; }
+    function isOwner(uid) { return verified() && isSelf(uid); }
+    function text(value, max) { return value is string && value.size() <= max; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function publicStoreKeys() {
+      return ['storeName', 'whatsapp', 'address', 'hoursEs', 'hoursEn', 'hoursPt', 'instagram',
+        'currency', 'cashEnabled', 'promos', 'ai', 'primaryColor', 'logo', 'timezone', 'updatedAt'];
+    }
+    function safeAi(value) {
+      return value is map && value.keys().hasOnly(['enabled', 'name', 'persona', 'welcome']) &&
+        value.get('enabled', false) is bool && text(value.get('name', ''), 100) &&
+        text(value.get('persona', ''), 500) && text(value.get('welcome', ''), 1000);
+    }
+    function safePublicConfig(data) {
+      return text(data.get('storeName', ''), 100) && text(data.get('whatsapp', ''), 25) &&
+        text(data.get('address', ''), 500) && text(data.get('hoursEs', ''), 300) &&
+        text(data.get('hoursEn', ''), 300) && text(data.get('hoursPt', ''), 300) &&
+        text(data.get('instagram', ''), 200) && text(data.get('primaryColor', ''), 100) &&
+        text(data.get('logo', ''), 2000) && data.get('cashEnabled', true) is bool &&
+        text(data.get('timezone', ''), 64) &&
+        data.get('currency', 'MXN') in ['MXN', 'USD', 'BRL'] &&
+        data.get('promos', []) is list && data.get('promos', []).size() <= 30 &&
+        safeAi(data.get('ai', {}));
+    }
+    function safeStoreChanges() {
+      // Check only changed fields so migration of legacy data does not lock unrelated owner edits.
+      return (!changed().hasAny(['storeName']) || text(request.resource.data.storeName, 100)) &&
+        (!changed().hasAny(['whatsapp']) || text(request.resource.data.whatsapp, 25)) &&
+        (!changed().hasAny(['address']) || text(request.resource.data.address, 500)) &&
+        (!changed().hasAny(['hoursEs']) || text(request.resource.data.hoursEs, 300)) &&
+        (!changed().hasAny(['hoursEn']) || text(request.resource.data.hoursEn, 300)) &&
+        (!changed().hasAny(['hoursPt']) || text(request.resource.data.hoursPt, 300)) &&
+        (!changed().hasAny(['timezone']) || text(request.resource.data.timezone, 64)) &&
+        (!changed().hasAny(['currency']) || request.resource.data.currency in ['MXN', 'USD', 'BRL']) &&
+        (!changed().hasAny(['cashEnabled']) || request.resource.data.cashEnabled is bool) &&
+        (!changed().hasAny(['promos']) || (request.resource.data.promos is list && request.resource.data.promos.size() <= 30)) &&
+        (!changed().hasAny(['ai']) || safeAi(request.resource.data.ai)) &&
+        (!changed().hasAny(['updatedAt']) || request.resource.data.updatedAt == request.time);
+    }
+    // Coupon definitions and promo cards are written through the authenticated
+    // API (concurrency-safe CAS on the server). No client may replace the
+    // promos list: usage counters and redemption identities are private.
+    function noClientPromosChange() { return !changed().hasAny(['promos']); }
+    function disabledInitialIntegrations(data) {
+      return data.get('paypalEnabled', false) == false && data.get('paypalClientId', 'sb') in ['', 'sb'] &&
+        data.get('stripeEnabled', false) == false && data.get('stripeLink', '') == '' &&
+        data.get('mercadoPagoEnabled', false) == false && data.get('mercadoPagoLink', '') == '' &&
+        data.get('paypalMeEnabled', false) == false && data.get('paypalMeLink', '') == '' &&
+        data.get('paypalMeCurrency', 'USD') in ['USD', 'MXN', 'EUR', 'BRL'] &&
+        data.get('telegram', {}).keys().hasOnly(['linked', 'username']) &&
+        data.get('telegram', {}).get('linked', false) == false &&
+        data.get('telegram', {}).get('username', null) == null;
+    }
+
+    match /users/{uid} {
+      function validProfile(data) {
+        return data.keys().hasOnly(['name', 'email', 'phone', 'role', 'storeName', 'createdAt', 'updatedAt']) &&
+          text(data.get('name', ''), 200) && text(data.get('phone', ''), 30) &&
+          data.get('email', request.auth.token.email) == request.auth.token.email &&
+          data.get('role', 'customer') in ['customer', 'owner'] &&
+          (data.get('role', 'customer') != 'owner' || verified());
+      }
+      allow get: if isSelf(uid) || isGod() || isSvc();
+      allow list: if isGod() || isSvc();
+      allow create: if isSvc() || (isSelf(uid) && validProfile(request.resource.data) &&
+        (!('createdAt' in request.resource.data) || request.resource.data.createdAt == request.time));
+      allow update: if isSvc() || isGod() || (isSelf(uid) &&
+        changed().hasOnly(['name', 'email', 'phone', 'role', 'storeName', 'createdAt', 'updatedAt']) &&
+        validProfile(request.resource.data) &&
+        (!changed().hasAny(['createdAt']) || request.resource.data.createdAt == request.time) &&
+        (!changed().hasAny(['updatedAt']) || request.resource.data.updatedAt == request.time));
+      allow delete: if isGod() || isSvc();
+    }
+
+    match /stores/{uid} {
+      allow read: if true;
+      allow create: if isSvc() || (isOwner(uid) &&
+        request.resource.data.keys().hasOnly(publicStoreKeys().concat([
+          'plan', 'status', 'createdAt', 'paypalEnabled', 'paypalClientId', 'paypalMeEnabled',
+          'paypalMeLink', 'paypalMeCurrency', 'stripeEnabled', 'stripeLink',
+          'mercadoPagoEnabled', 'mercadoPagoLink', 'telegram'])) &&
+        request.resource.data.storeName.size() > 0 && request.resource.data.plan == 'trial' &&
+        request.resource.data.status == 'active' && request.resource.data.createdAt == request.time &&
+        request.resource.data.updatedAt == request.time && safePublicConfig(request.resource.data) &&
+        disabledInitialIntegrations(request.resource.data));
+      allow update: if isSvc() || ((isOwner(uid) || isGod()) &&
+        changed().hasOnly(publicStoreKeys()) && safeStoreChanges() && noClientPromosChange()) ||
+        (isGod() && changed().hasOnly(['status', 'trialBonusDays', 'updatedAt']) &&
+          request.resource.data.status in ['active', 'suspended'] &&
+          request.resource.data.get('trialBonusDays', 0) is int && request.resource.data.get('trialBonusDays', 0) >= 0 &&
+          request.resource.data.get('trialBonusDays', 0) <= 365 && request.resource.data.updatedAt == request.time);
+      allow delete: if isGod() || isSvc();
+      match /menu/{productId} {
+        allow read: if true;
+        allow write: if isOwner(uid) || isGod() || isSvc();
+      }
+      match /branches/{branchId} {
+        allow read: if true;
+        allow write: if isOwner(uid) || isGod() || isSvc();
+      }
+    }
+
+    match /storePrivate/{uid} {
+      allow get: if isOwner(uid) || isGod() || isSvc();
+      allow list: if isGod() || isSvc();
+      allow create: if isSvc() || (isOwner(uid) &&
+        request.resource.data.keys().hasOnly(['ownerEmail', 'updatedAt']) &&
+        request.resource.data.ownerEmail == request.auth.token.email && request.resource.data.updatedAt == request.time);
+      allow update: if isSvc() || (isOwner(uid) && changed().hasOnly(['ownerEmail', 'updatedAt']) &&
+        request.resource.data.ownerEmail == request.auth.token.email && request.resource.data.updatedAt == request.time);
+      allow delete: if isSvc();
+    }
+
+    match /orders/{orderId} {
+      function ownOrder() { return signedIn() && resource.data.userId == request.auth.uid; }
+      function operateOrder() { return isGod() || isOwner(resource.data.tenantId) || (isStaff() && resource.data.tenantId == 'demo'); }
+      allow read: if isSvc() || ownOrder() || operateOrder();
+      allow create, delete: if isSvc();
+      // Status changes go exclusively through the authenticated server
+      // endpoint: it re-checks the operator role, enforces the shared
+      // transition policy with an expected-status precondition, and appends
+      // the orderAudit trail. No browser write can bypass that audit.
+      allow update: if isSvc();
+    }
+
+    match /licenses/{code} {
+      allow get: if isSvc() || isGod() || (signedIn() && resource.data.get('usedBy', null) == request.auth.uid);
+      allow list: if isGod() || isSvc();
+      allow create: if isSvc() || (isGod() && request.resource.data.keys().hasOnly([
+        'code', 'plan', 'durationDays', 'priceLabel', 'storeId', 'status', 'createdBy', 'createdAt']) &&
+        request.resource.data.code == code && request.resource.data.status == 'unused' &&
+        request.resource.data.durationDays is int && request.resource.data.durationDays > 0 && request.resource.data.durationDays <= 3650 &&
+        request.resource.data.createdBy == request.auth.token.email && request.resource.data.createdAt == request.time);
+      allow update: if isSvc();
+      allow delete: if isSvc() || (isGod() && resource.data.status == 'unused');
+    }
+    match /menu/{productId} { allow read: if true; allow write: if isGod() || isSvc(); }
+    match /branches/{branchId} { allow read: if true; allow write: if isGod() || isSvc(); }
+    match /settings/{docId} {
+      allow read: if docId == 'store';
+      allow create: if isSvc() || (isGod() && docId == 'store' && request.resource.data.keys().hasOnly(publicStoreKeys()) && safePublicConfig(request.resource.data));
+      allow update: if isSvc() || (isGod() && docId == 'store' && changed().hasOnly(publicStoreKeys()) && safeStoreChanges() && noClientPromosChange());
+      allow delete: if isSvc();
+    }
+    match /leads/{leadId} {
+      allow read: if isGod() || isSvc();
+      allow create, delete: if isSvc();
+      allow update: if isSvc() || (isGod() && changed().hasOnly(['status', 'updatedAt']) &&
+        request.resource.data.status in ['nuevo', 'contactado', 'ganado', 'perdido'] && request.resource.data.updatedAt == request.time);
+    }
+    match /aiChats/{sessionId} {
+      allow read: if isSvc() || isGod() || isOwner(resource.data.tenantId);
+      allow write: if isSvc();
+    }
+
+    // All payment, credential, quote, idempotency, coupon-accounting, audit
+    // and abuse-control documents are private. Even platform admins use
+    // authenticated server endpoints for these operations.
+    match /{collection}/{docId} {
+      allow read, write: if isSvc() && collection in [
+        'checkoutQuotes', 'checkoutAttempts', 'paymentReceipts', 'paymentIntegrations',
+        'integrationSecrets', 'integrationLookup', 'oauthStates', 'paymentEvents', 'paymentAudit',
+        'platformPrivate', 'aiQuotas', 'aiTurns', 'telegramUpdates', 'telegramClaims',
+        'orderRequests', 'leadSubmissions', 'codePayments', 'codeSales', 'payments', 'webhookEvents',
+        'couponState', 'couponSettlements', 'orderAudit'];
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

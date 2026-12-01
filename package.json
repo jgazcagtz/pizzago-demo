@@ -1,0 +1,30 @@
+{
+  "name": "pizzago",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "PizzaGo Delivery App",
+  "scripts": {
+    "start": "node tools/dev-server.js",
+    "test": "node --test tests/*.test.js",
+    "test:browser": "node tools/browser-smoke.js",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-pizzago \"node --test tests/rules.emulator.js\"",
+    "package:source": "python make-source-zip.py",
+    "verify": "node tools/check-source.js && node tools/check-seo.cjs && npm test && npm run package:source",
+    "build": "node tools/build-static.js",
+    "og": "node tools/make-og-covers.mjs",
+    "test:payments": "firebase emulators:exec --only firestore --project demo-pizzago \"node --test tests/payments.emulator.js\""
+  },
+  "dependencies": {
+    "stripe": "22.6.2"
+  },
+  "engines": {
+    "node": "24.22.1"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "5.0.2",
+    "axe-core": "4.13.0",
+    "firebase": "12.19.0",
+    "firebase-tools": "15.30.2",
+    "playwright": "1.63.0"
+  }
+}

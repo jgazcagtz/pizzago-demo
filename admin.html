@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es" class="admin-polish">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#17130E">
+    <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+    <title data-i18n="s0">PizzaGo! · Panel</title>
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="/assets/fontawesome.css">
+    <link rel="preload" href="/assets/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/fonts.css">
+    <link rel="stylesheet" href="admin.css">
+
+    <!-- Firebase SDKs -->
+    <!-- Firebase SDK: carga bajo demanda vía core.js (PizzaGoCore.loadFirebaseCompat). -->
+</head>
+<body>
+    <div class="admin-locale-bar" id="admin-locale-bar"><label for="admin-language"><span data-i18n="s2">Idioma</span></label><select id="admin-language"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option></select></div>
+    <!-- ============ LOGIN ============ -->
+    <div class="login-wrap" id="login-view">
+        <div class="login-card">
+            <img src="assets/logo.webp" alt="PizzaGo" class="login-logo">
+            <h1>PizzaGo <b><span data-i18n="s1">Panel</span></b></h1>
+            <p class="muted" id="login-sub"><span data-i18n="s3">Gestiona tu tienda · pedidos, menú y agente IA</span></p>
+
+            <div class="login-error" id="login-error" hidden></div>
+
+            <div id="login-form-wrap">
+                <form id="login-form" class="login-form">
+                    <div class="f-group">
+                        <label for="email"><span data-i18n="s4">Email</span></label>
+                        <input type="email" id="email" required placeholder="tucorreo@ejemplo.com" autocomplete="username" data-i18n-placeholder="s5">
+                    </div>
+                    <div class="f-group">
+                        <label for="password"><span data-i18n="s6">Contraseña</span></label>
+                        <input type="password" id="password" required placeholder="••••••••" autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg" id="login-btn"><span data-i18n="s7">Ingresar al panel</span></button>
+                    <p class="login-note muted" style="text-align:right;"><a href="#" id="forgot-link"><span data-i18n="s8">¿Olvidaste tu contraseña?</span></a></p>
+                </form>
+
+                <div class="divider"><span><span data-i18n="s9">o</span></span></div>
+                <button id="google-login-btn" class="btn btn-google">
+                    <i class="fa-brands fa-google"></i> <span data-i18n="s10">Continuar con Google</span>
+                </button>
+
+                <button id="facebook-login-btn" class="btn btn-google" type="button"><span data-i18n="s11">Continuar con Facebook</span></button><button id="microsoft-login-btn" class="btn btn-google" type="button"><span data-i18n="s12">Continuar con Microsoft</span></button>
+                <p class="login-note muted"><span data-i18n="s13">¿Aún no tienes tienda?</span> <a href="#" id="show-signup-link"><b><span data-i18n="s14">Empieza tu prueba gratis de 30 días</span></b></a></p>
+            </div>
+
+            <div id="signup-wrap" hidden>
+                <form id="signup-form" class="login-form">
+                    <div class="f-group"><label for="admin-field-1"><span data-i18n="s15">Tu nombre</span></label><input name="name" required placeholder="Ana López" id="admin-field-1"></div>
+                    <div class="f-group"><label for="admin-field-2"><span data-i18n="s16">Nombre de tu negocio *</span></label><input name="storeName" required placeholder="Pizzería La Nonna" id="admin-field-2"></div>
+                    <div class="f-group"><label for="admin-field-3"><span data-i18n="s17">WhatsApp de contacto</span></label><input name="whatsapp" required placeholder="5215512345678" id="admin-field-3"></div>
+                    <div class="f-group"><label for="admin-field-4"><span data-i18n="s4">Email</span> <small class="muted"><span data-i18n="s18">(requiere verificación)</span></small></label><input name="email" type="email" required placeholder="tucorreo@ejemplo.com" autocomplete="username" id="admin-field-4" data-i18n-placeholder="s5"></div>
+                    <div class="f-group"><label for="admin-field-5"><span data-i18n="s6">Contraseña</span></label><input name="password" type="password" required minlength="6" placeholder="mínimo 6 caracteres" autocomplete="new-password" id="admin-field-5" data-i18n-placeholder="s19"></div>
+                    <button type="submit" class="btn btn-primary btn-lg" id="signup-btn"><i class="fa-solid fa-rocket"></i> <span data-i18n="s20">Crear mi tienda · empezar gratis</span></button>
+                </form>
+                <p class="login-note muted"><b><span data-i18n="s21">30 días gratis.</span></b> <span data-i18n="s22">Sin tarjeta · usa tu correo personal o de negocio. ¿Ya tienes cuenta?</span> <a href="#" id="show-login-link"><b><span data-i18n="s23">Inicia sesión</span></b></a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="login-wrap" id="verify-view" hidden><div class="login-card">
+        <h1><span data-i18n="s24">Verifica tu email</span></h1><p><span data-i18n="s25">Enviamos un enlace a</span> <b id="verify-email"></b><span data-i18n="s26">. Abre ese enlace y actualiza tu sesión.</span></p>
+        <p id="verify-note" role="status"></p>
+        <button class="btn btn-primary" id="verify-refresh" type="button"><span data-i18n="s27">Ya verifiqué mi email</span></button>
+        <button class="btn btn-secondary" id="verify-resend" type="button"><span data-i18n="s28">Reenviar enlace</span></button>
+        <button class="btn btn-secondary" id="verify-signout" type="button"><span data-i18n="s29">Usar otra cuenta</span></button>
+    </div></div>
+
+    <!-- ============ ONBOARDING (cuenta sin tienda) ============ -->
+    <div class="login-wrap" id="onboarding-view" hidden>
+        <div class="login-card">
+            <img src="assets/logo.webp" alt="PizzaGo" class="login-logo">
+            <h1><span data-i18n="s30">Crea tu</span> <b><span data-i18n="s31">tienda</span></b></h1>
+            <p class="muted"><span data-i18n="s32">Conectado como</span> <b id="ob-email">—</b></p>
+            <form id="onboarding-form" class="login-form">
+                <div class="f-group"><label for="ob-name"><span data-i18n="s15">Tu nombre</span></label><input id="ob-name" required placeholder="Ana López"></div>
+                <div class="f-group"><label for="ob-storename"><span data-i18n="s16">Nombre de tu negocio *</span></label><input id="ob-storename" required placeholder="Pizzería La Nonna"></div>
+                <div class="f-group"><label for="ob-whatsapp"><span data-i18n="s17">WhatsApp de contacto</span></label><input id="ob-whatsapp" required placeholder="5215512345678"></div>
+                <button type="submit" class="btn btn-primary btn-lg" id="ob-btn"><i class="fa-solid fa-rocket"></i> <span data-i18n="s33">Crear mi tienda · 30 días gratis</span></button>
+            </form>
+            <button id="ob-signout" class="btn btn-google" style="margin-top:10px;">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i> <span data-i18n="s29">Usar otra cuenta</span>
+            </button>
+            <p class="login-note muted"><span data-i18n="s34">Tu prueba incluye menú, pedidos en vivo, tienda online,</span><br><span data-i18n="s35">agente IA de pedidos por chat y Telegram. Sin tarjeta.</span></p>
+        </div>
+    </div>
+
+    <!-- ============ PANEL ============ -->
+    <div class="panel" id="panel-view" hidden>
+        <aside class="side">
+            <div class="side-brand">
+                <span class="side-logo"><img src="assets/logo.webp" alt=""></span>
+                <div><b>PizzaGo</b><small id="scope-label"><span data-i18n="s36">Tienda demo</span></small></div>
+            </div>
+            <div class="tenant-picker" data-role-show="tenantPicker">
+                <i class="fa-solid fa-shuffle"></i>
+                <select id="tenant-picker" aria-label="Tienda activa" data-i18n-aria-label="s37"><option value="demo" data-i18n="s38">🍕 Tienda demo (tuya)</option></select>
+            </div>
+            <div class="plan-banner" id="plan-banner" hidden>
+                <i class="fa-solid fa-hourglass-half"></i>
+                <span id="plan-banner-txt"><span data-i18n="s39">Prueba gratis</span></span>
+                <button class="pb-cta" id="contact-sales-btn"><span data-i18n="s40">Activar</span></button>
+            </div>
+            <nav class="side-nav">
+                <button class="side-link nav-priority active" data-view="dashboard"><i class="fa-solid fa-chart-simple"></i> <span data-i18n="s41">Dashboard</span></button>
+                <button class="side-link nav-priority" data-view="orders"><i class="fa-solid fa-receipt"></i> <span data-i18n="s42">Pedidos</span> <span class="side-pill" id="side-pending" hidden>0</span></button>
+                <button class="side-link" data-view="kitchen" data-role-show="kitchen"><i class="fa-solid fa-utensils"></i> <span data-i18n="s287">Cocina</span></button>
+                <button class="side-link" data-view="ai" data-role-show="ai"><i class="fa-solid fa-robot"></i> <span data-i18n="s43">Agente IA</span></button>
+                <button class="side-link" data-view="copilot" data-role-show="copilot"><i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="s44">Copiloto IA</span></button>
+                <button class="side-link" data-view="reports" data-role-show="reports"><i class="fa-solid fa-chart-line"></i> <span data-i18n="s45">Reportes</span></button>
+                <button class="side-link nav-priority" data-view="menu" data-role-show="menu"><i class="fa-solid fa-pizza-slice"></i> <span data-i18n="s46">Menú</span></button>
+                <button class="side-link" data-view="branches" data-role-show="branches"><i class="fa-solid fa-store"></i> <span data-i18n="s47">Sucursales</span></button>
+                <button class="side-link" data-view="accounts" data-role-show="accounts"><i class="fa-solid fa-users"></i> <span data-i18n="s48">Cuentas</span></button>
+                <button class="side-link" data-view="licenses" data-role-show="licenses"><i class="fa-solid fa-key"></i> <span data-i18n="s49">Licencias</span></button>
+                <button class="side-link" data-view="leads" data-role-show="leads"><i class="fa-solid fa-envelope-open-text"></i> <span data-i18n="s50">Leads</span> <span class="side-pill" id="side-leads" hidden>0</span></button>
+                <button class="side-link nav-priority" data-view="settings" data-role-show="settings"><i class="fa-solid fa-gear"></i> <span data-i18n="s51">Ajustes</span></button>
+                <button class="side-link nav-more" id="more-nav-btn" type="button" aria-label="Más secciones" data-i18n-aria-label="s277"><i class="fa-solid fa-ellipsis"></i> <span data-i18n="s276">Más</span></button>
+            </nav>
+            <div class="side-user">
+                <span class="side-avatar" id="side-avatar">?</span>
+                <div class="side-user-info">
+                    <b id="side-name">—</b>
+                    <small id="side-role">—</small>
+                </div>
+                <button class="side-logout" id="logout-btn" title="Salir" data-i18n-title="s52"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+                <button class="side-logout" id="theme-toggle-admin" title="Cambiar tema" aria-label="Cambiar tema"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </aside>
+
+        <main class="main">
+            <!-- ===== Dashboard ===== -->
+            <section class="view" id="view-dashboard">
+                <header class="view-head">
+                    <h2><span data-i18n="s41">Dashboard</span></h2>
+                    <span class="live-dot is-loading"><i></i> <span data-i18n="s61">Tiempo real</span></span>
+                </header>
+                <div class="panel-card activation-card" id="activation-checklist" data-role-show="ownerOnly" hidden></div>
+                <div class="notify-row" data-role-show="settings">
+                    <button class="btn btn-secondary btn-sm" id="notify-btn" type="button" hidden>
+                        <i class="fa-solid fa-bell"></i> <span data-i18n="s278">Avisos de pedidos</span>
+                    </button>
+                    <p class="muted" id="notify-status" role="status" style="font-size:.78rem;margin:0;"></p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat">
+                        <span class="stat-ico t-orange"><i class="fa-solid fa-receipt"></i></span>
+                        <div><small><span data-i18n="s62">Pedidos hoy</span></small><b id="stat-today">0</b></div>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-ico t-green"><i class="fa-solid fa-dollar-sign"></i></span>
+                        <div><small><span data-i18n="s63">Ingresos hoy</span></small><b id="stat-revenue">$0</b></div>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-ico t-amber"><i class="fa-solid fa-hourglass-half"></i></span>
+                        <div><small><span data-i18n="s64">Por atender</span></small><b id="stat-pending">0</b></div>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-ico t-blue"><i class="fa-solid fa-bell-concierge"></i></span>
+                        <div><small><span data-i18n="s65">Listas para recoger</span></small><b id="stat-ready">0</b></div>
+                    </div>
+                </div>
+                <div class="panel-card">
+                    <h3><span data-i18n="s66">Pedidos recientes</span></h3><p class="muted" id="dashboard-note" role="status"></p>
+                    <div id="dash-recent" class="recent-list"></div>
+                </div>
+            </section>
+
+            <!-- ===== Orders ===== -->
+            <section class="view" id="view-orders" hidden>
+                <header class="view-head">
+                    <h2><span data-i18n="s42">Pedidos</span></h2>
+                    <span class="live-dot is-loading"><i></i> <span data-i18n="s61">Tiempo real</span></span>
+                </header>
+                <div class="filter-row" id="order-filters">
+                    <button class="filter-chip active" data-f="all"><span data-i18n="s67">Todos</span></button>
+                    <button class="filter-chip" data-f="pending"><span data-i18n="s68">Pendientes</span></button>
+                    <button class="filter-chip" data-f="preparing"><span data-i18n="s69">Preparando</span></button>
+                    <button class="filter-chip" data-f="ready"><span data-i18n="s70">Listos</span></button>
+                    <button class="filter-chip" data-f="completed"><span data-i18n="s71">Entregados</span></button>
+                    <button class="filter-chip" data-f="cancelled"><span data-i18n="s72">Cancelados</span></button>
+                    <select aria-label="Filtrar sucursal" id="order-branch-filter" class="branch-filter" data-i18n-aria-label="s73">
+                        <option value="" data-i18n="s74">Todas las sucursales</option>
+                    </select>
+                    <button class="btn btn-secondary btn-sm" id="export-csv-btn" style="margin-left:auto;">
+                        <i class="fa-solid fa-file-csv"></i> <span data-i18n="s75">Exportar CSV</span>
+                    </button>
+                </div>
+                <div class="filter-row" id="order-search-row" style="margin-top:10px;">
+                    <input id="orders-search" type="search" style="min-width:180px" aria-label="Buscar: ID, cliente o teléfono" data-i18n-aria-label="s289" placeholder="Buscar: ID, cliente o teléfono" data-i18n-placeholder="s289">
+                    <select id="orders-payment-filter" class="branch-filter" aria-label="Estado de pago" data-i18n-aria-label="s290">
+                        <option value="" data-i18n="s291">Todos los pagos</option>
+                        <option value="pending" data-i18n="s292">Pendiente</option>
+                        <option value="paid" data-i18n="s293">Pagado</option>
+                        <option value="refunded" data-i18n="s294">Reembolsado</option>
+                        <option value="disputed" data-i18n="s295">En disputa</option>
+                    </select>
+                    <select id="orders-source-filter" class="branch-filter" aria-label="Canal" data-i18n-aria-label="s296">
+                        <option value="" data-i18n="s297">Todos los canales</option>
+                        <option value="web" data-i18n="s298">Web</option>
+                        <option value="ai-chat" data-i18n="s299">Agente IA</option>
+                        <option value="telegram" data-i18n="s300">Telegram</option>
+                    </select>
+                    <label for="orders-from" class="muted" style="font-size:.78rem;"><span data-i18n="s121">Desde</span></label><input id="orders-from" type="date">
+                    <label for="orders-to" class="muted" style="font-size:.78rem;"><span data-i18n="s122">Hasta</span></label><input id="orders-to" type="date">
+                    <button class="btn btn-secondary btn-sm" id="orders-search-history" type="button"><i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="s301">Buscar en historial</span></button>
+                    <button class="btn btn-secondary btn-sm" id="orders-clear-search" type="button"><span data-i18n="s302">Limpiar búsqueda</span></button>
+                </div>
+                <p class="muted" id="orders-search-note" role="status" style="font-size:.78rem;margin:6px 0 0;"></p>
+                <p class="muted" id="orders-note" role="status"></p><div class="orders-grid" id="orders-grid"></div><button id="orders-more" class="btn btn-secondary" type="button"><span data-i18n="s76">Cargar más historial</span></button><p class="muted"><span data-i18n="s77">La exportación usa el rango elegido en Reportes.</span></p>
+            </section>
+
+            <!-- ===== Cocina ===== -->
+            <section class="view" id="view-kitchen" hidden>
+                <header class="view-head">
+                    <h2><i class="fa-solid fa-utensils"></i> <span data-i18n="s287">Cocina</span></h2>
+                    <span class="muted" style="font-size:.8rem;"><span data-i18n="s322">Vista en vivo de la cocina</span></span>
+                </header>
+                <p class="muted" id="kitchen-note" role="status" style="font-size:.8rem;"></p>
+                <div class="kitchen-board" id="kitchen-board"></div>
+            </section>
+
+            <!-- ===== Agente IA ===== -->
+            <section class="view" id="view-ai" hidden>
+                <header class="view-head">
+                    <h2><span data-i18n="s43">Agente IA</span></h2>
+                    <span class="muted" style="font-size:.8rem;"><span data-i18n="s78">Tus clientes piden por chat</span></span>
+                </header>
+                <div class="settings-grid">
+                    <div class="panel-card">
+                        <h3><i class="fa-solid fa-robot"></i> <span data-i18n="s79">Tu agente</span></h3>
+                        <div class="settings-conflict" id="ai-conflict" role="status" hidden>
+                            <span data-i18n="s279">Hay una versión guardada más reciente de esta configuración.</span>
+                            <button class="btn btn-secondary btn-sm" id="ai-conflict-reload" type="button"><span data-i18n="s280">Cargar guardada</span></button>
+                            <button class="btn btn-secondary btn-sm" id="ai-conflict-keep" type="button"><span data-i18n="s281">Seguir editando</span></button>
+                        </div>
+                        <label class="switch-row"><span><b><span data-i18n="s80">Activar agente de pedidos</span></b><small><span data-i18n="s81">Chat con IA en tu tienda online</span></small></span>
+                            <input type="checkbox" id="ai-enabled"><i class="sw"></i></label>
+                        <p class="muted" id="ai-readiness" role="status" style="font-size:.78rem;margin:4px 0 8px;"></p>
+                        <div class="f-group"><label for="ai-name"><span data-i18n="s82">Nombre del asistente</span></label><input id="ai-name" placeholder="Lupe"></div>
+                        <div class="f-group"><label for="ai-persona"><span data-i18n="s83">Personalidad</span></label>
+                            <select id="ai-persona">
+                                <option value="amigable" data-i18n="s84">Amigable y cercana 🙂</option>
+                                <option value="profesional" data-i18n="s85">Profesional y eficiente</option>
+                                <option value="divertido" data-i18n="s86">Divertida 😄</option>
+                            </select>
+                        </div>
+                        <div class="f-group"><label for="ai-welcome"><span data-i18n="s87">Mensaje de bienvenida</span></label>
+                            <input id="ai-welcome" placeholder="¡Hola! Soy Lupe 🍕 ¿Te antoja una pizza?" data-i18n-placeholder="s88">
+                        </div>
+                        <button class="btn btn-primary" id="ai-save-btn" style="width:100%">
+                            <i class="fa-solid fa-floppy-disk"></i> <span data-i18n="s89">Guardar agente</span>
+                        </button>
+                        <p class="muted" style="font-size:.75rem;margin-top:10px;">
+                            <span data-i18n="s90">El agente usa tu menú actual, arma el carrito y pide nombre y teléfono antes de confirmar el pedido.</span></p>
+                    </div>
+                    <div class="panel-card">
+                        <h3><i class="fa-solid fa-flask"></i> <span data-i18n="s91">Pruébalo como un cliente</span></h3>
+                        <div class="chat-log" id="ai-test-log" role="log" aria-label="Conversación de prueba del agente" data-i18n-aria-label="s286" tabindex="0"></div>
+                        <form id="ai-test-form" class="chat-input-row">
+                            <input id="ai-test-input" aria-label="Mensaje de prueba" placeholder="Ej: quiero 2 pizzas grandes, una de pepperoni…" autocomplete="off" data-i18n-aria-label="s251" data-i18n-placeholder="s92">
+                            <button class="btn btn-primary" type="submit" title="Enviar" data-i18n-title="s93"><i class="fa-solid fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+                <div class="settings-grid" style="margin-top:18px;">
+                    <div class="panel-card">
+                        <h3><i class="fa-brands fa-telegram" style="color:#229ED9"></i> Telegram</h3>
+                        <div id="tg-status-disconnected">
+                            <p class="muted" style="font-size:.85rem;"><span data-i18n="s94">1) Crea un bot con</span> <a href="https://t.me/BotFather" target="_blank" rel="noopener"><b>@BotFather</b></a> (<code>/newbot</code>).<br>
+                            <span data-i18n="s95">2) Pega aquí el token y conecta. Tus clientes te pedirán desde Telegram.</span></p>
+                            <div class="f-group"><label for="tg-token"><span data-i18n="s96">Token de BotFather</span></label><input id="tg-token" placeholder="123456:ABC-DEF…" autocomplete="off"></div>
+                            <button class="btn btn-primary" id="tg-connect-btn" style="width:100%"><i class="fa-brands fa-telegram"></i> <span data-i18n="s97">Conectar bot</span></button>
+                        </div>
+                        <div id="tg-status-connected" hidden>
+                            <p style="font-size:.9rem"><i class="fa-solid fa-circle-check" style="color:var(--green)"></i>
+                                <span data-i18n="s98">Bot conectado:</span> <b id="tg-username">@bot</b></p>
+                            <a class="btn btn-secondary" id="tg-open" target="_blank" rel="noopener" style="margin:8px 0;display:inline-flex"><i class="fa-brands fa-telegram"></i> <span data-i18n="s99">Abrir chat</span></a>
+                            <button class="btn btn-secondary" id="tg-diagnose-btn" style="margin-left:8px"><i class="fa-solid fa-stethoscope"></i> <span data-i18n="s318">Diagnóstico de Telegram</span></button>
+                            <button class="btn btn-danger" id="tg-disconnect-btn" style="margin-left:8px"><i class="fa-solid fa-link-slash"></i> <span data-i18n="s100">Desconectar</span></button>
+                            <div id="tg-diagnostics" class="muted" role="status" hidden style="font-size:.78rem;margin-top:8px;"></div>
+                            <p class="muted" style="font-size:.75rem;margin-top:10px;"><span data-i18n="s101">Las solicitudes confirmadas por tus clientes en Telegram
+                            aparecen abajo con el botón</span> <b><span data-i18n="s102">Crear pedido</span></b>.</p>
+                        </div>
+                    </div>
+                    <div class="panel-card">
+                        <h3><i class="fa-brands fa-whatsapp" style="color:#22C55E"></i> WhatsApp</h3>
+                        <p class="muted" style="font-size:.85rem;"><span data-i18n="s103">Tus clientes pueden contactarte por WhatsApp. Configura tu número en</span> <b><span data-i18n="s51">Ajustes</span></b>.</p>
+                        <p style="font-size:.9rem"><i class="fa-solid fa-phone"></i> <b id="ai-wa-num">—</b></p>
+                        <a class="btn btn-secondary" id="ai-wa-test" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> <span data-i18n="s104">Probar WhatsApp</span></a>
+                        <p class="muted" style="font-size:.75rem;margin-top:10px;"><span data-i18n="s105">Cuando el agente toma un pedido sin cuenta,
+                        puede entregarlo por WhatsApp a este número.</span></p>
+                    </div>
+                </div>
+                <div class="panel-card" style="margin-top:18px;">
+                    <h3><i class="fa-solid fa-comments"></i> <span data-i18n="s106">Conversaciones de tus clientes</span></h3>
+                    <div id="ai-chats-list" class="branches-list"></div><button id="chats-more" type="button" class="btn btn-secondary"><span data-i18n="s107">Cargar más conversaciones</span></button>
+                </div>
+            </section>
+
+            <!-- ===== Copiloto IA ===== -->
+            <section class="view" id="view-copilot" hidden>
+                <header class="view-head">
+                    <h2><span data-i18n="s44">Copiloto IA</span></h2>
+                    <span class="muted" style="font-size:.8rem;"><span data-i18n="s108">Crea y gestiona tu tienda conversando</span></span>
+                </header>
+                <div class="panel-card copilot-card">
+                    <div class="copilot-presets" id="copilot-presets">
+                        <button class="chip" data-q="Arma mi menú completo de pizzería con precios realistas" data-i18n-data-q="s114"><span data-i18n="s109">🍕 Generar menú completo</span></button>
+                        <button class="chip" data-q="Crea una promoción para el fin de semana" data-i18n-data-q="s115"><span data-i18n="s110">🎯 Promo del fin de semana</span></button>
+                        <button class="chip" data-q="Escribe mejores descripciones para mis productos" data-i18n-data-q="s116"><span data-i18n="s111">✍️ Mejorar descripciones</span></button>
+                        <button class="chip" data-q="Agrega una pizza vegetariana nueva" data-i18n-data-q="s117"><span data-i18n="s112">➕ Agregar producto</span></button>
+                        <button class="chip" data-q="Configura mi horario de lunes a domingo de 12pm a 10pm" data-i18n-data-q="s118"><span data-i18n="s113">🕐 Configurar horario</span></button>
+                    </div>
+                    <div class="chat-log chat-log-tall" id="copilot-log" role="log" aria-label="Conversación con el copiloto" data-i18n-aria-label="s285" tabindex="0"></div>
+                    <form id="copilot-form" class="chat-input-row">
+                        <input id="copilot-input" aria-label="Mensaje para el copiloto" placeholder="Pídeme lo que quieras: productos, promos, horarios, sucursales…" autocomplete="off" data-i18n-aria-label="s252" data-i18n-placeholder="s119">
+                        <button class="btn btn-primary" type="submit" id="copilot-send" title="Enviar" data-i18n-title="s93"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ===== Reportes ===== -->
+            <section class="view" id="view-reports" hidden>
+                <header class="view-head">
+                    <h2><span data-i18n="s45">Reportes</span></h2>
+                    <span class="muted" style="font-size:.8rem;"><span data-i18n="s120">Consulta completa del rango seleccionado</span></span>
+                </header>
+                <div class="report-controls">
+                    <label for="report-preset"><span data-i18n="s303">Preajuste</span></label>
+                    <select id="report-preset" class="branch-filter">
+                        <option value="7" data-i18n="s304">Últimos 7 días</option>
+                        <option value="30" data-i18n="s305">Últimos 30 días</option>
+                        <option value="90" data-i18n="s306">Últimos 90 días</option>
+                        <option value="month" data-i18n="s307">Este mes</option>
+                    </select>
+                    <label for="report-from"><span data-i18n="s121">Desde</span></label><input id="report-from" type="date"><label for="report-to"><span data-i18n="s122">Hasta</span></label><input id="report-to" type="date">
+                    <select id="report-channel" class="branch-filter" aria-label="Canal" data-i18n-aria-label="s296">
+                        <option value="" data-i18n="s297">Todos los canales</option>
+                        <option value="web" data-i18n="s298">Web</option>
+                        <option value="ai-chat" data-i18n="s299">Agente IA</option>
+                        <option value="telegram" data-i18n="s300">Telegram</option>
+                    </select>
+                    <select id="report-payment" class="branch-filter" aria-label="Estado de pago" data-i18n-aria-label="s290">
+                        <option value="" data-i18n="s291">Todos los pagos</option>
+                        <option value="paid" data-i18n="s293">Pagado</option>
+                        <option value="refunded" data-i18n="s294">Reembolsado</option>
+                        <option value="disputed" data-i18n="s295">En disputa</option>
+                    </select>
+                    <button id="reports-refresh" class="btn btn-secondary" type="button"><span data-i18n="s123">Consultar rango</span></button>
+                    <button id="reports-cancel" class="btn btn-secondary btn-sm" type="button" hidden><span data-i18n="s308">Cancelar consulta</span></button>
+                    <button id="reports-print" class="btn btn-secondary btn-sm" type="button"><i class="fa-solid fa-print"></i> <span data-i18n="s309">Imprimir informe</span></button>
+                </div>
+                <p id="reports-tz" class="muted" role="status" style="font-size:.78rem;margin:6px 0 0;"></p>
+                <p id="reports-note" role="status" class="muted"></p>
+                <div class="settings-grid">
+                    <div class="panel-card">
+                        <h3><i class="fa-solid fa-chart-column"></i> <span data-i18n="s124">Ingresos por día</span></h3>
+                        <div class="chart" id="chart-bars"></div>
+                    </div>
+                    <div class="panel-card">
+                        <h3><i class="fa-solid fa-ranking-star"></i> <span data-i18n="s125">Productos más vendidos</span></h3>
+                        <div id="top-products" class="top-list"></div>
+                    </div>
+                </div>
+                <div class="settings-grid" style="margin-top:18px;">
+                    <div class="panel-card">
+                        <h3><i class="fa-solid fa-store"></i> <span data-i18n="s126">Ingresos por sucursal</span></h3>
+                        <div id="branch-revenue" class="top-list"></div>
+                    </div>
+                    <div class="panel-card">
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="s127">Resumen</span></h3>
+                        <div id="reports-summary" class="top-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== Sucursales ===== -->
+            <section class="view" id="view-branches" hidden>
+                <header class="view-head">
+                    <h2><span data-i18n="s47">Sucursales</span></h2>
+                    <div class="head-actions">
+                        <button class="btn btn-secondary btn-sm" id="seed-branches-btn" title="Crea las sucursales de ejemplo" data-i18n-title="s128">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> <span data-i18n="s129">Cargar ejemplos</span>
+                        </button>
+                        <button class="btn btn-primary btn-sm" id="new-branch-btn">
+                            <i class="fa-solid fa-plus"></i> <span data-i18n="s130">Nueva sucursal</span>
+                        </button>
+                    </div>
+                </header>
+                <div class="panel-card">
+                    <div id="branches-list" class="branches-list"></div>
+                    <p class="muted menu-hint"><span data-i18n="s131">Cada sucursal tiene su propio punto de recogida, horario y WhatsApp.
+                    La tienda deja al cliente elegir dónde recoger; los pedidos llegan etiquetados por sucursal.</span></p>
+                </div>
+            </section>
+
+            <!-- ===== Cuentas (GOD) ===== -->
+            <section class="view" id="view-accounts" hidden>
+                <header class="view-head">
+                    <h2><span data-i18n="s48">Cuentas</span></h2>
+                    <span class="muted" style="font-size:.8rem;" id="accounts-count"></span>
+                </header>
+                <div class="menu-toolbar">
+                    <div class="menu-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="accounts-search" aria-label="Buscar tienda o email…" placeholder="Buscar tienda o email…" data-i18n-aria-label="s132" data-i18n-placeholder="s132">
+                    </div>
+                </div>
+                <div class="panel-card">
+                    <div id="accounts-list" class="branches-list"></div><button type="button" class="btn btn-secondary" id="accounts-more"><span data-i18n="s133">Cargar más tiendas</span></button>
+                </div>
+            </section>
+
+            <!-- ===== Licencias (GOD) ===== -->
+            <section class="view" id="view-licenses" hidden>
+                <header class="view-head">
+                    <h2><span data-i18n="s49">Licencias</span></h2>
+                    <button class="btn btn-primary btn-sm" id="open-license-modal-btn">
+                        <i class="fa-solid fa-plus"></i> <span data-i18n="s134">Generar código</span>
+                    </button>
+                </header>
+                <div class="menu-toolbar">
+                    <div class="menu-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="licenses-search" aria-label="Buscar código…" placeholder="Buscar código…" data-i18n-aria-label="s135" data-i18n-placeholder="s135">
+                    </div>
+                </div>
+                <div class="panel-card">
+                    <div id="licenses-list" class="branches-list"></div><button type="button" class="btn btn-secondary" id="licenses-more"><span data-i18n="s136">Cargar más licencias</span></button>
+                </div>
+                <p class="muted menu-hint"><span data-i18n="s137">Flujo: confirma el pago del cliente → genera su código → envíalo por WhatsApp → el cliente lo activa en Ajustes → Suscripción.</span></p>
+            </section>
+
+            <!-- ===== Leads (CRM de ventas, GOD) ===== -->
+            <section class="view" id="view-leads" hidden>
+                <header class="view-head">
+                    <h2><span data-i18n="s50">Leads</span></h2>
+                    <span class="muted" style="font-size:.8rem;"><span data-i18n="s138">Solicitudes de información desde la landing</span></span>
+                </header>
+                <div class="filter-row" id="lead-filters">
+                    <button class="filter-chip active" data-lf="nuevo"><span data-i18n="s139">Nuevos</span></button>
+                    <button class="filter-chip" data-lf="contactado"><span data-i18n="s140">Contactados</span></button>
+                    <button class="filter-chip" data-lf="ganado"><span data-i18n="s141">Ganados</span></button>
+                    <button class="filter-chip" data-lf="perdido"><span data-i18n="s142">Perdidos</span></button>
+                    <button class="filter-chip" data-lf="todos"><span data-i18n="s67">Todos</span></button>
+                </div>
+                <div id="leads-list" class="leads-list"></div><button type="button" class="btn btn-secondary" id="leads-more"><span data-i18n="s143">Cargar más leads</span></button>
+            </section>
+
+            <!-- ===== Menu ===== -->
+            <section class="view" id="view-menu" hidden>
+                <header class="view-head">
+                    <h2><span data-i18n="s46">Menú</span></h2>
+                    <div class="head-actions">
+                        <button class="btn btn-secondary btn-sm" id="seed-menu-btn" title="Copia los productos demo a tu menú" data-i18n-title="s144">
+                            <i class="fa-solid fa-cloud-arrow-up"></i> <span data-i18n="s145">Copiar menú demo</span>
+                        </button>
+                        <button class="btn btn-secondary btn-sm" id="menu-bulk-enable" title="Habilitar visibles" data-i18n-title="s320"><i class="fa-solid fa-eye"></i> <span data-i18n="s320">Habilitar visibles</span></button>
+                        <button class="btn btn-secondary btn-sm" id="menu-bulk-disable" title="Ocultar visibles" data-i18n-title="s321"><i class="fa-solid fa-eye-slash"></i> <span data-i18n="s321">Ocultar visibles</span></button>
+                        <button class="btn btn-primary btn-sm" id="new-product-btn">
+                            <i class="fa-solid fa-plus"></i> <span data-i18n="s146">Nuevo producto</span>
+                        </button>
+                    </div>
+                </header>
+                <div class="menu-toolbar">
+                    <div class="menu-search">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="search" id="menu-search" aria-label="Buscar producto…" placeholder="Buscar producto…" data-i18n-aria-label="s147" data-i18n-placeholder="s147">
+                    </div>
+                    <select id="menu-cat-filter" aria-label="Categoría" data-i18n-aria-label="s215">
+                        <option value="" data-i18n="s148">Todas las categorías</option>
+                    </select>
+                </div>
+                <div class="panel-card">
+                    <div class="menu-table" id="menu-table"></div>
+                </div>
+                <p class="muted menu-hint"><span data-i18n="s149">Los cambios se publican en tu tienda al instante.
+                ¿Sin tiempo? Pídele al</span> <b><span data-i18n="s44">Copiloto IA</span></b> <span data-i18n="s150">que arme el menú por ti.</span></p>
+            </section>
+
+            <!-- ===== Settings ===== -->
+            <section class="view" id="view-settings" hidden>
+                <header class="view-head"><h2><span data-i18n="s151">Ajustes del negocio</span></h2></header>
+
+                <div class="panel-card store-url-card" data-role-show="ownerOnly" style="margin-bottom:18px;">
+                    <h3><i class="fa-solid fa-link"></i> <span data-i18n="s152">Tu tienda online</span></h3>
+                    <div class="store-url-row">
+                        <input id="store-url" aria-label="Enlace de tu tienda" readonly disabled placeholder="…" data-i18n-aria-label="s250">
+                        <button class="btn btn-secondary btn-sm" id="copy-store-url" title="Copiar" data-i18n-title="s153"><i class="fa-regular fa-copy"></i></button>
+                        <button class="btn btn-secondary btn-sm" id="share-store-url" title="Compartir enlace" data-i18n-title="s317"><i class="fa-solid fa-share-nodes"></i></button>
+                        <button class="btn btn-secondary btn-sm" id="open-store-url" title="Abrir" data-i18n-title="s154"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+                    </div>
+                    <p class="muted" style="font-size:.75rem;margin-top:8px;"><span data-i18n="s155">Comparte este enlace: tus clientes ven tu menú,
+                    piden desde el chat IA y llegan sus pedidos aquí.</span></p>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="panel-card">
+                        <h3><i class="fa-solid fa-store"></i> <span data-i18n="s156">Tienda</span></h3>
+                        <div class="settings-conflict" id="settings-conflict" role="status" hidden>
+                            <span data-i18n="s279">Hay una versión guardada más reciente de esta configuración.</span>
+                            <button class="btn btn-secondary btn-sm" id="settings-conflict-reload" type="button"><span data-i18n="s280">Cargar guardada</span></button>
+                            <button class="btn btn-secondary btn-sm" id="settings-conflict-keep" type="button"><span data-i18n="s281">Seguir editando</span></button>
+                        </div>
+                        <div class="f-group"><label for="set-storeName"><span data-i18n="s157">Nombre</span></label><input id="set-storeName"></div>
+                        <div class="f-group"><label for="set-whatsapp"><span data-i18n="s158">WhatsApp (código de país + número, sin espacios)</span></label><input id="set-whatsapp" placeholder="5215512345678"></div>
+                        <div class="f-group"><label for="set-address"><span data-i18n="s159">Dirección</span></label><input id="set-address"></div>
+                        <div class="f-group"><label for="set-hours"><span data-i18n="s160">Horario</span></label><input id="set-hours"></div>
+                        <div class="f-group"><label for="set-hours-en"><span data-i18n="s310">Horario (EN)</span></label><input id="set-hours-en"></div>
+                        <div class="f-group"><label for="set-hours-pt"><span data-i18n="s311">Horario (PT)</span></label><input id="set-hours-pt"></div>
+                        <div class="f-group"><label for="set-tz"><span data-i18n="s316">Zona horaria del negocio</span></label>
+                            <select id="set-tz">
+                                <option value="America/Mexico_City">America/Mexico_City</option>
+                                <option value="America/Cancun">America/Cancun</option>
+                                <option value="America/Tijuana">America/Tijuana</option>
+                                <option value="America/Bogota">America/Bogota</option>
+                                <option value="America/Lima">America/Lima</option>
+                                <option value="America/Santiago">America/Santiago</option>
+                                <option value="America/Sao_Paulo">America/Sao_Paulo</option>
+                                <option value="America/Argentina/Buenos_Aires">America/Argentina/Buenos_Aires</option>
+                                <option value="America/New_York">America/New_York</option>
+                                <option value="America/Los_Angeles">America/Los_Angeles</option>
+                                <option value="Europe/Madrid">Europe/Madrid</option>
+                                <option value="UTC">UTC</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="panel-card">
+                        <h3><i class="fa-solid fa-palette"></i> <span data-i18n="s312">Marca e identidad</span></h3>
+                        <div class="f-group"><label for="set-instagram"><span data-i18n="s313">Instagram (usuario o URL)</span></label><input id="set-instagram" placeholder="@tupizzeria"></div>
+                        <div class="f-group"><label for="set-color"><span data-i18n="s314">Color principal (#RRGGBB)</span></label><input id="set-color" placeholder="#F97316" maxlength="7"></div>
+                        <div class="f-group"><label for="set-logo"><span data-i18n="s315">Logo (URL HTTPS)</span></label><input id="set-logo" placeholder="https://…"></div>
+                        <p class="muted" style="font-size:.75rem;"><span data-i18n="s169">Los cambios aplican en la tienda en segundos.</span></p>
+                    </div>
+                    <div class="panel-card">
+                        <h3><i class="fa-solid fa-credit-card"></i> <span data-i18n="s161">Pagos</span></h3>
+                        <label class="switch-row"><span><b><span data-i18n="s162">Efectivo al recoger</span></b><small><span data-i18n="s163">El cliente paga en tienda</span></small></span>
+                            <input type="checkbox" id="set-cashEnabled"><i class="sw"></i></label>
+                        <div class="f-group"><label for="set-currency"><span data-i18n="s164">Moneda de la tienda</span></label><select id="set-currency" aria-describedby="set-currency-note"><option value="MXN">MXN</option><option value="USD">USD</option><option value="BRL">BRL</option></select><small id="set-currency-note" role="status"><span data-i18n="s165">Admitidas: MXN, USD y BRL. Mercado Pago requiere MXN y una cuenta de México.</span></small></div>
+                        <p class="muted"><span data-i18n="s166">Los pagos de pedidos se depositan en la cuenta del proveedor de tu negocio. Una conexión aparece disponible después de validar su configuración.</span></p>
+                        <button id="providers-refresh" class="btn btn-secondary" type="button"><span data-i18n="s167">Consultar conexiones</span></button>
+                        <div id="provider-readiness" aria-live="polite"></div>
+                        <button class="btn btn-primary" id="save-settings-btn" style="width:100%;margin-top:6px;">
+                            <i class="fa-solid fa-floppy-disk"></i> <span data-i18n="s168">Guardar ajustes</span>
+                        </button>
+                        <p class="muted" style="font-size:.75rem;margin-top:10px;"><span data-i18n="s169">Los cambios aplican en la tienda en segundos.</span> <a href="https://pizzago.online/kb" data-admin-locale-link="true" target="_blank" rel="noopener" style="color:var(--primary)"><span data-i18n="s170">Guía de pagos paso a paso →</span></a></p>
+                    </div>
+                </div>
+
+                <details class="panel-card settings-collapse" data-role-show="ownerOnly" style="margin-top:18px;">
+                    <summary><i class="fa-solid fa-ticket"></i> <span data-i18n="s257">Cupones de descuento</span></summary>
+                    <div class="section-body">
+                    <p class="muted" style="font-size:.85rem;margin-bottom:10px;"><span data-i18n="s258">Crea códigos de descuento para compartir con tus clientes. El descuento se aplica y valida en el servidor al verificar el pedido.</span></p>
+                    <div id="coupons-list" class="branches-list"></div>
+                    <button class="btn btn-primary btn-sm" id="new-coupon-btn" style="margin-top:10px;"><i class="fa-solid fa-plus"></i> <span data-i18n="s259">Nuevo cupón</span></button>
+                    </div>
+                </details>
+
+                <details class="panel-card settings-collapse" data-role-show="ownerOnly" style="margin-top:18px;">
+                    <summary><i class="fa-solid fa-key"></i> <span data-i18n="s171">Suscripción</span></summary>
+                    <div class="section-body">
+                    <p class="muted" style="font-size:.85rem;margin-bottom:10px;"><span data-i18n="s172">Selecciona moneda y un medio disponible para pagar tu plan,
+                        o escribe el código que te enviamos por WhatsApp:</span></p>
+                    <div class="sub-plans" id="sub-plan-picks">
+                        <label class="switch-row" style="cursor:pointer"><span><b><span data-i18n="s173">Mensual</span></b><small><span data-i18n="s174">$49 USD · 30 días</span></small></span>
+                            <input type="radio" name="subPlan" value="mensual" checked><i class="sw"></i></label>
+                        <label class="switch-row" style="cursor:pointer"><span><b><span data-i18n="s175">Anual</span> <span style="color:var(--green)"><span data-i18n="s176">· 2 meses gratis</span></span></b><small><span data-i18n="s177">$490 USD · 365 días</span></small></span>
+                            <input type="radio" name="subPlan" value="anual"><i class="sw"></i></label>
+                    </div>
+                    <label for="sub-currency"><span data-i18n="s178">Moneda</span></label><select id="sub-currency"><option value="USD">USD</option><option value="MXN" data-i18n="s179">MXN · requiere precio publicado</option></select>
+                    <div id="sub-paypal-container" style="min-height:48px;margin-top:12px;"></div>
+                    <p class="muted" id="sub-pay-note" style="font-size:.75rem;margin-top:8px;"><span data-i18n="s180">Después de verificar el pago, tu código aparece en pantalla. Úsalo en Activar plan con la cuenta de esta tienda.</span></p>
+                    <div id="sub-code-result" hidden style="margin-top:12px;background:var(--green-soft,#E3F6EC);border-radius:12px;padding:14px;">
+                        <b style="font-size:.9rem"><span data-i18n="s181">🎉 ¡Pago recibido! Tu código:</span></b>
+                        <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
+                            <code id="sub-code-val" style="font-size:1rem;font-weight:800;letter-spacing:.04em;"></code>
+                            <button class="btn btn-secondary btn-sm" id="sub-code-copy" type="button"><i class="fa-regular fa-copy"></i> <span data-i18n="s153">Copiar</span></button>
+                        </div>
+                    </div>
+                    <form id="redeem-form-panel" class="redeem-form" style="margin-top:14px;">
+                        <input id="redeem-code-panel" aria-label="Código de activación" placeholder="PG-XXXX-XXXX-XXXX" autocomplete="off" data-i18n-aria-label="s196">
+                        <button class="btn btn-secondary" type="button" id="redeem-btn-panel"><i class="fa-solid fa-key"></i> <span data-i18n="s182">Activar plan</span></button>
+                    </form>
+                    <button class="btn btn-primary" id="contact-sales-panel" style="margin-top:10px;">
+                        <i class="fa-regular fa-envelope"></i> <span data-i18n="s183">Consultar con PizzaGo</span>
+                    </button>
+                    <p class="muted" style="font-size:.72rem;margin-top:10px;"><span data-i18n="s184">¿Dudas?</span> <a href="https://pizzago.online/kb" data-admin-locale-link="true" target="_blank" rel="noopener" style="color:var(--primary)"><span data-i18n="s185">Centro de ayuda</span></a> · <a href="mailto:agent@pizzago.online">agent@pizzago.online</a></p>
+                    </div>
+                </details>
+                <div class="panel-card" id="platform-prices" data-role-show="accounts" hidden>
+                    <h3><span data-i18n="s186">Precios de la plataforma en MXN</span></h3><p><span data-i18n="s187">Son precios comerciales independientes. Los precios USD se conservan.</span></p>
+                    <label for="price-mensual"><span data-i18n="s188">Plan mensual MXN</span></label><input id="price-mensual" type="number" min="0.01" step="0.01">
+                    <label for="price-anual"><span data-i18n="s189">Plan anual MXN</span></label><input id="price-anual" type="number" min="0.01" step="0.01">
+                    <label for="price-source"><span data-i18n="s190">Licencia de código MXN</span></label><input id="price-source" type="number" min="0.01" step="0.01">
+                    <button id="save-platform-prices" class="btn btn-primary" type="button"><span data-i18n="s191">Guardar precios MXN</span></button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ===== Candado: plan vencido (mecanismo modal: semántica de diálogo,
+         foco atrapado, fondo inerte, cierre solo por decisión de la app) ===== -->
+    <div class="modal-overlay plan-lock-overlay" id="plan-lock">
+        <div class="modal plan-lock-card" aria-labelledby="plan-lock-title">
+            <img src="assets/logo.webp" alt="">
+            <h2 id="plan-lock-title"><span data-i18n="s53">Tu tienda necesita atención</span></h2>
+            <p><span data-i18n="s54">Tu tienda</span> <b id="lock-store-name"></b> <span data-i18n="s55">tiene el plan vencido o está suspendida.
+            Contacta a PizzaGo para revisar tu cuenta. El</span>
+            <b><span data-i18n="s56">código de activación</span></b> <span data-i18n="s57">se emite después de verificar y confirmar el pago.</span></p>
+            <button class="btn btn-primary" id="lock-online-btn" type="button"><span data-i18n="s58">Elegir plan y pagar en línea</span></button>
+            <button class="btn btn-secondary btn-lg" id="lock-contact-btn" style="width:100%">
+                <i class="fa-regular fa-envelope"></i> <span data-i18n="s59">Contactar a PizzaGo</span>
+            </button>
+            <div class="lock-divider"><span><span data-i18n="s60">¿Ya pagaste?</span></span></div>
+            <form id="redeem-form" class="redeem-form">
+                <input id="redeem-code" aria-label="Código de activación" placeholder="PG-XXXX-XXXX-XXXX" autocomplete="off" required data-i18n-aria-label="s196">
+                <button class="btn btn-secondary" type="submit" id="redeem-btn"><i class="fa-solid fa-key"></i> <span data-i18n="s40">Activar</span></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== Modal: detalle de pedido ===== -->
+    <div class="modal-overlay" aria-hidden="true" id="order-modal">
+        <div class="modal">
+            <div class="modal-head"><h3 id="om-title"><span data-i18n="s192">Pedido</span></h3>
+                <button class="icon-btn" id="om-close" aria-label="Cerrar pedido" data-i18n-aria-label="s193"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="modal-body" id="om-body"></div>
+            <div class="modal-foot" id="om-foot"></div>
+        </div>
+    </div>
+
+    <!-- ===== Modal: conversación IA ===== -->
+    <div class="modal-overlay" aria-hidden="true" id="chat-modal">
+        <div class="modal">
+            <div class="modal-head"><h3 id="chatm-title"><span data-i18n="s194">Conversación</span></h3>
+                <button class="icon-btn" id="chatm-close" aria-label="Cerrar conversación" data-i18n-aria-label="s195"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="modal-body" id="chatm-body"></div>
+            <div class="modal-foot" id="chatm-foot"></div>
+        </div>
+    </div>
+
+    <!-- ===== Modal: generador de licencias (GOD) ===== -->
+    <div class="modal-overlay" aria-hidden="true" id="license-modal">
+        <div class="modal">
+            <div class="modal-head"><h3 id="lm-title"><span data-i18n="s196">Código de activación</span></h3>
+                <button class="icon-btn" id="lm-close" aria-label="Cerrar licencia" data-i18n-aria-label="s197"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="modal-body">
+                <p class="muted" style="font-size:.85rem;margin-bottom:10px;"><span data-i18n="s200">Tienda:</span> <b id="lm-store">—</b>
+                    <span id="lm-store-wa" class="muted"></span></p>
+                <div class="f-group">
+                    <label for="lm-plan"><span data-i18n="s201">Plan</span></label>
+                    <select id="lm-plan">
+                        <option value="mensual" data-i18n="s202">Mensual · $49 USD/mes (30 días)</option>
+                        <option value="anual" data-i18n="s203">Anual · $490 USD (365 días)</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" id="gen-license-btn" style="width:100%">
+                    <i class="fa-solid fa-bolt"></i> <span data-i18n="s134">Generar código</span>
+                </button>
+                <div id="lm-code" hidden style="text-align:center;margin-top:14px;">
+                    <p class="muted" style="font-size:.78rem;margin-bottom:6px;"><span data-i18n="s204">Envíale este código al cliente:</span></p>
+                    <div class="license-code" id="lm-code-val">PG-XXXX-XXXX-XXXX</div>
+                    <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;">
+                        <button class="btn btn-secondary btn-sm" id="lm-copy"><i class="fa-regular fa-copy"></i> <span data-i18n="s153">Copiar</span></button>
+                        <a class="btn btn-primary btn-sm" id="lm-wa-send" target="_blank" rel="noopener" hidden>
+                            <i class="fa-brands fa-whatsapp"></i> <span data-i18n="s205">Enviar por WhatsApp</span></a>
+                    </div>
+                    <p class="muted" style="font-size:.72rem;margin-top:10px;"><span data-i18n="s206">El cliente lo activa en</span>
+                    <b><span data-i18n="s207">Ajustes → Suscripción</span></b> <span data-i18n="s208">(o al entrar con el candado). La vigencia se suma al período activo restante.</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Modal: editor de producto ===== -->
+    <div class="modal-overlay" aria-hidden="true" id="product-modal">
+        <div class="modal modal-wide">
+            <div class="modal-head"><h3 id="pm-title"><span data-i18n="s146">Nuevo producto</span></h3>
+                <button class="icon-btn" id="pm-close" aria-label="Cerrar producto" data-i18n-aria-label="s198"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="modal-body">
+                <form id="product-form">
+                    <div class="form-3col">
+                        <div class="f-group"><label for="admin-field-6"><span data-i18n="s209">Nombre (ES) *</span></label><input name="name" required id="admin-field-6"></div>
+                        <div class="f-group"><label for="admin-field-7"><span data-i18n="s210">Name (EN)</span></label><input name="nameEn" id="admin-field-7"></div>
+                        <div class="f-group"><label for="pm-name-pt"><span data-i18n="s211">Nome (PT)</span></label><input name="namePt" id="pm-name-pt" maxlength="100"></div>
+                    </div>
+                    <div class="f-group"><label for="admin-field-8"><span data-i18n="s212">Descripción (ES)</span></label><textarea name="desc" rows="2" id="admin-field-8"></textarea></div>
+                    <div class="f-group"><label for="admin-field-9"><span data-i18n="s213">Description (EN)</span></label><textarea name="descEn" rows="2" id="admin-field-9"></textarea></div>
+                    <div class="f-group"><label for="pm-desc-pt"><span data-i18n="s214">Descrição (PT)</span></label><textarea name="descPt" rows="2" id="pm-desc-pt" maxlength="500"></textarea></div>
+                    <div class="form-2col">
+                        <div class="f-group"><label for="pm-cat"><span data-i18n="s215">Categoría</span></label><select name="cat" id="pm-cat"></select></div>
+                        <div class="f-group"><label for="admin-field-10"><span data-i18n="s216">Insignia</span></label>
+                            <select name="badge" id="admin-field-10">
+                                <option value="" data-i18n="s217">— sin insignia —</option>
+                                <option value="popular" data-i18n="s218">Popular</option>
+                                <option value="nuevo" data-i18n="s219">Nuevo</option>
+                                <option value="oferta" data-i18n="s220">Oferta</option>
+                                <option value="picante" data-i18n="s221">Picante</option>
+                                <option value="veggie" data-i18n="s222">Veggie</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-2col">
+                        <div class="f-group"><label for="admin-field-11"><span data-i18n="s223">Precio base de la tienda *</span> <small class="muted"><span data-i18n="s224">(si no usa tamaños)</span></small></label><input name="price" type="number" min="0" step="0.01" id="admin-field-11"></div>
+                        <div class="f-group"><label for="admin-field-12"><span data-i18n="s225">Precio tachado (ofertas)</span></label><input name="strikePrice" type="number" min="0" step="0.01" id="admin-field-12"></div>
+                    </div>
+                    <div class="f-group"><label for="admin-field-13"><span data-i18n="s226">URL de imagen</span></label><input name="image" placeholder="https://…" id="admin-field-13"></div>
+                    <div class="form-3col">
+                        <div class="f-group"><label for="admin-field-14"><span data-i18n="s227">Rating verificado 0–5</span></label><input name="rating" type="number" min="0" max="5" step="0.1" value="0" id="admin-field-14"></div>
+                        <div class="f-group"><label for="admin-field-15"><span data-i18n="s228">Reseñas verificadas</span></label><input name="reviews" type="number" min="0" step="1" value="0" id="admin-field-15"></div>
+                        <div class="f-group"><label for="admin-field-16"><span data-i18n="s229">Minutos</span></label><input name="mins" type="number" min="1" step="1" value="15" id="admin-field-16"></div>
+                    </div>
+
+                    <div class="f-group">
+                        <label><span data-i18n="s230">Tamaños</span> <small class="muted"><span data-i18n="s231">(nombre ES, traducciones EN/PT opcionales y precio; deja vacío si usa precio base)</span></small></label>
+                        <div id="pm-sizes"></div>
+                        <button type="button" class="btn btn-secondary btn-sm" id="pm-add-size"><i class="fa-solid fa-plus"></i> <span data-i18n="s232">Agregar tamaño</span></button>
+                    </div>
+
+                    <div class="f-group groups-editor">
+                        <div class="groups-editor-head">
+                            <label><span data-i18n="s282">Grupos de opciones</span> <small class="muted"><span data-i18n="s234">masa, salsas, extras…</span></small></label>
+                            <label class="switch-row groups-adv-toggle"><span><b><span data-i18n="s283">Modo avanzado (JSON)</span></b></span>
+                                <input type="checkbox" id="pm-groups-advanced"><i class="sw"></i></label>
+                        </div>
+                        <div id="pm-groups" class="groups-list"></div>
+                        <textarea name="groupsJson" rows="5" placeholder="[]" id="admin-field-17" hidden aria-label="Grupos de opciones (JSON avanzado)" data-i18n-aria-label="s233"></textarea>
+                        <button type="button" class="btn btn-secondary btn-sm" id="pm-add-group"><i class="fa-solid fa-plus"></i> <span data-i18n="s284">Agregar grupo de opciones</span></button>
+                        <p class="groups-error" id="pm-groups-error" role="status" hidden></p>
+                        <small class="muted"><span data-i18n="s235">Traducciones opcionales: nameEn/namePt para grupos, labelEn/labelPt para opciones. Ejemplo (modo avanzado):</span></small><code>[{"name":"Salsa","nameEn":"Sauce","namePt":"Molho","type":"radio","required":true,"choices":[{"label":"Picante","labelEn":"Spicy","labelPt":"Apimentado","price":0}]}]</code>
+                    </div>
+
+                    <label class="switch-row"><span><b><span data-i18n="s236">Disponible</span></b><small><span data-i18n="s237">Visible y ordenable en la tienda</span></small></span>
+                        <input type="checkbox" name="available" checked><i class="sw"></i></label>
+                </form>
+            </div>
+            <div class="modal-foot">
+                <button class="btn btn-secondary" id="pm-cancel"><span data-i18n="s238">Cancelar</span></button>
+                <button class="btn btn-secondary" id="pm-preview"><i class="fa-solid fa-store"></i> <span data-i18n="s319">Ver la tienda</span></button>
+                <button class="btn btn-primary" id="pm-save"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="s239">Guardar producto</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Modal: editor de sucursal ===== -->
+    <div class="modal-overlay" aria-hidden="true" id="branch-modal">
+        <div class="modal">
+            <div class="modal-head"><h3 id="bm-title"><span data-i18n="s130">Nueva sucursal</span></h3>
+                <button class="icon-btn" id="bm-close" aria-label="Cerrar sucursal" data-i18n-aria-label="s199"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="modal-body">
+                <div class="f-group"><label for="br-name"><span data-i18n="s240">Nombre *</span></label><input id="br-name" placeholder="Sucursal Centro" data-i18n-placeholder="s241"></div>
+                <div class="f-group"><label for="br-address"><span data-i18n="s159">Dirección</span></label><input id="br-address" placeholder="Calle y número, colonia" data-i18n-placeholder="s242"></div>
+                <div class="form-2col">
+                    <div class="f-group"><label for="br-phone"><span data-i18n="s243">WhatsApp / Teléfono</span></label><input id="br-phone" placeholder="5512345678"></div>
+                    <div class="f-group"><label for="br-hours"><span data-i18n="s160">Horario</span></label><input id="br-hours" placeholder="Lun–Dom 12:00–22:00" data-i18n-placeholder="s244"></div>
+                </div>
+                <label class="switch-row"><span><b><span data-i18n="s245">Activa</span></b><small><span data-i18n="s246">Visible en el selector de la tienda</span></small></span>
+                    <input type="checkbox" id="br-active" checked><i class="sw"></i></label>
+                <label class="switch-row"><span><b><span data-i18n="s253">Entrega a domicilio</span></b><small><span data-i18n="s254">El cliente recibe en la dirección indicada</span></small></span>
+                    <input type="checkbox" id="br-delivery"><i class="sw"></i></label>
+                <div class="form-2col" id="br-delivery-fields" hidden>
+                    <div class="f-group"><label for="br-delivery-fee"><span data-i18n="s255">Tarifa de delivery</span></label><input type="number" id="br-delivery-fee" min="0" step="1" placeholder="35"></div>
+                    <div class="f-group"><label for="br-delivery-min"><span data-i18n="s256">Pedido mínimo</span></label><input type="number" id="br-delivery-min" min="0" step="1" placeholder="200"></div>
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn btn-secondary" id="bm-cancel"><span data-i18n="s238">Cancelar</span></button>
+                <button class="btn btn-primary" id="bm-save"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="s247">Guardar sucursal</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Modal: editor de cupón ===== -->
+    <div class="modal-overlay" aria-hidden="true" id="coupon-modal">
+        <div class="modal">
+            <div class="modal-head"><h3 id="cm-title"><span data-i18n="s259">Nuevo cupón</span></h3>
+                <button class="icon-btn" id="cm-close" aria-label="Cerrar cupón" data-i18n-aria-label="s199"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="modal-body">
+                <div class="f-group"><label for="cm-code"><span data-i18n="s261">Código del cupón *</span></label><input id="cm-code" maxlength="40" placeholder="PIZZA10" data-i18n-placeholder="s262" autocomplete="off" style="text-transform:uppercase"></div>
+                <div class="form-2col">
+                    <div class="f-group"><label for="cm-kind"><span data-i18n="s263">Tipo de descuento</span></label>
+                        <select id="cm-kind"><option value="percent" data-i18n="s264">Porcentaje (1–90%)</option><option value="fixed" data-i18n="s265">Monto fijo</option></select></div>
+                    <div class="f-group"><label for="cm-value"><span data-i18n="s266">Valor *</span></label><input type="number" id="cm-value" min="0" step="1" placeholder="10"><small class="muted" style="font-size:.72rem"><span data-i18n="s267">10 = 10% o 10 de la moneda</span></small></div>
+                </div>
+                <div class="form-2col">
+                    <div class="f-group"><label for="cm-min"><span data-i18n="s268">Mínimo de compra (opcional)</span></label><input type="number" id="cm-min" min="0" step="1" placeholder="200"></div>
+                    <div class="f-group"><label for="cm-expires"><span data-i18n="s271">Vence (opcional)</span></label><input type="date" id="cm-expires"></div>
+                </div>
+                <div class="f-group"><label for="cm-label"><span data-i18n="s269">Descripción corta (opcional)</span></label><input id="cm-label" maxlength="80" placeholder="10% en pizzas" data-i18n-placeholder="s270"></div>
+                <div class="form-2col">
+                    <div class="f-group"><label for="cm-maxuses"><span data-i18n="s272">Usos máximos (opcional)</span></label><input type="number" id="cm-maxuses" min="1" step="1" placeholder="100"></div>
+                    <div></div>
+                </div>
+                <label class="switch-row"><span><b><span data-i18n="s273">Un uso por cliente</span></b></span>
+                    <input type="checkbox" id="cm-once"><i class="sw"></i></label>
+                <label class="switch-row"><span><b><span data-i18n="s274">Activo</span></b></span>
+                    <input type="checkbox" id="cm-active" checked><i class="sw"></i></label>
+            </div>
+            <div class="modal-foot">
+                <button class="btn btn-secondary" id="cm-cancel"><span data-i18n="s238">Cancelar</span></button>
+                <button class="btn btn-primary" id="cm-save"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="s275">Guardar cupón</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Hoja: más secciones (móvil) ===== -->
+    <div class="modal-overlay" aria-hidden="true" id="more-nav-modal">
+        <div class="modal">
+            <div class="modal-head"><h3 id="mn-title"><span data-i18n="s277">Más secciones</span></h3>
+                <button class="icon-btn" id="mn-close" aria-label="Cerrar" data-i18n-aria-label="s199"><i class="fa-solid fa-xmark"></i></button></div>
+            <div class="modal-body">
+                <div class="more-grid" id="more-nav-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== Modal: confirmación de marca (destructivo) ===== -->
+    <div class="modal-overlay" aria-hidden="true" id="confirm-modal">
+        <div class="modal modal-confirm">
+            <div class="cd-icon-wrap"><i class="fa-solid fa-triangle-exclamation" id="cd-icon"></i></div>
+            <h3 id="cd-title">Confirmar</h3>
+            <p id="cd-text"></p>
+            <div class="modal-foot">
+                <button class="btn btn-secondary" id="cd-cancel"><span data-i18n="s238">Cancelar</span></button>
+                <button class="btn btn-danger" id="cd-accept">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="admin-footer"><a href="/privacy"><span data-i18n="s248">Privacidad</span></a></footer>
+
+    <!-- ===== Toasts ===== -->
+    <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+    <script defer src="config.js"></script>
+    <script defer src="core.js"></script>
+    <script defer src="icons.js"></script>
+    <script defer src="menu-data.js"></script>
+    <script defer src="admin-i18n.js"></script>
+    <script defer src="admin.js"></script>
+<script src="analytics.js" defer></script>
+</body>
+</html>

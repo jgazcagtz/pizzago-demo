@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Centro de ayuda · PizzaGo! System</title>
+    <meta name="description" content="Guías paso a paso de PizzaGo: configura tu tienda, tu menú, tus pagos (PayPal, PayPal.me, Stripe, Mercado Pago), el agente IA y tu plan. En español, inglés y portugués.">
+    <link rel="canonical" href="https://pizzago.online/kb">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://pizzago.online/kb">
+    <meta property="og:title" content="Centro de ayuda · PizzaGo! System">
+    <meta property="og:description" content="Guías trilingües: tienda, menú, pagos, agente IA y plan.">
+    <meta property="og:image" content="https://pizzago.online/assets/og/og-es.jpg">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="PizzaGo! System: el sistema completo para pizzerías — tienda online, delivery, panel en vivo, agente IA y pagos propios.">
+        <meta property="og:locale" content="es_ES">
+    <meta property="og:locale:alternate" content="en_US">
+        <meta property="og:locale:alternate" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="icon" href="/assets/icons/favicon-16.png" sizes="16x16" type="image/png">
+    <link rel="icon" href="/assets/icons/favicon.ico" sizes="32x32">
+    <!--kb-faq-jsonld:start-->
+<script type="application/ld+json">
+    {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": "https://pizzago.online/kb#es-faq",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Inicio rápido: configura tu tienda",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La prueba dura 30 días, sin tarjeta. Entra a app.pizzago.online . Crea una cuenta con correo y contraseña o usa un proveedor habilitado; no necesitas Gmail. Verifica el correo antes de completar el alta. Abre el enlace recibido y actualiza la sesión. En Ajustes configura nombre, WhatsApp, dirección, horario y moneda; agrega menú y sucursales. En Ajustes → Pagos revisa qué métodos están listos antes de compartir el enlace de tu tienda. Google, Facebook y Microsoft dependen de la configuración del servicio. Los botones deshabilitados no permiten acceder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ponle tu marca (white-label)",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El nombre, el logo, los colores y la moneda viven en config.js , el único archivo que tocas para personalizar todo. name : el nombre comercial de tu pizzería. logo : ruta o URL de tu logo (cuadrado, ~512px). colors : colores primario y acento en hexadecimal. currency : código, símbolo y posición del símbolo. La tienda, el panel y la landing toman los cambios solos. Si compraste la Licencia Código, este archivo es tu kit de marca para cada cliente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Arma tu menú",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En Menú del panel creas categorías y productos. Cada producto acepta: Tamaños con precio propio (ej. Chica $199, Grande $313). Grupos de opciones (masa, extras) con cargos extra opcionales. Nombre y descripción en inglés para la tienda bilingüe (y portugués). Etiqueta (Popular, Nuevo, Oferta, Picante, Veggie) e imagen. Guardas y la tienda pública se actualiza en segundos. Usa el interruptor «disponible» para ocultar algo sin borrarlo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sucursales y horarios",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada sucursal tiene su dirección, horario y WhatsApp. El cliente elige dónde recoger y el pedido llega etiquetado a esa sucursal. Ve a Sucursales en el panel. Agrega una por cada ubicación física. Marca cuál está activa. Puedes pausar pedidos de una sola sucursal. Si trabajas con una sola ubicación, deja una sola activa y listo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Crea cupones de descuento",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En Ajustes → Cupones de descuento creas códigos que tus clientes escriben al pagar. El descuento se calcula y valida en el servidor cuando el pedido se verifica: el precio nunca sale del navegador. Pulsa Nuevo cupón y escribe el código (letras/números, hasta 40 caracteres, ej. PIZZA10). Elige el tipo: porcentaje (entre 1 y 90%) o monto fijo en tu moneda. Opcional: mínimo de compra, fecha de vencimiento, usos máximos y «un uso por cliente». Comparte el código. El cliente lo escribe en el checkout y ve el descuento en su total. Con el interruptor Activo pausas un cupón sin borrarlo. El contador de usos lo lleva el servidor: cuando un pedido se confirma, se registra automáticamente. Los pedidos anteriores conservan su descuento aunque luego elimines el cupón."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Entrega a domicilio por sucursal",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La entrega se activa por sucursal : cada ubicación decide si entrega, su tarifa y su pedido mínimo. Ve a Sucursales y edita una ubicación. Activa Entrega a domicilio y define tarifa (ej. 35) y pedido mínimo (ej. 200), en tu moneda. Guarda. En la tienda, la sucursal muestra «Delivery: tarifa · mín.» y el cliente puede elegir entrega con su dirección. El servidor exige la dirección completa y el mínimo de la sucursal antes de aceptar el pedido; la tarifa se suma al total y se muestra desglosada en el checkout y en el pedido del panel. Si una sucursal no tiene entrega, el checkout pasa automáticamente a recogida en tienda."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué métodos están disponibles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ajustes → Pagos muestra si cada proveedor está listo y qué falta. El checkout habilita únicamente métodos disponibles para la tienda y moneda. PayPal, Stripe y Mercado Pago integrados: el servidor calcula el total y verifica el pago con el proveedor. Efectivo y enlaces manuales existentes: registran un pedido con pago pendiente; el propietario confirma el dinero recibido. Las conexiones de prueba no habilitan cobros reales. Métodos y comisiones del proveedor dependen de la cuenta y el país. Mercado Pago integrado requiere una cuenta de México y precios MXN."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Conectar PayPal integrado",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En Ajustes → Pagos → PayPal introduce ID de comercio, Client ID, Client Secret y Webhook ID de la misma cuenta y entorno. Elige Sandbox para pruebas o Live para producción y guarda mediante el formulario seguro del panel. Completa la verificación de pagos de prueba y webhooks con la administración del servicio. Un Client ID por sí solo no habilita cobros. Espera el estado listo. No pegues secretos en archivos públicos ni los envíes por chat. Volver del checkout no confirma el pago; debe verificarlo el servidor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PayPal.me y enlaces manuales",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si tu tienda ya tiene un enlace manual configurado, puede aparecer como pago pendiente de confirmación. El panel actual prioriza conexiones integradas. PayPal.me incorpora el total cuando su moneda coincide con la del pedido. Verifica destinatario, moneda e importe. Los enlaces fijos pueden tener otro importe y no se ajustan automáticamente al carrito. Confirma el cobro en el panel solo después de recibir el importe correcto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Conectar Stripe",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En Ajustes → Pagos pulsa Conectar Stripe. Completa el alta o revisión de tu cuenta en Stripe y vuelve al panel. Revisa el estado. La administración del servicio debe completar la configuración y verificación antes de activar cobros. El checkout integrado usa el total del pedido. Los métodos disponibles dependen del proveedor y de tu cuenta. Un Payment Link manual existente permanece pendiente hasta que confirmes el importe recibido."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Conectar Mercado Pago",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En Ajustes → Pagos pulsa Conectar Mercado Pago y autoriza la cuenta de tu negocio en el proveedor. Vuelve al panel y revisa el estado; si falta configuración o verificación de la plataforma, contacta con la administración del servicio. Usa una cuenta de México y precios MXN para la integración actual. El servidor verifica vendedor, importe, moneda y estado. Un pago en procesamiento todavía no está cobrado. Las formas de pago dependen de lo que ofrezca el proveedor para esa operación."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cómo llegan y se manejan los pedidos",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El panel (app.pizzago.online) muestra cada pedido en vivo y suena al entrar. Los estados: Recibido → bótalo a Preparando al meterlo al horno. Listo → el cliente lo ve en su celular al instante. Entregado al recogerlo. Cancelado si no procede. En cada pedido tienes el botón Notificar por WhatsApp para avisar al cliente con un toque."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Confirmar un pago recibido",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PayPal, Stripe y Mercado Pago integrados se confirman mediante verificación del proveedor. Para efectivo o enlaces manuales, comprueba el importe recibido y pulsa Confirmar pago recibido en el pedido. El servidor valida y registra la confirmación. «Pedido recibido» no significa «pagado»; los reportes distinguen pagos pendientes y confirmados."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Agente de chat en tu tienda",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El agente conversa con tus clientes, les ayuda a armar el pedido y pide nombre y teléfono antes de cerrar. Solo vende lo que está en tu menú — nunca inventa productos. En el panel: Agente IA . Actívalo, ponle nombre y elige personalidad (amigable, profesional, divertido). Escribe el mensaje de bienvenida. Prueba el chat ahí mismo. Cuando un cliente confirma, el chat queda marcado «¡quiere ordenar!» y con un clic lo conviertes en pedido real."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pedidos por Telegram",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Crea tu bot con @BotFather en Telegram (/newbot) y copia el token. En el panel: Agente IA → Telegram → Conectar, pega el token. Comparte el enlace de tu bot en tus redes: tus clientes piden por chat igual que en la tienda. Los pedidos de Telegram llegan al mismo panel, etiquetados por canal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pagar y activar mi plan",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Abre Precios o Ajustes → Suscripción. Elige un plan y moneda disponibles y revisa el precio del checkout. Selecciona un proveedor habilitado. Una conexión pendiente de configuración o verificación no permite pagar. Al volver, espera la verificación. El código aparece cuando el servidor confirma la compra. En el panel usa el código en Activar plan con tu cuenta verificada. Si cierras la página, vuelve con la misma cuenta y navegador para recuperar el intento guardado. Conserva el recibo y no pagues otra vez mientras se procesa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Activar un código recibido",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Entra con la cuenta verificada de la tienda autorizada. En Ajustes → Suscripción pega el código PG-… y pulsa Activar plan. El servidor comprueba disponibilidad y cuenta autorizada; un código vinculado a otra cuenta no puede transferirse desde el navegador. Los 30 o 365 días se suman al período activo restante, o comienzan al activar si ya venció. Reintentar el mismo código activado no añade días otra vez."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa cuando termina mi plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La tienda deja de aceptar nuevos pedidos al vencer el acceso. Renovar no borra tu menú, pedidos ni ajustes. Revisa el estado en Ajustes → Suscripción y renueva con un método habilitado o código válido. La compra de código fuente es una oferta distinta: la descarga se entrega tras verificar la compra; alojamiento y proveedores externos requieren configuración propia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mi tienda dice «no está recibiendo pedidos»",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Revisa que tu plan esté activo (Ajustes → Suscripción). Si venció, renueva y vuelve al aire. Revisa en Sucursales que tengas al menos una sucursal activa. Si tu estado es «suspendido», escríbenos — normalmente es por datos de pago pendientes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "No me llegan pedidos al panel",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Confirma que estás en el panel de TU tienda (si manejas varias, revisa el selector). Pide una prueba tú mismo desde la tienda pública y mira el panel. Revisa que el navegador no esté en segundo plano cerrado: el panel necesita una pestaña abierta para sonar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "El pago sigue pendiente",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En efectivo o enlaces manuales, confirma en el panel después de comprobar el dinero recibido. En PayPal, Stripe y Mercado Pago integrados, vuelve al checkout para consultar el estado verificado por el servidor. Una redirección de regreso no prueba el cobro. Si la discrepancia continúa, contacta con soporte con la referencia de la transacción, sin volver a pagar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pagué mi plan y no veo el código",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Busca el recibo y la referencia en el correo o historial del proveedor utilizado; comprueba importe, moneda y estado. Vuelve a la compra con la misma cuenta y navegador para recuperar el intento. Si no se resuelve, escribe a agent@pizzago.online con la referencia y el correo de tu cuenta. El código se emite después de verificar el pago. No envíes contraseñas, secretos ni datos completos de tarjetas, ni repitas el pago mientras se investiga."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://pizzago.online/kb#en-faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quick start: set up your store",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The trial lasts 30 days without a card. Open app.pizzago.online . Create an email/password account or use an enabled provider; Gmail is not required. Verify your email before completing onboarding. Open the emailed link and refresh your session. In Settings, configure name, WhatsApp, address, hours and currency; add your menu and branches. In Settings → Payments, check which methods are ready before sharing your store link. Google, Facebook and Microsoft depend on service configuration. Disabled buttons cannot start sign-in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Make it yours (white-label)",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Name, logo, colors and currency live in config.js — the single file you edit to rebrand everything. name : your brand's commercial name. logo : path or URL to a square logo (~512px). colors : primary and accent colors (hex). currency : code, symbol and symbol position. The storefront, admin panel and landing page pick up every change automatically. Code License owners: this file is your per-client branding kit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Build your menu",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In the Menu view you create categories and products. Each product supports: Sizes with their own price (e.g. Small $199, Large $313). Option groups (crust, extras) with optional surcharges. English names/descriptions for the bilingual storefront (and Portuguese). Badges (Popular, New, Deal, Spicy, Veggie) and images. Save and the public store updates within seconds. Use the “available” switch to hide an item without deleting it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Branches and hours",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each branch has its address, hours and WhatsApp. Customers pick where to pick up and orders arrive tagged for that branch. Go to Branches in the panel. Add one per physical location. Mark the active one. You can pause orders for a single branch. Single location? Keep one active branch and you're done."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Create discount coupons",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Settings → Discount coupons you create codes your customers type at checkout. The discount is calculated and validated on the server when the order is quoted — the price never comes from the browser. Select New coupon and enter the code (letters/numbers, up to 40 characters, e.g. PIZZA10). Pick the type: percentage (1 to 90%) or fixed amount in your currency. Optional: purchase minimum, expiration date, maximum uses and “one use per customer”. Share the code. The customer types it at checkout and sees the discount in their total. The Active switch pauses a coupon without deleting it. The usage counter is server-side: each confirmed order is recorded automatically. Previous orders keep their discount even if you later delete the coupon."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Home delivery per branch",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Delivery is enabled per branch : each location decides whether it delivers, its fee and its minimum order. Go to Branches and edit a location. Turn on Home delivery and set the fee (e.g. 35) and minimum (e.g. 200), in your currency. Save. The storefront shows “Delivery: fee · min.” for that branch and customers can choose delivery with their address. The server enforces the complete address and the branch minimum before accepting the order; the fee is added to the total and shown broken out at checkout and in the panel order. If a branch has no delivery, checkout automatically switches to store pickup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which methods are available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Settings → Payments shows provider readiness and missing requirements. Checkout enables only methods available for the store and currency. Integrated PayPal, Stripe and Mercado Pago: the server calculates the total and verifies payment with the provider. Cash and existing manual links: create an order with payment pending; the owner confirms receipt. Test connections do not enable real charges. Provider methods and fees depend on the account and country. Integrated Mercado Pago requires a Mexico account and MXN prices."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Connect integrated PayPal",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Settings → Payments → PayPal enter merchant ID, Client ID, Client Secret and Webhook ID from the same account and environment. Select Sandbox for testing or Live for production and save through the secure panel form. Complete test-payment and webhook verification with the service administrator. A Client ID alone does not enable charges. Wait for ready status. Do not put secrets in public files or send them through chat. Returning from checkout does not confirm payment; the server must verify it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PayPal.me and manual links",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An existing manual link may appear as payment awaiting confirmation. The current panel prioritizes integrated connections. PayPal.me includes the total when its currency matches the order. Check recipient, currency and amount. Fixed links can have a different amount and do not automatically adjust to the cart. Confirm receipt in the panel only after receiving the correct amount."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Connect Stripe",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Settings → Payments select Connect Stripe. Complete account onboarding or review at Stripe and return to the panel. Check status. The service administrator must complete configuration and verification before charges are activated. Integrated checkout uses the order total. Available methods depend on the provider and account. An existing manual Payment Link stays pending until you confirm the amount received."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Connect Mercado Pago",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In Settings → Payments select Connect Mercado Pago and authorize your business account at the provider. Return and check status; contact the service administrator if platform configuration or verification is missing. Use a Mexico account and MXN prices for the current integration. The server verifies seller, amount, currency and status. A processing payment is not yet collected. Payment methods depend on what the provider offers for that transaction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How orders arrive and are managed",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The panel (app.pizzago.online) shows every order live and plays a sound on new ones. Statuses: Received → move to Preparing when it hits the oven. Ready → the customer sees it on their phone instantly. Delivered on pickup. Cancelled if it doesn't go through. Every order has a Notify via WhatsApp button to ping the customer in one tap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Confirm a received payment",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Integrated PayPal, Stripe and Mercado Pago confirm through provider verification. For cash or manual links, check the amount received and select Confirm payment received in the order. The server validates and records confirmation. “Order received” does not mean “paid”; reports distinguish pending and confirmed payments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Chat agent on your storefront",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The agent chats with customers, helps them build the order and asks for name and phone before closing. It only sells what's on your menu — it never invents items. Panel → AI Agent . Enable it, give it a name and pick a persona (friendly, professional, funny). Write the welcome message. Test the chat right there. When a customer confirms, the chat is flagged “wants to order!” and you convert it into a real order with one click."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Telegram ordering",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Create your bot with @BotFather on Telegram (/newbot) and copy the token. Panel: AI Agent → Telegram → Connect, paste the token. Share your bot link on socials — customers order by chat just like on the storefront. Telegram orders arrive in the same panel, tagged by channel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pay for and activate my plan",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open Pricing or Settings → Subscription. Select an available plan and currency and check the checkout price. Select an enabled provider. A connection awaiting configuration or verification cannot accept payment. On return, wait for verification. The code appears after the server confirms the purchase. In the panel use the code with Activate plan from your verified account. If you close the page, return with the same account and browser to recover the saved attempt. Keep the receipt and do not pay again while processing continues."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Activate a received code",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sign in with the verified account for the authorized store. In Settings → Subscription paste the PG-… code and select Activate plan. The server checks availability and account ownership; a code bound to another account cannot be transferred through the browser. The 30 or 365 days extend the remaining active period, or start at activation if expired. Retrying the same activated code does not add the days again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when my plan expires?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The store stops accepting new orders when access expires. Renewal does not erase your menu, orders or settings. Check Settings → Subscription and renew through an enabled method or valid code. Source-code purchase is a separate offer: download is delivered after purchase verification; hosting and external providers require their own configuration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "My store says it is “not accepting orders”",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check your plan is active (Settings → Subscription). If it expired, renew and you're live again. Check Branches: you need at least one active branch. If your status is “suspended”, write to us — it's usually a pending billing matter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Orders are not reaching my panel",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Make sure you're in YOUR store's panel (with several stores, check the selector). Place a test order yourself from the public store and watch the panel. The panel needs an open browser tab to play sounds and update live."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Payment is still pending",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For cash or manual links, confirm in the panel after checking the money received. For integrated PayPal, Stripe and Mercado Pago, return to checkout for the server-verified status. A return redirect does not prove collection. If the discrepancy persists, contact support with the transaction reference without paying again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I paid for my plan but cannot see the code",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Find the receipt and reference in the email or history of the provider used; check amount, currency and status. Return to the purchase with the same account and browser to recover the attempt. If unresolved, email agent@pizzago.online with the reference and your account email. The code is issued after payment verification. Do not send passwords, secrets or full card details, or repeat the payment while it is investigated."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://pizzago.online/kb#pt-faq",
+      "inLanguage": "pt",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Início rápido: configure sua loja",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O teste dura 30 dias, sem cartão. Acesse app.pizzago.online . Crie uma conta com e-mail e senha ou use um provedor habilitado; Gmail não é necessário. Verifique o e-mail antes de concluir o cadastro. Abra o link recebido e atualize a sessão. Em Ajustes configure nome, WhatsApp, endereço, horário e moeda; adicione menu e filiais. Em Ajustes → Pagamentos confira quais métodos estão prontos antes de compartilhar o link da loja. Google, Facebook e Microsoft dependem da configuração do serviço. Botões desabilitados não iniciam o acesso."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Coloque a sua marca (white-label)",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nome, logo, cores e moeda vivem no config.js — o único arquivo que você edita para personalizar tudo. name : o nome comercial da sua pizzaria. logo : caminho ou URL do logo (quadrado, ~512px). colors : cores primária e de destaque em hexadecimal. currency : código, símbolo e posição do símbolo. Loja, painel e página de vendas absorvem as mudanças automaticamente. Com a Licença de Código, esse arquivo é o kit de marca para cada cliente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Monte seu menu",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No Menu do painel você cria categorias e produtos. Cada produto aceita: Tamanhos com preço próprio (ex.: Pequena $199, Grande $313). Grupos de opções (massa, extras) com acréscimos opcionais. Nome e descrição em inglês para a loja bilíngue (e português). Etiqueta (Popular, Novo, Oferta, Picante, Veggie) e imagem. Salvou, a loja pública atualiza em segundos. Use o interruptor “disponível” para esconder um item sem apagar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Filiais e horários",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada filial tem endereço, horário e WhatsApp. O cliente escolhe onde retirar e o pedido chega etiquetado para aquela filial. Vá em Filiais no painel. Adicione uma por endereço físico. Marque qual está ativa. Dá para pausar pedidos de uma filial só. Tem um endereço só? Deixe uma filial ativa e pronto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Crie cupons de desconto",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Em Ajustes → Cupons de desconto você cria códigos que seus clientes digitam ao pagar. O desconto é calculado e validado no servidor quando o pedido é cotado — o preço nunca vem do navegador. Toque em Novo cupom e digite o código (letras/números, até 40 caracteres, ex.: PIZZA10). Escolha o tipo: porcentagem (entre 1 e 90%) ou valor fixo na sua moeda. Opcional: mínimo de compra, data de validade, usos máximos e “um uso por cliente”. Compartilhe o código. O cliente digita no checkout e vê o desconto no total. Com o interruptor Ativo você pausa um cupom sem apagar. O contador de usos fica no servidor: cada pedido confirmado é registrado automaticamente. Pedidos anteriores mantêm o desconto mesmo se você excluir o cupom depois."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Entrega a domicílio por filial",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A entrega é ativada por filial : cada endereço decide se entrega, sua taxa e seu pedido mínimo. Vá em Filiais e edite um endereço. Ative Entrega a domicílio e defina a taxa (ex.: 35) e o mínimo (ex.: 200), na sua moeda. Salve. Na loja, a filial mostra “Entrega: taxa · mín.” e o cliente pode escolher entrega com o endereço dele. O servidor exige o endereço completo e o mínimo da filial antes de aceitar o pedido; a taxa entra no total e aparece destacada no checkout e no pedido do painel. Se uma filial não tem entrega, o checkout muda automaticamente para retirada na loja."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quais métodos estão disponíveis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ajustes → Pagamentos mostra se cada provedor está pronto e o que falta. O checkout habilita apenas métodos disponíveis para a loja e moeda. PayPal, Stripe e Mercado Pago integrados: o servidor calcula o total e verifica o pagamento com o provedor. Dinheiro e links manuais existentes: registram um pedido com pagamento pendente; o proprietário confirma o recebimento. Conexões de teste não habilitam cobranças reais. Métodos e tarifas do provedor dependem da conta e país. O Mercado Pago integrado exige uma conta do México e preços em MXN."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Conectar PayPal integrado",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Em Ajustes → Pagamentos → PayPal informe ID do comerciante, Client ID, Client Secret e Webhook ID da mesma conta e ambiente. Escolha Sandbox para testes ou Live para produção e salve pelo formulário seguro do painel. Conclua a verificação de pagamentos de teste e webhooks com a administração do serviço. O Client ID sozinho não habilita cobranças. Aguarde o estado pronto. Não coloque segredos em arquivos públicos nem os envie pelo chat. Retornar do checkout não confirma o pagamento; o servidor precisa verificá-lo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PayPal.me e links manuais",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Um link manual já configurado pode aparecer como pagamento aguardando confirmação. O painel atual prioriza conexões integradas. O PayPal.me inclui o total quando sua moeda coincide com a do pedido. Confira destinatário, moeda e valor. Links fixos podem ter outro valor e não se ajustam automaticamente ao carrinho. Confirme no painel somente após receber o valor correto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Conectar Stripe",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Em Ajustes → Pagamentos selecione Conectar Stripe. Conclua o cadastro ou revisão da conta no Stripe e volte ao painel. Confira o estado. A administração do serviço precisa concluir a configuração e verificação antes de ativar cobranças. O checkout integrado usa o total do pedido. Os métodos disponíveis dependem do provedor e conta. Um Payment Link manual existente permanece pendente até você confirmar o valor recebido."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Conectar Mercado Pago",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Em Ajustes → Pagamentos selecione Conectar Mercado Pago e autorize a conta do negócio no provedor. Volte e confira o estado; fale com a administração do serviço se faltar configuração ou verificação da plataforma. Use uma conta do México e preços MXN para a integração atual. O servidor verifica vendedor, valor, moeda e estado. Um pagamento em processamento ainda não foi recebido. As formas de pagamento dependem do que o provedor oferece nessa operação."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como os pedidos chegam e são gerenciados",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O painel (app.pizzago.online) mostra cada pedido em tempo real e toca um sino ao entrar. Status: Recebido → mude para Preparando ao colocar no forno. Pronto → o cliente vê na hora no celular. Entregue na retirada. Cancelado se não seguir. Cada pedido tem o botão Notificar por WhatsApp para avisar o cliente com um toque."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Confirmar um pagamento recebido",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PayPal, Stripe e Mercado Pago integrados são confirmados pela verificação do provedor. Para dinheiro ou links manuais, confira o valor recebido e selecione Confirmar pagamento recebido no pedido. O servidor valida e registra a confirmação. “Pedido recebido” não significa “pago”; os relatórios distinguem pagamentos pendentes e confirmados."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Agente de chat na sua loja",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O agente conversa com seus clientes, ajuda a montar o pedido e pede nome e telefone antes de fechar. Vende apenas o que está no menu — nunca inventa produtos. Painel: Agente IA . Ative, dê um nome e escolha a personalidade (amigável, profissional, divertido). Escreva a mensagem de boas-vindas. Teste o chat ali mesmo. Quando o cliente confirma, o chat fica marcado “quer pedir!” e com um clique você transforma em pedido real."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pedidos por Telegram",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Crie seu bot com o @BotFather no Telegram (/newbot) e copie o token. Painel: Agente IA → Telegram → Conectar, cole o token. Compartilhe o link do bot nas redes: seus clientes pedem por chat como na loja. Pedidos do Telegram chegam no mesmo painel, etiquetados por canal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pagar e ativar meu plano",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Abra Preços ou Ajustes → Assinatura. Escolha um plano e moeda disponíveis e confira o preço no checkout. Selecione um provedor habilitado. Uma conexão aguardando configuração ou verificação não permite pagar. Ao voltar, aguarde a verificação. O código aparece quando o servidor confirma a compra. No painel use o código em Ativar plano com sua conta verificada. Se fechar a página, volte com a mesma conta e navegador para recuperar a tentativa salva. Guarde o recibo e não pague novamente enquanto estiver processando."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ativar um código recebido",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Entre com a conta verificada da loja autorizada. Em Ajustes → Assinatura cole o código PG-… e selecione Ativar plano. O servidor verifica disponibilidade e conta autorizada; um código vinculado a outra conta não pode ser transferido pelo navegador. Os 30 ou 365 dias estendem o período ativo restante, ou começam na ativação se já venceu. Repetir o mesmo código ativado não acrescenta os dias novamente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que acontece quando meu plano vence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A loja deixa de aceitar novos pedidos quando o acesso vence. Renovar não apaga menu, pedidos ou ajustes. Confira Ajustes → Assinatura e renove com um método habilitado ou código válido. A compra de código-fonte é uma oferta separada: o download é entregue após verificar a compra; hospedagem e provedores externos exigem configuração própria."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Minha loja diz que “não está recebendo pedidos”",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Verifique se seu plano está ativo (Ajustes → Assinatura). Se venceu, renove e volte ao ar. Em Filiais, garanta ao menos uma filial ativa. Status “suspenso”? Fale conosco — normalmente é pendência de cobrança."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Os pedidos não chegam no meu painel",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Confirme que está no painel da SUA loja (com várias, cheque o seletor). Faça um pedido de teste você mesmo e observe o painel. O painel precisa de uma aba aberta no navegador para tocar e atualizar ao vivo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O pagamento continua pendente",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para dinheiro ou links manuais, confirme no painel após verificar o recebimento. Para PayPal, Stripe e Mercado Pago integrados, volte ao checkout para consultar o estado verificado pelo servidor. Um redirecionamento de volta não comprova recebimento. Se a diferença persistir, fale com o suporte com a referência da transação, sem pagar novamente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Paguei meu plano e não vejo o código",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Procure o recibo e referência no e-mail ou histórico do provedor utilizado; confira valor, moeda e estado. Volte à compra com a mesma conta e navegador para recuperar a tentativa. Se não resolver, escreva para agent@pizzago.online com a referência e o e-mail da sua conta. O código é emitido após verificar o pagamento. Não envie senhas, segredos ou dados completos de cartões, nem repita o pagamento durante a investigação."
+          }
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  <!--kb-faq-jsonld:end-->
+    <link rel="stylesheet" href="/assets/fontawesome.css">
+    <link rel="preload" href="/assets/fonts/pjs-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/fonts.css">
+    <style>
+        :root {
+            --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+            --primary: #FF6B35; --primary-600: #F04E12; --accent: #FFA723;
+            --grad: linear-gradient(135deg, #FFA723 0%, #FF6B35 55%, #F04E12 100%);
+            --ink: #17130E; --ink-2: #4A423A; --muted: #74695E;
+            --bg: #FFF8F2; --surface: #fff; --surface-2: #FDF3EA; --line: #F0E7DD; --line-2: #E4D8CB;
+            --r: 22px; --pill: 999px;
+            --shadow-sm: 0 4px 14px rgba(23,19,14,.06);
+            --shadow-md: 0 12px 32px rgba(23,19,14,.10);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font); background: var(--bg); color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; cursor: pointer; }
+        img { max-width: 100%; }
+
+        .nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px);
+               background: rgba(255,248,242,.88); border-bottom: 1px solid var(--line); }
+        .nav-in { max-width: 1140px; margin: 0 auto; padding: 0 22px; height: 64px;
+                  display: flex; align-items: center; gap: 14px; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; letter-spacing: -.02em; }
+        .brand img { width: 36px; height: 36px; border-radius: 11px; box-shadow: var(--shadow-sm); }
+        .lang-tabs { margin-left: auto; display: flex; gap: 4px; background: var(--surface-2); padding: 4px; border-radius: var(--pill); }
+        .lang-tabs button { border: none; background: transparent; font-weight: 800; font-size: .78rem; padding: 9px 13px;
+                            border-radius: var(--pill); color: var(--muted); transition: .2s; }
+        .lang-tabs button.on { background: var(--grad); color: var(--ink); box-shadow: var(--shadow-sm); }
+        .nav .btn-home { border: 1.5px solid var(--line-2); background: var(--surface); border-radius: var(--pill);
+                         font-weight: 800; font-size: .8rem; padding: 9px 16px; color: var(--ink); }
+        @media (max-width: 560px) { .nav .btn-home { display: none; } }
+
+        .searchbar { max-width: 720px; margin: 36px auto 0; padding: 0 22px; text-align: center; }
+        .searchbar h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); letter-spacing: -.03em; font-weight: 800; }
+        .searchbar h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .searchbar p { color: var(--muted); margin: 8px 0 20px; font-size: .98rem; }
+        .search-box { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1.5px solid var(--line-2);
+                      border-radius: var(--pill); padding: 13px 20px; box-shadow: var(--shadow-sm); }
+        .search-box i { color: var(--muted); }
+        .search-box input { flex: 1; border: none; outline: none; font: inherit; font-size: .95rem; background: transparent; color: var(--ink); }
+
+        .layout { max-width: 1140px; margin: 34px auto 70px; padding: 0 22px; display: grid;
+                  grid-template-columns: 250px 1fr; gap: 34px; align-items: start; }
+        .toc { position: sticky; top: 86px; display: flex; flex-direction: column; gap: 4px; }
+        .toc a { font-size: .86rem; font-weight: 700; color: var(--ink-2); padding: 9px 13px; border-radius: 12px;
+                 display: flex; gap: 9px; align-items: center; transition: .15s; }
+        .toc a i { width: 16px; text-align: center; color: var(--primary); }
+        .toc a:hover, .toc a.active { background: var(--surface); box-shadow: var(--shadow-sm); color: var(--ink); }
+        @media (max-width: 900px) {
+            .layout { grid-template-columns: 1fr; }
+            .toc { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; }
+            .toc a { background: var(--surface); box-shadow: var(--shadow-sm); font-size: .8rem; padding: 7px 12px; }
+        }
+
+        .cat { margin-bottom: 40px; scroll-margin-top: 84px; }
+        .cat-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+        .cat-head .ic { width: 42px; height: 42px; border-radius: 13px; background: var(--surface-2); color: var(--primary);
+                        display: flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+        .cat-head h2 { font-size: 1.25rem; letter-spacing: -.02em; }
+        .cat-head small { display: block; color: var(--muted); font-weight: 600; font-size: .8rem; }
+
+        details.art { background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+                      padding: 0; margin-bottom: 10px; box-shadow: var(--shadow-sm); overflow: hidden; scroll-margin-top: 84px; }
+        details.art summary { list-style: none; cursor: pointer; font-weight: 800; font-size: .95rem;
+                              padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        details.art summary::-webkit-details-marker { display: none; }
+        details.art summary::after { content: '+'; font-size: 1.25rem; color: var(--primary); transition: transform .2s; }
+        details.art[open] summary::after { transform: rotate(45deg); }
+        .art-body { padding: 0 20px 18px; color: var(--ink-2); font-size: .92rem; }
+        .art-body p { margin: 10px 0; }
+        .art-body ol, .art-body ul { margin: 10px 0 10px 22px; display: flex; flex-direction: column; gap: 6px; }
+        .art-body b { color: var(--ink); }
+        .art-body code { background: var(--surface-2); border: 1px solid var(--line); border-radius: 7px;
+                         padding: 1px 7px; font-size: .85em; font-weight: 700; }
+        .art-body a { color: var(--primary); font-weight: 700; }
+        .art-body .tip { background: var(--surface-2); border-radius: 12px; padding: 11px 14px; margin: 12px 0;
+                         font-size: .86rem; display: flex; gap: 9px; }
+        .art-body .tip i { color: var(--accent); margin-top: 3px; }
+
+        .noresults { text-align: center; color: var(--muted); padding: 50px 0; display: none; }
+        .contact-card { background: var(--ink); color: #F4EDE3; border-radius: 26px; padding: 34px; text-align: center; }
+        .contact-card h3 { font-size: 1.3rem; letter-spacing: -.02em; margin-bottom: 8px; }
+        .contact-card p { color: #A79A8A; font-size: .92rem; margin-bottom: 18px; }
+        .contact-card .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .contact-card .row a { border: 1.5px solid rgba(244,237,227,.25); border-radius: var(--pill); padding: 11px 22px;
+                               font-weight: 800; font-size: .88rem; transition: .2s; }
+        .contact-card .row a:hover { background: rgba(244,237,227,.1); }
+
+        footer { text-align: center; padding: 0 22px 34px; color: var(--muted); font-size: .8rem; }
+        footer a { color: var(--ink-2); font-weight: 700; display: inline-flex; align-items: center; min-height: 24px; }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-in">
+            <a class="brand" href="/"><img src="assets/logo.webp" alt="PizzaGo"><span>PizzaGo<b style="color:var(--primary)">!</b> Ayuda</span></a>
+            <div class="lang-tabs" id="lang-tabs">
+                <button data-lang="es">ES</button>
+                <button data-lang="en">EN</button>
+                <button data-lang="pt">PT</button>
+            </div>
+            <a class="btn-home" href="https://app.pizzago.online"><i class="fa-solid fa-chart-line"></i> Mi panel</a>
+        </div>
+    </nav>
+
+    <div class="searchbar">
+        <h1 id="kb-title">¿Cómo te <em>ayudamos</em>?</h1>
+        <p id="kb-sub">Guías paso a paso para vender más con menos esfuerzo.</p>
+        <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="kb-search" type="search" autocomplete="off">
+        </div>
+    </div>
+
+    <div class="layout">
+        <aside class="toc" id="kb-toc"></aside>
+        <div>
+            <div id="kb-content"></div>
+            <div class="noresults" id="kb-noresults"></div>
+            <div class="contact-card" id="kb-contact">
+                <h3 id="kb-cc-t">¿No encontraste lo que buscabas?</h3>
+                <p id="kb-cc-p">Escríbenos: respondemos el mismo día.</p>
+                <div class="row">
+                    <a id="kb-wa" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="color:#22C55E"></i> WhatsApp</a>
+                    <a href="mailto:agent@pizzago.online"><i class="fa-regular fa-envelope"></i> agent@pizzago.online</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--static-kb:start-->
+<!-- Generado por tools/generate-a11y-static.mjs — no editar a mano. -->
+  <noscript>
+  <section id="static-kb" aria-label="Centro de ayuda (versión estática)">
+    <h2>Ayuda PizzaGo — ES · EN · PT</h2>
+<section aria-label="Español">
+    <h2>Centro de ayuda PizzaGo — Español</h2>
+    <section>
+      <h3>Empezar — De cero a tu primera venta</h3>
+      <article>
+        <h4>Inicio rápido: configura tu tienda</h4>
+        <p>La prueba dura 30 días, sin tarjeta. Entra a app.pizzago.online . Crea una cuenta con correo y contraseña o usa un proveedor habilitado; no necesitas Gmail. Verifica el correo antes de completar el alta. Abre el enlace recibido y actualiza la sesión. En Ajustes configura nombre, WhatsApp, dirección, horario y moneda; agrega menú y sucursales. En Ajustes → Pagos revisa qué métodos están listos antes de compartir el enlace de tu tienda. Google, Facebook y Microsoft dependen de la configuración del servicio. Los botones deshabilitados no permiten acceder.</p>
+      </article>
+      <article>
+        <h4>Ponle tu marca (white-label)</h4>
+        <p>El nombre, el logo, los colores y la moneda viven en config.js , el único archivo que tocas para personalizar todo. name : el nombre comercial de tu pizzería. logo : ruta o URL de tu logo (cuadrado, ~512px). colors : colores primario y acento en hexadecimal. currency : código, símbolo y posición del símbolo. La tienda, el panel y la landing toman los cambios solos. Si compraste la Licencia Código, este archivo es tu kit de marca para cada cliente.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Menú y tienda — Productos, precios y sucursales</h3>
+      <article>
+        <h4>Arma tu menú</h4>
+        <p>En Menú del panel creas categorías y productos. Cada producto acepta: Tamaños con precio propio (ej. Chica $199, Grande $313). Grupos de opciones (masa, extras) con cargos extra opcionales. Nombre y descripción en inglés para la tienda bilingüe (y portugués). Etiqueta (Popular, Nuevo, Oferta, Picante, Veggie) e imagen. Guardas y la tienda pública se actualiza en segundos. Usa el interruptor «disponible» para ocultar algo sin borrarlo.</p>
+      </article>
+      <article>
+        <h4>Sucursales y horarios</h4>
+        <p>Cada sucursal tiene su dirección, horario y WhatsApp. El cliente elige dónde recoger y el pedido llega etiquetado a esa sucursal. Ve a Sucursales en el panel. Agrega una por cada ubicación física. Marca cuál está activa. Puedes pausar pedidos de una sola sucursal. Si trabajas con una sola ubicación, deja una sola activa y listo.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Promos y delivery — Cupones y entrega a domicilio</h3>
+      <article>
+        <h4>Crea cupones de descuento</h4>
+        <p>En Ajustes → Cupones de descuento creas códigos que tus clientes escriben al pagar. El descuento se calcula y valida en el servidor cuando el pedido se verifica: el precio nunca sale del navegador. Pulsa Nuevo cupón y escribe el código (letras/números, hasta 40 caracteres, ej. PIZZA10). Elige el tipo: porcentaje (entre 1 y 90%) o monto fijo en tu moneda. Opcional: mínimo de compra, fecha de vencimiento, usos máximos y «un uso por cliente». Comparte el código. El cliente lo escribe en el checkout y ve el descuento en su total. Con el interruptor Activo pausas un cupón sin borrarlo. El contador …</p>
+      </article>
+      <article>
+        <h4>Entrega a domicilio por sucursal</h4>
+        <p>La entrega se activa por sucursal : cada ubicación decide si entrega, su tarifa y su pedido mínimo. Ve a Sucursales y edita una ubicación. Activa Entrega a domicilio y define tarifa (ej. 35) y pedido mínimo (ej. 200), en tu moneda. Guarda. En la tienda, la sucursal muestra «Delivery: tarifa · mín.» y el cliente puede elegir entrega con su dirección. El servidor exige la dirección completa y el mínimo de la sucursal antes de aceptar el pedido; la tarifa se suma al total y se muestra desglosada en el checkout y en el pedido del panel. Si una sucursal no tiene entrega, el checkout pasa automática…</p>
+      </article>
+    </section>
+    <section>
+      <h3>Pagos — Cobra directo a tu cuenta</h3>
+      <article>
+        <h4>¿Qué métodos están disponibles?</h4>
+        <p>Ajustes → Pagos muestra si cada proveedor está listo y qué falta. El checkout habilita únicamente métodos disponibles para la tienda y moneda. PayPal, Stripe y Mercado Pago integrados: el servidor calcula el total y verifica el pago con el proveedor. Efectivo y enlaces manuales existentes: registran un pedido con pago pendiente; el propietario confirma el dinero recibido. Las conexiones de prueba no habilitan cobros reales. Métodos y comisiones del proveedor dependen de la cuenta y el país. Mercado Pago integrado requiere una cuenta de México y precios MXN.</p>
+      </article>
+      <article>
+        <h4>Conectar PayPal integrado</h4>
+        <p>En Ajustes → Pagos → PayPal introduce ID de comercio, Client ID, Client Secret y Webhook ID de la misma cuenta y entorno. Elige Sandbox para pruebas o Live para producción y guarda mediante el formulario seguro del panel. Completa la verificación de pagos de prueba y webhooks con la administración del servicio. Un Client ID por sí solo no habilita cobros. Espera el estado listo. No pegues secretos en archivos públicos ni los envíes por chat. Volver del checkout no confirma el pago; debe verificarlo el servidor.</p>
+      </article>
+      <article>
+        <h4>PayPal.me y enlaces manuales</h4>
+        <p>Si tu tienda ya tiene un enlace manual configurado, puede aparecer como pago pendiente de confirmación. El panel actual prioriza conexiones integradas. PayPal.me incorpora el total cuando su moneda coincide con la del pedido. Verifica destinatario, moneda e importe. Los enlaces fijos pueden tener otro importe y no se ajustan automáticamente al carrito. Confirma el cobro en el panel solo después de recibir el importe correcto.</p>
+      </article>
+      <article>
+        <h4>Conectar Stripe</h4>
+        <p>En Ajustes → Pagos pulsa Conectar Stripe. Completa el alta o revisión de tu cuenta en Stripe y vuelve al panel. Revisa el estado. La administración del servicio debe completar la configuración y verificación antes de activar cobros. El checkout integrado usa el total del pedido. Los métodos disponibles dependen del proveedor y de tu cuenta. Un Payment Link manual existente permanece pendiente hasta que confirmes el importe recibido.</p>
+      </article>
+      <article>
+        <h4>Conectar Mercado Pago</h4>
+        <p>En Ajustes → Pagos pulsa Conectar Mercado Pago y autoriza la cuenta de tu negocio en el proveedor. Vuelve al panel y revisa el estado; si falta configuración o verificación de la plataforma, contacta con la administración del servicio. Usa una cuenta de México y precios MXN para la integración actual. El servidor verifica vendedor, importe, moneda y estado. Un pago en procesamiento todavía no está cobrado. Las formas de pago dependen de lo que ofrezca el proveedor para esa operación.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Pedidos — Recibir, preparar y entregar</h3>
+      <article>
+        <h4>Cómo llegan y se manejan los pedidos</h4>
+        <p>El panel (app.pizzago.online) muestra cada pedido en vivo y suena al entrar. Los estados: Recibido → bótalo a Preparando al meterlo al horno. Listo → el cliente lo ve en su celular al instante. Entregado al recogerlo. Cancelado si no procede. En cada pedido tienes el botón Notificar por WhatsApp para avisar al cliente con un toque.</p>
+      </article>
+      <article>
+        <h4>Confirmar un pago recibido</h4>
+        <p>PayPal, Stripe y Mercado Pago integrados se confirman mediante verificación del proveedor. Para efectivo o enlaces manuales, comprueba el importe recibido y pulsa Confirmar pago recibido en el pedido. El servidor valida y registra la confirmación. «Pedido recibido» no significa «pagado»; los reportes distinguen pagos pendientes y confirmados.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Agente IA — Pedidos por chat y Telegram</h3>
+      <article>
+        <h4>Agente de chat en tu tienda</h4>
+        <p>El agente conversa con tus clientes, les ayuda a armar el pedido y pide nombre y teléfono antes de cerrar. Solo vende lo que está en tu menú — nunca inventa productos. En el panel: Agente IA . Actívalo, ponle nombre y elige personalidad (amigable, profesional, divertido). Escribe el mensaje de bienvenida. Prueba el chat ahí mismo. Cuando un cliente confirma, el chat queda marcado «¡quiere ordenar!» y con un clic lo conviertes en pedido real.</p>
+      </article>
+      <article>
+        <h4>Pedidos por Telegram</h4>
+        <p>Crea tu bot con @BotFather en Telegram (/newbot) y copia el token. En el panel: Agente IA → Telegram → Conectar, pega el token. Comparte el enlace de tu bot en tus redes: tus clientes piden por chat igual que en la tienda. Los pedidos de Telegram llegan al mismo panel, etiquetados por canal.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Planes y licencias — Pagar, activar y renovar</h3>
+      <article>
+        <h4>Pagar y activar mi plan</h4>
+        <p>Abre Precios o Ajustes → Suscripción. Elige un plan y moneda disponibles y revisa el precio del checkout. Selecciona un proveedor habilitado. Una conexión pendiente de configuración o verificación no permite pagar. Al volver, espera la verificación. El código aparece cuando el servidor confirma la compra. En el panel usa el código en Activar plan con tu cuenta verificada. Si cierras la página, vuelve con la misma cuenta y navegador para recuperar el intento guardado. Conserva el recibo y no pagues otra vez mientras se procesa.</p>
+      </article>
+      <article>
+        <h4>Activar un código recibido</h4>
+        <p>Entra con la cuenta verificada de la tienda autorizada. En Ajustes → Suscripción pega el código PG-… y pulsa Activar plan. El servidor comprueba disponibilidad y cuenta autorizada; un código vinculado a otra cuenta no puede transferirse desde el navegador. Los 30 o 365 días se suman al período activo restante, o comienzan al activar si ya venció. Reintentar el mismo código activado no añade días otra vez.</p>
+      </article>
+      <article>
+        <h4>¿Qué pasa cuando termina mi plan?</h4>
+        <p>La tienda deja de aceptar nuevos pedidos al vencer el acceso. Renovar no borra tu menú, pedidos ni ajustes. Revisa el estado en Ajustes → Suscripción y renueva con un método habilitado o código válido. La compra de código fuente es una oferta distinta: la descarga se entrega tras verificar la compra; alojamiento y proveedores externos requieren configuración propia.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Solución de problemas — Cuando algo no sale</h3>
+      <article>
+        <h4>Mi tienda dice «no está recibiendo pedidos»</h4>
+        <p>Revisa que tu plan esté activo (Ajustes → Suscripción). Si venció, renueva y vuelve al aire. Revisa en Sucursales que tengas al menos una sucursal activa. Si tu estado es «suspendido», escríbenos — normalmente es por datos de pago pendientes.</p>
+      </article>
+      <article>
+        <h4>No me llegan pedidos al panel</h4>
+        <p>Confirma que estás en el panel de TU tienda (si manejas varias, revisa el selector). Pide una prueba tú mismo desde la tienda pública y mira el panel. Revisa que el navegador no esté en segundo plano cerrado: el panel necesita una pestaña abierta para sonar.</p>
+      </article>
+      <article>
+        <h4>El pago sigue pendiente</h4>
+        <p>En efectivo o enlaces manuales, confirma en el panel después de comprobar el dinero recibido. En PayPal, Stripe y Mercado Pago integrados, vuelve al checkout para consultar el estado verificado por el servidor. Una redirección de regreso no prueba el cobro. Si la discrepancia continúa, contacta con soporte con la referencia de la transacción, sin volver a pagar.</p>
+      </article>
+      <article>
+        <h4>Pagué mi plan y no veo el código</h4>
+        <p>Busca el recibo y la referencia en el correo o historial del proveedor utilizado; comprueba importe, moneda y estado. Vuelve a la compra con la misma cuenta y navegador para recuperar el intento. Si no se resuelve, escribe a agent@pizzago.online con la referencia y el correo de tu cuenta. El código se emite después de verificar el pago. No envíes contraseñas, secretos ni datos completos de tarjetas, ni repitas el pago mientras se investiga.</p>
+      </article>
+    </section>
+  </section>
+<section aria-label="English">
+    <h2>Centro de ayuda PizzaGo — English (summary)</h2>
+    <section>
+      <h3>Getting started — From zero to first sale</h3>
+      <article>
+        <h4>Quick start: set up your store</h4>
+        <p>The trial lasts 30 days without a card. Open app.pizzago.online . Create an email/password account or use an enabled provider; Gmail is not required. Verify your email before completing onboarding. Open the emailed link and refresh your session. In Settings, configure name, WhatsApp, address, hours and currency; add your menu and branches. In Settings → Payments, check which methods are ready before sharing your store link. Google, Facebook and Microsoft depend on service configuration. Disabled buttons cannot start sign-in.</p>
+      </article>
+      <article>
+        <h4>Make it yours (white-label)</h4>
+        <p>Name, logo, colors and currency live in config.js — the single file you edit to rebrand everything. name : your brand&#39;s commercial name. logo : path or URL to a square logo (~512px). colors : primary and accent colors (hex). currency : code, symbol and symbol position. The storefront, admin panel and landing page pick up every change automatically. Code License owners: this file is your per-client branding kit.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Menu &amp; store — Products, prices, branches</h3>
+      <article>
+        <h4>Build your menu</h4>
+        <p>In the Menu view you create categories and products. Each product supports: Sizes with their own price (e.g. Small $199, Large $313). Option groups (crust, extras) with optional surcharges. English names/descriptions for the bilingual storefront (and Portuguese). Badges (Popular, New, Deal, Spicy, Veggie) and images. Save and the public store updates within seconds. Use the “available” switch to hide an item without deleting it.</p>
+      </article>
+      <article>
+        <h4>Branches and hours</h4>
+        <p>Each branch has its address, hours and WhatsApp. Customers pick where to pick up and orders arrive tagged for that branch. Go to Branches in the panel. Add one per physical location. Mark the active one. You can pause orders for a single branch. Single location? Keep one active branch and you&#39;re done.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Promos &amp; delivery — Coupons and home delivery</h3>
+      <article>
+        <h4>Create discount coupons</h4>
+        <p>In Settings → Discount coupons you create codes your customers type at checkout. The discount is calculated and validated on the server when the order is quoted — the price never comes from the browser. Select New coupon and enter the code (letters/numbers, up to 40 characters, e.g. PIZZA10). Pick the type: percentage (1 to 90%) or fixed amount in your currency. Optional: purchase minimum, expiration date, maximum uses and “one use per customer”. Share the code. The customer types it at checkout and sees the discount in their total. The Active switch pauses a coupon without deleting it. The us…</p>
+      </article>
+      <article>
+        <h4>Home delivery per branch</h4>
+        <p>Delivery is enabled per branch : each location decides whether it delivers, its fee and its minimum order. Go to Branches and edit a location. Turn on Home delivery and set the fee (e.g. 35) and minimum (e.g. 200), in your currency. Save. The storefront shows “Delivery: fee · min.” for that branch and customers can choose delivery with their address. The server enforces the complete address and the branch minimum before accepting the order; the fee is added to the total and shown broken out at checkout and in the panel order. If a branch has no delivery, checkout automatically switches to stor…</p>
+      </article>
+    </section>
+    <section>
+      <h3>Payments — Get paid straight to your account</h3>
+      <article>
+        <h4>Which methods are available?</h4>
+        <p>Settings → Payments shows provider readiness and missing requirements. Checkout enables only methods available for the store and currency. Integrated PayPal, Stripe and Mercado Pago: the server calculates the total and verifies payment with the provider. Cash and existing manual links: create an order with payment pending; the owner confirms receipt. Test connections do not enable real charges. Provider methods and fees depend on the account and country. Integrated Mercado Pago requires a Mexico account and MXN prices.</p>
+      </article>
+      <article>
+        <h4>Connect integrated PayPal</h4>
+        <p>In Settings → Payments → PayPal enter merchant ID, Client ID, Client Secret and Webhook ID from the same account and environment. Select Sandbox for testing or Live for production and save through the secure panel form. Complete test-payment and webhook verification with the service administrator. A Client ID alone does not enable charges. Wait for ready status. Do not put secrets in public files or send them through chat. Returning from checkout does not confirm payment; the server must verify it.</p>
+      </article>
+      <article>
+        <h4>PayPal.me and manual links</h4>
+        <p>An existing manual link may appear as payment awaiting confirmation. The current panel prioritizes integrated connections. PayPal.me includes the total when its currency matches the order. Check recipient, currency and amount. Fixed links can have a different amount and do not automatically adjust to the cart. Confirm receipt in the panel only after receiving the correct amount.</p>
+      </article>
+      <article>
+        <h4>Connect Stripe</h4>
+        <p>In Settings → Payments select Connect Stripe. Complete account onboarding or review at Stripe and return to the panel. Check status. The service administrator must complete configuration and verification before charges are activated. Integrated checkout uses the order total. Available methods depend on the provider and account. An existing manual Payment Link stays pending until you confirm the amount received.</p>
+      </article>
+      <article>
+        <h4>Connect Mercado Pago</h4>
+        <p>In Settings → Payments select Connect Mercado Pago and authorize your business account at the provider. Return and check status; contact the service administrator if platform configuration or verification is missing. Use a Mexico account and MXN prices for the current integration. The server verifies seller, amount, currency and status. A processing payment is not yet collected. Payment methods depend on what the provider offers for that transaction.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Orders — Receive, prepare, deliver</h3>
+      <article>
+        <h4>How orders arrive and are managed</h4>
+        <p>The panel (app.pizzago.online) shows every order live and plays a sound on new ones. Statuses: Received → move to Preparing when it hits the oven. Ready → the customer sees it on their phone instantly. Delivered on pickup. Cancelled if it doesn&#39;t go through. Every order has a Notify via WhatsApp button to ping the customer in one tap.</p>
+      </article>
+      <article>
+        <h4>Confirm a received payment</h4>
+        <p>Integrated PayPal, Stripe and Mercado Pago confirm through provider verification. For cash or manual links, check the amount received and select Confirm payment received in the order. The server validates and records confirmation. “Order received” does not mean “paid”; reports distinguish pending and confirmed payments.</p>
+      </article>
+    </section>
+    <section>
+      <h3>AI agent — Chat and Telegram ordering</h3>
+      <article>
+        <h4>Chat agent on your storefront</h4>
+        <p>The agent chats with customers, helps them build the order and asks for name and phone before closing. It only sells what&#39;s on your menu — it never invents items. Panel → AI Agent . Enable it, give it a name and pick a persona (friendly, professional, funny). Write the welcome message. Test the chat right there. When a customer confirms, the chat is flagged “wants to order!” and you convert it into a real order with one click.</p>
+      </article>
+      <article>
+        <h4>Telegram ordering</h4>
+        <p>Create your bot with @BotFather on Telegram (/newbot) and copy the token. Panel: AI Agent → Telegram → Connect, paste the token. Share your bot link on socials — customers order by chat just like on the storefront. Telegram orders arrive in the same panel, tagged by channel.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Plans &amp; licenses — Pay, activate, renew</h3>
+      <article>
+        <h4>Pay for and activate my plan</h4>
+        <p>Open Pricing or Settings → Subscription. Select an available plan and currency and check the checkout price. Select an enabled provider. A connection awaiting configuration or verification cannot accept payment. On return, wait for verification. The code appears after the server confirms the purchase. In the panel use the code with Activate plan from your verified account. If you close the page, return with the same account and browser to recover the saved attempt. Keep the receipt and do not pay again while processing continues.</p>
+      </article>
+      <article>
+        <h4>Activate a received code</h4>
+        <p>Sign in with the verified account for the authorized store. In Settings → Subscription paste the PG-… code and select Activate plan. The server checks availability and account ownership; a code bound to another account cannot be transferred through the browser. The 30 or 365 days extend the remaining active period, or start at activation if expired. Retrying the same activated code does not add the days again.</p>
+      </article>
+      <article>
+        <h4>What happens when my plan expires?</h4>
+        <p>The store stops accepting new orders when access expires. Renewal does not erase your menu, orders or settings. Check Settings → Subscription and renew through an enabled method or valid code. Source-code purchase is a separate offer: download is delivered after purchase verification; hosting and external providers require their own configuration.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Troubleshooting — When something looks off</h3>
+      <article>
+        <h4>My store says it is “not accepting orders”</h4>
+        <p>Check your plan is active (Settings → Subscription). If it expired, renew and you&#39;re live again. Check Branches: you need at least one active branch. If your status is “suspended”, write to us — it&#39;s usually a pending billing matter.</p>
+      </article>
+      <article>
+        <h4>Orders are not reaching my panel</h4>
+        <p>Make sure you&#39;re in YOUR store&#39;s panel (with several stores, check the selector). Place a test order yourself from the public store and watch the panel. The panel needs an open browser tab to play sounds and update live.</p>
+      </article>
+      <article>
+        <h4>Payment is still pending</h4>
+        <p>For cash or manual links, confirm in the panel after checking the money received. For integrated PayPal, Stripe and Mercado Pago, return to checkout for the server-verified status. A return redirect does not prove collection. If the discrepancy persists, contact support with the transaction reference without paying again.</p>
+      </article>
+      <article>
+        <h4>I paid for my plan but cannot see the code</h4>
+        <p>Find the receipt and reference in the email or history of the provider used; check amount, currency and status. Return to the purchase with the same account and browser to recover the attempt. If unresolved, email agent@pizzago.online with the reference and your account email. The code is issued after payment verification. Do not send passwords, secrets or full card details, or repeat the payment while it is investigated.</p>
+      </article>
+    </section>
+  </section>
+<section aria-label="Português">
+    <h2>Centro de ayuda PizzaGo — Português (summary)</h2>
+    <section>
+      <h3>Primeiros passos — Do zero à primeira venda</h3>
+      <article>
+        <h4>Início rápido: configure sua loja</h4>
+        <p>O teste dura 30 dias, sem cartão. Acesse app.pizzago.online . Crie uma conta com e-mail e senha ou use um provedor habilitado; Gmail não é necessário. Verifique o e-mail antes de concluir o cadastro. Abra o link recebido e atualize a sessão. Em Ajustes configure nome, WhatsApp, endereço, horário e moeda; adicione menu e filiais. Em Ajustes → Pagamentos confira quais métodos estão prontos antes de compartilhar o link da loja. Google, Facebook e Microsoft dependem da configuração do serviço. Botões desabilitados não iniciam o acesso.</p>
+      </article>
+      <article>
+        <h4>Coloque a sua marca (white-label)</h4>
+        <p>Nome, logo, cores e moeda vivem no config.js — o único arquivo que você edita para personalizar tudo. name : o nome comercial da sua pizzaria. logo : caminho ou URL do logo (quadrado, ~512px). colors : cores primária e de destaque em hexadecimal. currency : código, símbolo e posição do símbolo. Loja, painel e página de vendas absorvem as mudanças automaticamente. Com a Licença de Código, esse arquivo é o kit de marca para cada cliente.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Menu e loja — Produtos, preços e filiais</h3>
+      <article>
+        <h4>Monte seu menu</h4>
+        <p>No Menu do painel você cria categorias e produtos. Cada produto aceita: Tamanhos com preço próprio (ex.: Pequena $199, Grande $313). Grupos de opções (massa, extras) com acréscimos opcionais. Nome e descrição em inglês para a loja bilíngue (e português). Etiqueta (Popular, Novo, Oferta, Picante, Veggie) e imagem. Salvou, a loja pública atualiza em segundos. Use o interruptor “disponível” para esconder um item sem apagar.</p>
+      </article>
+      <article>
+        <h4>Filiais e horários</h4>
+        <p>Cada filial tem endereço, horário e WhatsApp. O cliente escolhe onde retirar e o pedido chega etiquetado para aquela filial. Vá em Filiais no painel. Adicione uma por endereço físico. Marque qual está ativa. Dá para pausar pedidos de uma filial só. Tem um endereço só? Deixe uma filial ativa e pronto.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Promos e entrega — Cupons e entrega a domicílio</h3>
+      <article>
+        <h4>Crie cupons de desconto</h4>
+        <p>Em Ajustes → Cupons de desconto você cria códigos que seus clientes digitam ao pagar. O desconto é calculado e validado no servidor quando o pedido é cotado — o preço nunca vem do navegador. Toque em Novo cupom e digite o código (letras/números, até 40 caracteres, ex.: PIZZA10). Escolha o tipo: porcentagem (entre 1 e 90%) ou valor fixo na sua moeda. Opcional: mínimo de compra, data de validade, usos máximos e “um uso por cliente”. Compartilhe o código. O cliente digita no checkout e vê o desconto no total. Com o interruptor Ativo você pausa um cupom sem apagar. O contador de usos fica no servi…</p>
+      </article>
+      <article>
+        <h4>Entrega a domicílio por filial</h4>
+        <p>A entrega é ativada por filial : cada endereço decide se entrega, sua taxa e seu pedido mínimo. Vá em Filiais e edite um endereço. Ative Entrega a domicílio e defina a taxa (ex.: 35) e o mínimo (ex.: 200), na sua moeda. Salve. Na loja, a filial mostra “Entrega: taxa · mín.” e o cliente pode escolher entrega com o endereço dele. O servidor exige o endereço completo e o mínimo da filial antes de aceitar o pedido; a taxa entra no total e aparece destacada no checkout e no pedido do painel. Se uma filial não tem entrega, o checkout muda automaticamente para retirada na loja.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Pagamentos — Receba direto na sua conta</h3>
+      <article>
+        <h4>Quais métodos estão disponíveis?</h4>
+        <p>Ajustes → Pagamentos mostra se cada provedor está pronto e o que falta. O checkout habilita apenas métodos disponíveis para a loja e moeda. PayPal, Stripe e Mercado Pago integrados: o servidor calcula o total e verifica o pagamento com o provedor. Dinheiro e links manuais existentes: registram um pedido com pagamento pendente; o proprietário confirma o recebimento. Conexões de teste não habilitam cobranças reais. Métodos e tarifas do provedor dependem da conta e país. O Mercado Pago integrado exige uma conta do México e preços em MXN.</p>
+      </article>
+      <article>
+        <h4>Conectar PayPal integrado</h4>
+        <p>Em Ajustes → Pagamentos → PayPal informe ID do comerciante, Client ID, Client Secret e Webhook ID da mesma conta e ambiente. Escolha Sandbox para testes ou Live para produção e salve pelo formulário seguro do painel. Conclua a verificação de pagamentos de teste e webhooks com a administração do serviço. O Client ID sozinho não habilita cobranças. Aguarde o estado pronto. Não coloque segredos em arquivos públicos nem os envie pelo chat. Retornar do checkout não confirma o pagamento; o servidor precisa verificá-lo.</p>
+      </article>
+      <article>
+        <h4>PayPal.me e links manuais</h4>
+        <p>Um link manual já configurado pode aparecer como pagamento aguardando confirmação. O painel atual prioriza conexões integradas. O PayPal.me inclui o total quando sua moeda coincide com a do pedido. Confira destinatário, moeda e valor. Links fixos podem ter outro valor e não se ajustam automaticamente ao carrinho. Confirme no painel somente após receber o valor correto.</p>
+      </article>
+      <article>
+        <h4>Conectar Stripe</h4>
+        <p>Em Ajustes → Pagamentos selecione Conectar Stripe. Conclua o cadastro ou revisão da conta no Stripe e volte ao painel. Confira o estado. A administração do serviço precisa concluir a configuração e verificação antes de ativar cobranças. O checkout integrado usa o total do pedido. Os métodos disponíveis dependem do provedor e conta. Um Payment Link manual existente permanece pendente até você confirmar o valor recebido.</p>
+      </article>
+      <article>
+        <h4>Conectar Mercado Pago</h4>
+        <p>Em Ajustes → Pagamentos selecione Conectar Mercado Pago e autorize a conta do negócio no provedor. Volte e confira o estado; fale com a administração do serviço se faltar configuração ou verificação da plataforma. Use uma conta do México e preços MXN para a integração atual. O servidor verifica vendedor, valor, moeda e estado. Um pagamento em processamento ainda não foi recebido. As formas de pagamento dependem do que o provedor oferece nessa operação.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Pedidos — Receber, preparar, entregar</h3>
+      <article>
+        <h4>Como os pedidos chegam e são gerenciados</h4>
+        <p>O painel (app.pizzago.online) mostra cada pedido em tempo real e toca um sino ao entrar. Status: Recebido → mude para Preparando ao colocar no forno. Pronto → o cliente vê na hora no celular. Entregue na retirada. Cancelado se não seguir. Cada pedido tem o botão Notificar por WhatsApp para avisar o cliente com um toque.</p>
+      </article>
+      <article>
+        <h4>Confirmar um pagamento recebido</h4>
+        <p>PayPal, Stripe e Mercado Pago integrados são confirmados pela verificação do provedor. Para dinheiro ou links manuais, confira o valor recebido e selecione Confirmar pagamento recebido no pedido. O servidor valida e registra a confirmação. “Pedido recebido” não significa “pago”; os relatórios distinguem pagamentos pendentes e confirmados.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Agente IA — Pedidos por chat e Telegram</h3>
+      <article>
+        <h4>Agente de chat na sua loja</h4>
+        <p>O agente conversa com seus clientes, ajuda a montar o pedido e pede nome e telefone antes de fechar. Vende apenas o que está no menu — nunca inventa produtos. Painel: Agente IA . Ative, dê um nome e escolha a personalidade (amigável, profissional, divertido). Escreva a mensagem de boas-vindas. Teste o chat ali mesmo. Quando o cliente confirma, o chat fica marcado “quer pedir!” e com um clique você transforma em pedido real.</p>
+      </article>
+      <article>
+        <h4>Pedidos por Telegram</h4>
+        <p>Crie seu bot com o @BotFather no Telegram (/newbot) e copie o token. Painel: Agente IA → Telegram → Conectar, cole o token. Compartilhe o link do bot nas redes: seus clientes pedem por chat como na loja. Pedidos do Telegram chegam no mesmo painel, etiquetados por canal.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Planos e licenças — Pagar, ativar, renovar</h3>
+      <article>
+        <h4>Pagar e ativar meu plano</h4>
+        <p>Abra Preços ou Ajustes → Assinatura. Escolha um plano e moeda disponíveis e confira o preço no checkout. Selecione um provedor habilitado. Uma conexão aguardando configuração ou verificação não permite pagar. Ao voltar, aguarde a verificação. O código aparece quando o servidor confirma a compra. No painel use o código em Ativar plano com sua conta verificada. Se fechar a página, volte com a mesma conta e navegador para recuperar a tentativa salva. Guarde o recibo e não pague novamente enquanto estiver processando.</p>
+      </article>
+      <article>
+        <h4>Ativar um código recebido</h4>
+        <p>Entre com a conta verificada da loja autorizada. Em Ajustes → Assinatura cole o código PG-… e selecione Ativar plano. O servidor verifica disponibilidade e conta autorizada; um código vinculado a outra conta não pode ser transferido pelo navegador. Os 30 ou 365 dias estendem o período ativo restante, ou começam na ativação se já venceu. Repetir o mesmo código ativado não acrescenta os dias novamente.</p>
+      </article>
+      <article>
+        <h4>O que acontece quando meu plano vence?</h4>
+        <p>A loja deixa de aceitar novos pedidos quando o acesso vence. Renovar não apaga menu, pedidos ou ajustes. Confira Ajustes → Assinatura e renove com um método habilitado ou código válido. A compra de código-fonte é uma oferta separada: o download é entregue após verificar a compra; hospedagem e provedores externos exigem configuração própria.</p>
+      </article>
+    </section>
+    <section>
+      <h3>Solução de problemas — Quando algo não sai</h3>
+      <article>
+        <h4>Minha loja diz que “não está recebendo pedidos”</h4>
+        <p>Verifique se seu plano está ativo (Ajustes → Assinatura). Se venceu, renove e volte ao ar. Em Filiais, garanta ao menos uma filial ativa. Status “suspenso”? Fale conosco — normalmente é pendência de cobrança.</p>
+      </article>
+      <article>
+        <h4>Os pedidos não chegam no meu painel</h4>
+        <p>Confirme que está no painel da SUA loja (com várias, cheque o seletor). Faça um pedido de teste você mesmo e observe o painel. O painel precisa de uma aba aberta no navegador para tocar e atualizar ao vivo.</p>
+      </article>
+      <article>
+        <h4>O pagamento continua pendente</h4>
+        <p>Para dinheiro ou links manuais, confirme no painel após verificar o recebimento. Para PayPal, Stripe e Mercado Pago integrados, volte ao checkout para consultar o estado verificado pelo servidor. Um redirecionamento de volta não comprova recebimento. Se a diferença persistir, fale com o suporte com a referência da transação, sem pagar novamente.</p>
+      </article>
+      <article>
+        <h4>Paguei meu plano e não vejo o código</h4>
+        <p>Procure o recibo e referência no e-mail ou histórico do provedor utilizado; confira valor, moeda e estado. Volte à compra com a mesma conta e navegador para recuperar a tentativa. Se não resolver, escreva para agent@pizzago.online com a referência e o e-mail da sua conta. O código é emitido após verificar o pagamento. Não envie senhas, segredos ou dados completos de cartões, nem repita o pagamento durante a investigação.</p>
+      </article>
+    </section>
+  </section>
+  </section>
+  </noscript>
+  <!--static-kb:end-->
+    <footer>
+        <span id="kb-foot"></span> · <a href="/">PizzaGo! System</a> · <a href="https://app.pizzago.online">Panel</a> · <a href="/tienda" target="_blank">Demo</a>
+    </footer>
+
+    <script src="config.js"></script>
+    <script>
+    /* ============================================================
+       PizzaGo! — Centro de ayuda trilingüe (ES / EN / PT)
+       Contenido en KB[lang]: categorías → artículos { t, b(html) }.
+       Buscador filtra por título+contenido; anchors #id para links directos.
+       ============================================================ */
+    const KB = {
+    es: {
+        ui: {
+            title: '¿Cómo te <em>ayudamos</em>?', sub: 'Guías paso a paso para vender más con menos esfuerzo.',
+            searchPh: 'Buscar: pagos, PayPal, menú, licencia…', noResults: 'No encontramos “{q}”. Prueba otra palabra o escríbenos.',
+            contactT: '¿No encontraste lo que buscabas?', contactP: 'Escríbenos: respondemos el mismo día.',
+            foot: 'Centro de ayuda de PizzaGo'
+        },
+        cats: [
+        { id: 'empezar', ic: 'fa-rocket', name: 'Empezar', sub: 'De cero a tu primera venta', items: [
+            { id: 'quickstart', t: "Inicio rápido: configura tu tienda", b: `<p>La prueba dura 30 días, sin tarjeta.</p><ol><li>Entra a <a href="https://app.pizzago.online" target="_blank" rel="noopener">app.pizzago.online</a>. Crea una cuenta con correo y contraseña o usa un proveedor habilitado; no necesitas Gmail.</li><li>Verifica el correo antes de completar el alta. Abre el enlace recibido y actualiza la sesión.</li><li>En Ajustes configura nombre, WhatsApp, dirección, horario y moneda; agrega menú y sucursales.</li><li>En Ajustes → Pagos revisa qué métodos están listos antes de compartir el enlace de tu tienda.</li></ol><p>Google, Facebook y Microsoft dependen de la configuración del servicio. Los botones deshabilitados no permiten acceder.</p>` },
+            { id: 'brand', t: 'Ponle tu marca (white-label)', b: `<p>El nombre, el logo, los colores y la moneda viven en <code>config.js</code>, el único archivo que tocas para personalizar todo.</p>
+                <ul><li><b>name</b>: el nombre comercial de tu pizzería.</li>
+                <li><b>logo</b>: ruta o URL de tu logo (cuadrado, ~512px).</li>
+                <li><b>colors</b>: colores primario y acento en hexadecimal.</li>
+                <li><b>currency</b>: código, símbolo y posición del símbolo.</li></ul>
+                <p>La tienda, el panel y la landing toman los cambios solos. Si compraste la Licencia Código, este archivo es tu kit de marca para cada cliente.</p>` }
+        ]},
+        { id: 'menu', ic: 'fa-pizza-slice', name: 'Menú y tienda', sub: 'Productos, precios y sucursales', items: [
+            { id: 'menu-build', t: 'Arma tu menú', b: `<p>En <b>Menú</b> del panel creas categorías y productos. Cada producto acepta:</p>
+                <ul><li><b>Tamaños</b> con precio propio (ej. Chica $199, Grande $313).</li>
+                <li><b>Grupos de opciones</b> (masa, extras) con cargos extra opcionales.</li>
+                <li><b>Nombre y descripción en inglés</b> para la tienda bilingüe (y portugués).</li>
+                <li><b>Etiqueta</b> (Popular, Nuevo, Oferta, Picante, Veggie) e imagen.</li></ul>
+                <p>Guardas y la tienda pública se actualiza en segundos. Usa el interruptor «disponible» para ocultar algo sin borrarlo.</p>` },
+            { id: 'branches', t: 'Sucursales y horarios', b: `<p>Cada sucursal tiene su dirección, horario y WhatsApp. El cliente elige dónde recoger y el pedido llega etiquetado a esa sucursal.</p>
+                <ol><li>Ve a <b>Sucursales</b> en el panel.</li>
+                <li>Agrega una por cada ubicación física.</li>
+                <li>Marca cuál está activa. Puedes pausar pedidos de una sola sucursal.</li></ol>
+                <p>Si trabajas con una sola ubicación, deja una sola activa y listo.</p>` }
+        ]},
+        { id: 'promos', ic: 'fa-ticket', name: 'Promos y delivery', sub: 'Cupones y entrega a domicilio', items: [
+            { id: 'coupons', t: 'Crea cupones de descuento', b: `<p>En <b>Ajustes → Cupones de descuento</b> creas códigos que tus clientes escriben al pagar. El descuento se calcula y valida en el servidor cuando el pedido se verifica: el precio nunca sale del navegador.</p>
+                <ol><li>Pulsa <b>Nuevo cupón</b> y escribe el código (letras/números, hasta 40 caracteres, ej. PIZZA10).</li>
+                <li>Elige el tipo: <b>porcentaje</b> (entre 1 y 90%) o <b>monto fijo</b> en tu moneda.</li>
+                <li>Opcional: mínimo de compra, fecha de vencimiento, usos máximos y «un uso por cliente».</li>
+                <li>Comparte el código. El cliente lo escribe en el checkout y ve el descuento en su total.</li></ol>
+                <p>Con el interruptor <b>Activo</b> pausas un cupón sin borrarlo. El contador de usos lo lleva el servidor: cuando un pedido se confirma, se registra automáticamente. Los pedidos anteriores conservan su descuento aunque luego elimines el cupón.</p>` },
+            { id: 'delivery-setup', t: 'Entrega a domicilio por sucursal', b: `<p>La entrega se activa <b>por sucursal</b>: cada ubicación decide si entrega, su tarifa y su pedido mínimo.</p>
+                <ol><li>Ve a <b>Sucursales</b> y edita una ubicación.</li>
+                <li>Activa <b>Entrega a domicilio</b> y define tarifa (ej. 35) y pedido mínimo (ej. 200), en tu moneda.</li>
+                <li>Guarda. En la tienda, la sucursal muestra «Delivery: tarifa · mín.» y el cliente puede elegir entrega con su dirección.</li></ol>
+                <p>El servidor exige la dirección completa y el mínimo de la sucursal antes de aceptar el pedido; la tarifa se suma al total y se muestra desglosada en el checkout y en el pedido del panel. Si una sucursal no tiene entrega, el checkout pasa automáticamente a recogida en tienda.</p>` }
+        ]},
+        { id: 'pagos', ic: 'fa-credit-card', name: 'Pagos', sub: 'Cobra directo a tu cuenta', items: [
+            { id: 'pay-overview', t: "¿Qué métodos están disponibles?", b: `<p>Ajustes → Pagos muestra si cada proveedor está listo y qué falta. El checkout habilita únicamente métodos disponibles para la tienda y moneda.</p><ul><li><b>PayPal, Stripe y Mercado Pago integrados:</b> el servidor calcula el total y verifica el pago con el proveedor.</li><li><b>Efectivo y enlaces manuales existentes:</b> registran un pedido con pago pendiente; el propietario confirma el dinero recibido.</li></ul><p>Las conexiones de prueba no habilitan cobros reales. Métodos y comisiones del proveedor dependen de la cuenta y el país. Mercado Pago integrado requiere una cuenta de México y precios MXN.</p>` },
+            { id: 'pay-paypal', t: "Conectar PayPal integrado", b: `<ol><li>En Ajustes → Pagos → PayPal introduce ID de comercio, Client ID, Client Secret y Webhook ID de la misma cuenta y entorno.</li><li>Elige Sandbox para pruebas o Live para producción y guarda mediante el formulario seguro del panel.</li><li>Completa la verificación de pagos de prueba y webhooks con la administración del servicio.</li></ol><p>Un Client ID por sí solo no habilita cobros. Espera el estado listo. No pegues secretos en archivos públicos ni los envíes por chat. Volver del checkout no confirma el pago; debe verificarlo el servidor.</p>` },
+            { id: 'pay-paypalme', t: "PayPal.me y enlaces manuales", b: `<p>Si tu tienda ya tiene un enlace manual configurado, puede aparecer como pago pendiente de confirmación. El panel actual prioriza conexiones integradas.</p><p>PayPal.me incorpora el total cuando su moneda coincide con la del pedido. Verifica destinatario, moneda e importe. Los enlaces fijos pueden tener otro importe y no se ajustan automáticamente al carrito. Confirma el cobro en el panel solo después de recibir el importe correcto.</p>` },
+            { id: 'pay-stripe', t: "Conectar Stripe", b: `<ol><li>En Ajustes → Pagos pulsa Conectar Stripe.</li><li>Completa el alta o revisión de tu cuenta en Stripe y vuelve al panel.</li><li>Revisa el estado. La administración del servicio debe completar la configuración y verificación antes de activar cobros.</li></ol><p>El checkout integrado usa el total del pedido. Los métodos disponibles dependen del proveedor y de tu cuenta. Un Payment Link manual existente permanece pendiente hasta que confirmes el importe recibido.</p>` },
+            { id: 'pay-mp', t: "Conectar Mercado Pago", b: `<ol><li>En Ajustes → Pagos pulsa Conectar Mercado Pago y autoriza la cuenta de tu negocio en el proveedor.</li><li>Vuelve al panel y revisa el estado; si falta configuración o verificación de la plataforma, contacta con la administración del servicio.</li><li>Usa una cuenta de México y precios MXN para la integración actual.</li></ol><p>El servidor verifica vendedor, importe, moneda y estado. Un pago en procesamiento todavía no está cobrado. Las formas de pago dependen de lo que ofrezca el proveedor para esa operación.</p>` }
+        ]},
+        { id: 'pedidos', ic: 'fa-bell', name: 'Pedidos', sub: 'Recibir, preparar y entregar', items: [
+            { id: 'orders-flow', t: 'Cómo llegan y se manejan los pedidos', b: `<p>El panel (app.pizzago.online) muestra cada pedido en vivo y suena al entrar. Los estados:</p>
+                <ul><li><b>Recibido</b> → bótalo a <b>Preparando</b> al meterlo al horno.</li>
+                <li><b>Listo</b> → el cliente lo ve en su celular al instante.</li>
+                <li><b>Entregado</b> al recogerlo. <b>Cancelado</b> si no procede.</li></ul>
+                <p>En cada pedido tienes el botón <b>Notificar por WhatsApp</b> para avisar al cliente con un toque.</p>` },
+            { id: 'orders-payment', t: "Confirmar un pago recibido", b: `<p>PayPal, Stripe y Mercado Pago integrados se confirman mediante verificación del proveedor.</p><p>Para efectivo o enlaces manuales, comprueba el importe recibido y pulsa <b>Confirmar pago recibido</b> en el pedido. El servidor valida y registra la confirmación. «Pedido recibido» no significa «pagado»; los reportes distinguen pagos pendientes y confirmados.</p>` }
+        ]},
+        { id: 'ia', ic: 'fa-robot', name: 'Agente IA', sub: 'Pedidos por chat y Telegram', items: [
+            { id: 'ai-web', t: 'Agente de chat en tu tienda', b: `<p>El agente conversa con tus clientes, les ayuda a armar el pedido y pide nombre y teléfono antes de cerrar. Solo vende lo que está en tu menú — nunca inventa productos.</p>
+                <ol><li>En el panel: <b>Agente IA</b>.</li>
+                <li>Actívalo, ponle nombre y elige personalidad (amigable, profesional, divertido).</li>
+                <li>Escribe el mensaje de bienvenida. Prueba el chat ahí mismo.</li></ol>
+                <p>Cuando un cliente confirma, el chat queda marcado «¡quiere ordenar!» y con un clic lo conviertes en pedido real.</p>` },
+            { id: 'ai-telegram', t: 'Pedidos por Telegram', b: `<ol><li>Crea tu bot con <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> en Telegram (/newbot) y copia el token.</li>
+                <li>En el panel: <b>Agente IA → Telegram</b> → Conectar, pega el token.</li>
+                <li>Comparte el enlace de tu bot en tus redes: tus clientes piden por chat igual que en la tienda.</li></ol>
+                <p>Los pedidos de Telegram llegan al mismo panel, etiquetados por canal.</p>` }
+        ]},
+        { id: 'planes', ic: 'fa-key', name: 'Planes y licencias', sub: 'Pagar, activar y renovar', items: [
+            { id: 'plans-pay', t: "Pagar y activar mi plan", b: `<ol><li>Abre Precios o Ajustes → Suscripción. Elige un plan y moneda disponibles y revisa el precio del checkout.</li><li>Selecciona un proveedor habilitado. Una conexión pendiente de configuración o verificación no permite pagar.</li><li>Al volver, espera la verificación. El código aparece cuando el servidor confirma la compra.</li><li>En el panel usa el código en Activar plan con tu cuenta verificada.</li></ol><p>Si cierras la página, vuelve con la misma cuenta y navegador para recuperar el intento guardado. Conserva el recibo y no pagues otra vez mientras se procesa.</p>` },
+            { id: 'plans-redeem', t: "Activar un código recibido", b: `<ol><li>Entra con la cuenta verificada de la tienda autorizada.</li><li>En Ajustes → Suscripción pega el código PG-… y pulsa Activar plan.</li></ol><p>El servidor comprueba disponibilidad y cuenta autorizada; un código vinculado a otra cuenta no puede transferirse desde el navegador. Los 30 o 365 días se suman al período activo restante, o comienzan al activar si ya venció. Reintentar el mismo código activado no añade días otra vez.</p>` },
+            { id: 'plans-expiry', t: "¿Qué pasa cuando termina mi plan?", b: `<p>La tienda deja de aceptar nuevos pedidos al vencer el acceso. Renovar no borra tu menú, pedidos ni ajustes. Revisa el estado en Ajustes → Suscripción y renueva con un método habilitado o código válido.</p><p>La compra de código fuente es una oferta distinta: la descarga se entrega tras verificar la compra; alojamiento y proveedores externos requieren configuración propia.</p>` }
+        ]},
+        { id: 'soporte', ic: 'fa-screwdriver-wrench', name: 'Solución de problemas', sub: 'Cuando algo no sale', items: [
+            { id: 'tr-store-closed', t: 'Mi tienda dice «no está recibiendo pedidos»', b: `<ul><li>Revisa que tu plan esté activo (Ajustes → Suscripción). Si venció, renueva y vuelve al aire.</li>
+                <li>Revisa en Sucursales que tengas al menos una sucursal activa.</li>
+                <li>Si tu estado es «suspendido», escríbenos — normalmente es por datos de pago pendientes.</li></ul>` },
+            { id: 'tr-orders', t: 'No me llegan pedidos al panel', b: `<ul><li>Confirma que estás en el panel de TU tienda (si manejas varias, revisa el selector).</li>
+                <li>Pide una prueba tú mismo desde la tienda pública y mira el panel.</li>
+                <li>Revisa que el navegador no esté en segundo plano cerrado: el panel necesita una pestaña abierta para sonar.</li></ul>` },
+            { id: 'tr-payment-pending', t: "El pago sigue pendiente", b: `<p>En efectivo o enlaces manuales, confirma en el panel después de comprobar el dinero recibido. En PayPal, Stripe y Mercado Pago integrados, vuelve al checkout para consultar el estado verificado por el servidor. Una redirección de regreso no prueba el cobro. Si la discrepancia continúa, contacta con soporte con la referencia de la transacción, sin volver a pagar.</p>` },
+            { id: 'tr-no-code', t: "Pagué mi plan y no veo el código", b: `<ol><li>Busca el recibo y la referencia en el correo o historial del proveedor utilizado; comprueba importe, moneda y estado.</li><li>Vuelve a la compra con la misma cuenta y navegador para recuperar el intento.</li><li>Si no se resuelve, escribe a agent@pizzago.online con la referencia y el correo de tu cuenta.</li></ol><p>El código se emite después de verificar el pago. No envíes contraseñas, secretos ni datos completos de tarjetas, ni repitas el pago mientras se investiga.</p>` }
+        ]}
+        ]
+    },
+
+    en: {
+        ui: {
+            title: 'How can we <em>help</em>?', sub: 'Step-by-step guides to sell more with less effort.',
+            searchPh: 'Search: payments, PayPal, menu, license…', noResults: 'Nothing for “{q}”. Try another word or contact us.',
+            contactT: 'Didn\'t find what you were looking for?', contactP: 'Write to us — we reply the same day.',
+            foot: 'PizzaGo Help Center'
+        },
+        cats: [
+        { id: 'empezar', ic: 'fa-rocket', name: 'Getting started', sub: 'From zero to first sale', items: [
+            { id: 'quickstart', t: "Quick start: set up your store", b: `<p>The trial lasts 30 days without a card.</p><ol><li>Open <a href="https://app.pizzago.online" target="_blank" rel="noopener">app.pizzago.online</a>. Create an email/password account or use an enabled provider; Gmail is not required.</li><li>Verify your email before completing onboarding. Open the emailed link and refresh your session.</li><li>In Settings, configure name, WhatsApp, address, hours and currency; add your menu and branches.</li><li>In Settings → Payments, check which methods are ready before sharing your store link.</li></ol><p>Google, Facebook and Microsoft depend on service configuration. Disabled buttons cannot start sign-in.</p>` },
+            { id: 'brand', t: 'Make it yours (white-label)', b: `<p>Name, logo, colors and currency live in <code>config.js</code> — the single file you edit to rebrand everything.</p>
+                <ul><li><b>name</b>: your brand's commercial name.</li>
+                <li><b>logo</b>: path or URL to a square logo (~512px).</li>
+                <li><b>colors</b>: primary and accent colors (hex).</li>
+                <li><b>currency</b>: code, symbol and symbol position.</li></ul>
+                <p>The storefront, admin panel and landing page pick up every change automatically. Code License owners: this file is your per-client branding kit.</p>` }
+        ]},
+        { id: 'menu', ic: 'fa-pizza-slice', name: 'Menu & store', sub: 'Products, prices, branches', items: [
+            { id: 'menu-build', t: 'Build your menu', b: `<p>In the <b>Menu</b> view you create categories and products. Each product supports:</p>
+                <ul><li><b>Sizes</b> with their own price (e.g. Small $199, Large $313).</li>
+                <li><b>Option groups</b> (crust, extras) with optional surcharges.</li>
+                <li><b>English names/descriptions</b> for the bilingual storefront (and Portuguese).</li>
+                <li><b>Badges</b> (Popular, New, Deal, Spicy, Veggie) and images.</li></ul>
+                <p>Save and the public store updates within seconds. Use the “available” switch to hide an item without deleting it.</p>` },
+            { id: 'branches', t: 'Branches and hours', b: `<p>Each branch has its address, hours and WhatsApp. Customers pick where to pick up and orders arrive tagged for that branch.</p>
+                <ol><li>Go to <b>Branches</b> in the panel.</li>
+                <li>Add one per physical location.</li>
+                <li>Mark the active one. You can pause orders for a single branch.</li></ol>
+                <p>Single location? Keep one active branch and you're done.</p>` }
+        ]},
+        { id: 'promos', ic: 'fa-ticket', name: 'Promos & delivery', sub: 'Coupons and home delivery', items: [
+            { id: 'coupons', t: 'Create discount coupons', b: `<p>In <b>Settings → Discount coupons</b> you create codes your customers type at checkout. The discount is calculated and validated on the server when the order is quoted — the price never comes from the browser.</p>
+                <ol><li>Select <b>New coupon</b> and enter the code (letters/numbers, up to 40 characters, e.g. PIZZA10).</li>
+                <li>Pick the type: <b>percentage</b> (1 to 90%) or <b>fixed amount</b> in your currency.</li>
+                <li>Optional: purchase minimum, expiration date, maximum uses and “one use per customer”.</li>
+                <li>Share the code. The customer types it at checkout and sees the discount in their total.</li></ol>
+                <p>The <b>Active</b> switch pauses a coupon without deleting it. The usage counter is server-side: each confirmed order is recorded automatically. Previous orders keep their discount even if you later delete the coupon.</p>` },
+            { id: 'delivery-setup', t: 'Home delivery per branch', b: `<p>Delivery is enabled <b>per branch</b>: each location decides whether it delivers, its fee and its minimum order.</p>
+                <ol><li>Go to <b>Branches</b> and edit a location.</li>
+                <li>Turn on <b>Home delivery</b> and set the fee (e.g. 35) and minimum (e.g. 200), in your currency.</li>
+                <li>Save. The storefront shows “Delivery: fee · min.” for that branch and customers can choose delivery with their address.</li></ol>
+                <p>The server enforces the complete address and the branch minimum before accepting the order; the fee is added to the total and shown broken out at checkout and in the panel order. If a branch has no delivery, checkout automatically switches to store pickup.</p>` }
+        ]},
+        { id: 'pagos', ic: 'fa-credit-card', name: 'Payments', sub: 'Get paid straight to your account', items: [
+            { id: 'pay-overview', t: "Which methods are available?", b: `<p>Settings → Payments shows provider readiness and missing requirements. Checkout enables only methods available for the store and currency.</p><ul><li><b>Integrated PayPal, Stripe and Mercado Pago:</b> the server calculates the total and verifies payment with the provider.</li><li><b>Cash and existing manual links:</b> create an order with payment pending; the owner confirms receipt.</li></ul><p>Test connections do not enable real charges. Provider methods and fees depend on the account and country. Integrated Mercado Pago requires a Mexico account and MXN prices.</p>` },
+            { id: 'pay-paypal', t: "Connect integrated PayPal", b: `<ol><li>In Settings → Payments → PayPal enter merchant ID, Client ID, Client Secret and Webhook ID from the same account and environment.</li><li>Select Sandbox for testing or Live for production and save through the secure panel form.</li><li>Complete test-payment and webhook verification with the service administrator.</li></ol><p>A Client ID alone does not enable charges. Wait for ready status. Do not put secrets in public files or send them through chat. Returning from checkout does not confirm payment; the server must verify it.</p>` },
+            { id: 'pay-paypalme', t: "PayPal.me and manual links", b: `<p>An existing manual link may appear as payment awaiting confirmation. The current panel prioritizes integrated connections.</p><p>PayPal.me includes the total when its currency matches the order. Check recipient, currency and amount. Fixed links can have a different amount and do not automatically adjust to the cart. Confirm receipt in the panel only after receiving the correct amount.</p>` },
+            { id: 'pay-stripe', t: "Connect Stripe", b: `<ol><li>In Settings → Payments select Connect Stripe.</li><li>Complete account onboarding or review at Stripe and return to the panel.</li><li>Check status. The service administrator must complete configuration and verification before charges are activated.</li></ol><p>Integrated checkout uses the order total. Available methods depend on the provider and account. An existing manual Payment Link stays pending until you confirm the amount received.</p>` },
+            { id: 'pay-mp', t: "Connect Mercado Pago", b: `<ol><li>In Settings → Payments select Connect Mercado Pago and authorize your business account at the provider.</li><li>Return and check status; contact the service administrator if platform configuration or verification is missing.</li><li>Use a Mexico account and MXN prices for the current integration.</li></ol><p>The server verifies seller, amount, currency and status. A processing payment is not yet collected. Payment methods depend on what the provider offers for that transaction.</p>` }
+        ]},
+        { id: 'pedidos', ic: 'fa-bell', name: 'Orders', sub: 'Receive, prepare, deliver', items: [
+            { id: 'orders-flow', t: 'How orders arrive and are managed', b: `<p>The panel (app.pizzago.online) shows every order live and plays a sound on new ones. Statuses:</p>
+                <ul><li><b>Received</b> → move to <b>Preparing</b> when it hits the oven.</li>
+                <li><b>Ready</b> → the customer sees it on their phone instantly.</li>
+                <li><b>Delivered</b> on pickup. <b>Cancelled</b> if it doesn't go through.</li></ul>
+                <p>Every order has a <b>Notify via WhatsApp</b> button to ping the customer in one tap.</p>` },
+            { id: 'orders-payment', t: "Confirm a received payment", b: `<p>Integrated PayPal, Stripe and Mercado Pago confirm through provider verification.</p><p>For cash or manual links, check the amount received and select <b>Confirm payment received</b> in the order. The server validates and records confirmation. “Order received” does not mean “paid”; reports distinguish pending and confirmed payments.</p>` }
+        ]},
+        { id: 'ia', ic: 'fa-robot', name: 'AI agent', sub: 'Chat and Telegram ordering', items: [
+            { id: 'ai-web', t: 'Chat agent on your storefront', b: `<p>The agent chats with customers, helps them build the order and asks for name and phone before closing. It only sells what's on your menu — it never invents items.</p>
+                <ol><li>Panel → <b>AI Agent</b>.</li>
+                <li>Enable it, give it a name and pick a persona (friendly, professional, funny).</li>
+                <li>Write the welcome message. Test the chat right there.</li></ol>
+                <p>When a customer confirms, the chat is flagged “wants to order!” and you convert it into a real order with one click.</p>` },
+            { id: 'ai-telegram', t: 'Telegram ordering', b: `<ol><li>Create your bot with <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> on Telegram (/newbot) and copy the token.</li>
+                <li>Panel: <b>AI Agent → Telegram</b> → Connect, paste the token.</li>
+                <li>Share your bot link on socials — customers order by chat just like on the storefront.</li></ol>
+                <p>Telegram orders arrive in the same panel, tagged by channel.</p>` }
+        ]},
+        { id: 'planes', ic: 'fa-key', name: 'Plans & licenses', sub: 'Pay, activate, renew', items: [
+            { id: 'plans-pay', t: "Pay for and activate my plan", b: `<ol><li>Open Pricing or Settings → Subscription. Select an available plan and currency and check the checkout price.</li><li>Select an enabled provider. A connection awaiting configuration or verification cannot accept payment.</li><li>On return, wait for verification. The code appears after the server confirms the purchase.</li><li>In the panel use the code with Activate plan from your verified account.</li></ol><p>If you close the page, return with the same account and browser to recover the saved attempt. Keep the receipt and do not pay again while processing continues.</p>` },
+            { id: 'plans-redeem', t: "Activate a received code", b: `<ol><li>Sign in with the verified account for the authorized store.</li><li>In Settings → Subscription paste the PG-… code and select Activate plan.</li></ol><p>The server checks availability and account ownership; a code bound to another account cannot be transferred through the browser. The 30 or 365 days extend the remaining active period, or start at activation if expired. Retrying the same activated code does not add the days again.</p>` },
+            { id: 'plans-expiry', t: "What happens when my plan expires?", b: `<p>The store stops accepting new orders when access expires. Renewal does not erase your menu, orders or settings. Check Settings → Subscription and renew through an enabled method or valid code.</p><p>Source-code purchase is a separate offer: download is delivered after purchase verification; hosting and external providers require their own configuration.</p>` }
+        ]},
+        { id: 'soporte', ic: 'fa-screwdriver-wrench', name: 'Troubleshooting', sub: 'When something looks off', items: [
+            { id: 'tr-store-closed', t: 'My store says it is “not accepting orders”', b: `<ul><li>Check your plan is active (Settings → Subscription). If it expired, renew and you're live again.</li>
+                <li>Check Branches: you need at least one active branch.</li>
+                <li>If your status is “suspended”, write to us — it's usually a pending billing matter.</li></ul>` },
+            { id: 'tr-orders', t: 'Orders are not reaching my panel', b: `<ul><li>Make sure you're in YOUR store's panel (with several stores, check the selector).</li>
+                <li>Place a test order yourself from the public store and watch the panel.</li>
+                <li>The panel needs an open browser tab to play sounds and update live.</li></ul>` },
+            { id: 'tr-payment-pending', t: "Payment is still pending", b: `<p>For cash or manual links, confirm in the panel after checking the money received. For integrated PayPal, Stripe and Mercado Pago, return to checkout for the server-verified status. A return redirect does not prove collection. If the discrepancy persists, contact support with the transaction reference without paying again.</p>` },
+            { id: 'tr-no-code', t: "I paid for my plan but cannot see the code", b: `<ol><li>Find the receipt and reference in the email or history of the provider used; check amount, currency and status.</li><li>Return to the purchase with the same account and browser to recover the attempt.</li><li>If unresolved, email agent@pizzago.online with the reference and your account email.</li></ol><p>The code is issued after payment verification. Do not send passwords, secrets or full card details, or repeat the payment while it is investigated.</p>` }
+        ]}
+        ]
+    },
+
+    pt: {
+        ui: {
+            title: 'Como podemos <em>ajudar</em>?', sub: 'Guias passo a passo para vender mais com menos esforço.',
+            searchPh: 'Buscar: pagamentos, PayPal, menu, licença…', noResults: 'Nada para “{q}”. Tente outra palavra ou fale conosco.',
+            contactT: 'Não encontrou o que procurava?', contactP: 'Escreva para nós — respondemos no mesmo dia.',
+            foot: 'Central de ajuda PizzaGo'
+        },
+        cats: [
+        { id: 'empezar', ic: 'fa-rocket', name: 'Primeiros passos', sub: 'Do zero à primeira venda', items: [
+            { id: 'quickstart', t: "Início rápido: configure sua loja", b: `<p>O teste dura 30 dias, sem cartão.</p><ol><li>Acesse <a href="https://app.pizzago.online" target="_blank" rel="noopener">app.pizzago.online</a>. Crie uma conta com e-mail e senha ou use um provedor habilitado; Gmail não é necessário.</li><li>Verifique o e-mail antes de concluir o cadastro. Abra o link recebido e atualize a sessão.</li><li>Em Ajustes configure nome, WhatsApp, endereço, horário e moeda; adicione menu e filiais.</li><li>Em Ajustes → Pagamentos confira quais métodos estão prontos antes de compartilhar o link da loja.</li></ol><p>Google, Facebook e Microsoft dependem da configuração do serviço. Botões desabilitados não iniciam o acesso.</p>` },
+            { id: 'brand', t: 'Coloque a sua marca (white-label)', b: `<p>Nome, logo, cores e moeda vivem no <code>config.js</code> — o único arquivo que você edita para personalizar tudo.</p>
+                <ul><li><b>name</b>: o nome comercial da sua pizzaria.</li>
+                <li><b>logo</b>: caminho ou URL do logo (quadrado, ~512px).</li>
+                <li><b>colors</b>: cores primária e de destaque em hexadecimal.</li>
+                <li><b>currency</b>: código, símbolo e posição do símbolo.</li></ul>
+                <p>Loja, painel e página de vendas absorvem as mudanças automaticamente. Com a Licença de Código, esse arquivo é o kit de marca para cada cliente.</p>` }
+        ]},
+        { id: 'menu', ic: 'fa-pizza-slice', name: 'Menu e loja', sub: 'Produtos, preços e filiais', items: [
+            { id: 'menu-build', t: 'Monte seu menu', b: `<p>No <b>Menu</b> do painel você cria categorias e produtos. Cada produto aceita:</p>
+                <ul><li><b>Tamanhos</b> com preço próprio (ex.: Pequena $199, Grande $313).</li>
+                <li><b>Grupos de opções</b> (massa, extras) com acréscimos opcionais.</li>
+                <li><b>Nome e descrição em inglês</b> para a loja bilíngue (e português).</li>
+                <li><b>Etiqueta</b> (Popular, Novo, Oferta, Picante, Veggie) e imagem.</li></ul>
+                <p>Salvou, a loja pública atualiza em segundos. Use o interruptor “disponível” para esconder um item sem apagar.</p>` },
+            { id: 'branches', t: 'Filiais e horários', b: `<p>Cada filial tem endereço, horário e WhatsApp. O cliente escolhe onde retirar e o pedido chega etiquetado para aquela filial.</p>
+                <ol><li>Vá em <b>Filiais</b> no painel.</li>
+                <li>Adicione uma por endereço físico.</li>
+                <li>Marque qual está ativa. Dá para pausar pedidos de uma filial só.</li></ol>
+                <p>Tem um endereço só? Deixe uma filial ativa e pronto.</p>` }
+        ]},
+        { id: 'promos', ic: 'fa-ticket', name: 'Promos e entrega', sub: 'Cupons e entrega a domicílio', items: [
+            { id: 'coupons', t: 'Crie cupons de desconto', b: `<p>Em <b>Ajustes → Cupons de desconto</b> você cria códigos que seus clientes digitam ao pagar. O desconto é calculado e validado no servidor quando o pedido é cotado — o preço nunca vem do navegador.</p>
+                <ol><li>Toque em <b>Novo cupom</b> e digite o código (letras/números, até 40 caracteres, ex.: PIZZA10).</li>
+                <li>Escolha o tipo: <b>porcentagem</b> (entre 1 e 90%) ou <b>valor fixo</b> na sua moeda.</li>
+                <li>Opcional: mínimo de compra, data de validade, usos máximos e “um uso por cliente”.</li>
+                <li>Compartilhe o código. O cliente digita no checkout e vê o desconto no total.</li></ol>
+                <p>Com o interruptor <b>Ativo</b> você pausa um cupom sem apagar. O contador de usos fica no servidor: cada pedido confirmado é registrado automaticamente. Pedidos anteriores mantêm o desconto mesmo se você excluir o cupom depois.</p>` },
+            { id: 'delivery-setup', t: 'Entrega a domicílio por filial', b: `<p>A entrega é ativada <b>por filial</b>: cada endereço decide se entrega, sua taxa e seu pedido mínimo.</p>
+                <ol><li>Vá em <b>Filiais</b> e edite um endereço.</li>
+                <li>Ative <b>Entrega a domicílio</b> e defina a taxa (ex.: 35) e o mínimo (ex.: 200), na sua moeda.</li>
+                <li>Salve. Na loja, a filial mostra “Entrega: taxa · mín.” e o cliente pode escolher entrega com o endereço dele.</li></ol>
+                <p>O servidor exige o endereço completo e o mínimo da filial antes de aceitar o pedido; a taxa entra no total e aparece destacada no checkout e no pedido do painel. Se uma filial não tem entrega, o checkout muda automaticamente para retirada na loja.</p>` }
+        ]},
+        { id: 'pagos', ic: 'fa-credit-card', name: 'Pagamentos', sub: 'Receba direto na sua conta', items: [
+            { id: 'pay-overview', t: "Quais métodos estão disponíveis?", b: `<p>Ajustes → Pagamentos mostra se cada provedor está pronto e o que falta. O checkout habilita apenas métodos disponíveis para a loja e moeda.</p><ul><li><b>PayPal, Stripe e Mercado Pago integrados:</b> o servidor calcula o total e verifica o pagamento com o provedor.</li><li><b>Dinheiro e links manuais existentes:</b> registram um pedido com pagamento pendente; o proprietário confirma o recebimento.</li></ul><p>Conexões de teste não habilitam cobranças reais. Métodos e tarifas do provedor dependem da conta e país. O Mercado Pago integrado exige uma conta do México e preços em MXN.</p>` },
+            { id: 'pay-paypal', t: "Conectar PayPal integrado", b: `<ol><li>Em Ajustes → Pagamentos → PayPal informe ID do comerciante, Client ID, Client Secret e Webhook ID da mesma conta e ambiente.</li><li>Escolha Sandbox para testes ou Live para produção e salve pelo formulário seguro do painel.</li><li>Conclua a verificação de pagamentos de teste e webhooks com a administração do serviço.</li></ol><p>O Client ID sozinho não habilita cobranças. Aguarde o estado pronto. Não coloque segredos em arquivos públicos nem os envie pelo chat. Retornar do checkout não confirma o pagamento; o servidor precisa verificá-lo.</p>` },
+            { id: 'pay-paypalme', t: "PayPal.me e links manuais", b: `<p>Um link manual já configurado pode aparecer como pagamento aguardando confirmação. O painel atual prioriza conexões integradas.</p><p>O PayPal.me inclui o total quando sua moeda coincide com a do pedido. Confira destinatário, moeda e valor. Links fixos podem ter outro valor e não se ajustam automaticamente ao carrinho. Confirme no painel somente após receber o valor correto.</p>` },
+            { id: 'pay-stripe', t: "Conectar Stripe", b: `<ol><li>Em Ajustes → Pagamentos selecione Conectar Stripe.</li><li>Conclua o cadastro ou revisão da conta no Stripe e volte ao painel.</li><li>Confira o estado. A administração do serviço precisa concluir a configuração e verificação antes de ativar cobranças.</li></ol><p>O checkout integrado usa o total do pedido. Os métodos disponíveis dependem do provedor e conta. Um Payment Link manual existente permanece pendente até você confirmar o valor recebido.</p>` },
+            { id: 'pay-mp', t: "Conectar Mercado Pago", b: `<ol><li>Em Ajustes → Pagamentos selecione Conectar Mercado Pago e autorize a conta do negócio no provedor.</li><li>Volte e confira o estado; fale com a administração do serviço se faltar configuração ou verificação da plataforma.</li><li>Use uma conta do México e preços MXN para a integração atual.</li></ol><p>O servidor verifica vendedor, valor, moeda e estado. Um pagamento em processamento ainda não foi recebido. As formas de pagamento dependem do que o provedor oferece nessa operação.</p>` }
+        ]},
+        { id: 'pedidos', ic: 'fa-bell', name: 'Pedidos', sub: 'Receber, preparar, entregar', items: [
+            { id: 'orders-flow', t: 'Como os pedidos chegam e são gerenciados', b: `<p>O painel (app.pizzago.online) mostra cada pedido em tempo real e toca um sino ao entrar. Status:</p>
+                <ul><li><b>Recebido</b> → mude para <b>Preparando</b> ao colocar no forno.</li>
+                <li><b>Pronto</b> → o cliente vê na hora no celular.</li>
+                <li><b>Entregue</b> na retirada. <b>Cancelado</b> se não seguir.</li></ul>
+                <p>Cada pedido tem o botão <b>Notificar por WhatsApp</b> para avisar o cliente com um toque.</p>` },
+            { id: 'orders-payment', t: "Confirmar um pagamento recebido", b: `<p>PayPal, Stripe e Mercado Pago integrados são confirmados pela verificação do provedor.</p><p>Para dinheiro ou links manuais, confira o valor recebido e selecione <b>Confirmar pagamento recebido</b> no pedido. O servidor valida e registra a confirmação. “Pedido recebido” não significa “pago”; os relatórios distinguem pagamentos pendentes e confirmados.</p>` }
+        ]},
+        { id: 'ia', ic: 'fa-robot', name: 'Agente IA', sub: 'Pedidos por chat e Telegram', items: [
+            { id: 'ai-web', t: 'Agente de chat na sua loja', b: `<p>O agente conversa com seus clientes, ajuda a montar o pedido e pede nome e telefone antes de fechar. Vende apenas o que está no menu — nunca inventa produtos.</p>
+                <ol><li>Painel: <b>Agente IA</b>.</li>
+                <li>Ative, dê um nome e escolha a personalidade (amigável, profissional, divertido).</li>
+                <li>Escreva a mensagem de boas-vindas. Teste o chat ali mesmo.</li></ol>
+                <p>Quando o cliente confirma, o chat fica marcado “quer pedir!” e com um clique você transforma em pedido real.</p>` },
+            { id: 'ai-telegram', t: 'Pedidos por Telegram', b: `<ol><li>Crie seu bot com o <a href="https://t.me/BotFather" target="_blank" rel="noopener">@BotFather</a> no Telegram (/newbot) e copie o token.</li>
+                <li>Painel: <b>Agente IA → Telegram</b> → Conectar, cole o token.</li>
+                <li>Compartilhe o link do bot nas redes: seus clientes pedem por chat como na loja.</li></ol>
+                <p>Pedidos do Telegram chegam no mesmo painel, etiquetados por canal.</p>` }
+        ]},
+        { id: 'planes', ic: 'fa-key', name: 'Planos e licenças', sub: 'Pagar, ativar, renovar', items: [
+            { id: 'plans-pay', t: "Pagar e ativar meu plano", b: `<ol><li>Abra Preços ou Ajustes → Assinatura. Escolha um plano e moeda disponíveis e confira o preço no checkout.</li><li>Selecione um provedor habilitado. Uma conexão aguardando configuração ou verificação não permite pagar.</li><li>Ao voltar, aguarde a verificação. O código aparece quando o servidor confirma a compra.</li><li>No painel use o código em Ativar plano com sua conta verificada.</li></ol><p>Se fechar a página, volte com a mesma conta e navegador para recuperar a tentativa salva. Guarde o recibo e não pague novamente enquanto estiver processando.</p>` },
+            { id: 'plans-redeem', t: "Ativar um código recebido", b: `<ol><li>Entre com a conta verificada da loja autorizada.</li><li>Em Ajustes → Assinatura cole o código PG-… e selecione Ativar plano.</li></ol><p>O servidor verifica disponibilidade e conta autorizada; um código vinculado a outra conta não pode ser transferido pelo navegador. Os 30 ou 365 dias estendem o período ativo restante, ou começam na ativação se já venceu. Repetir o mesmo código ativado não acrescenta os dias novamente.</p>` },
+            { id: 'plans-expiry', t: "O que acontece quando meu plano vence?", b: `<p>A loja deixa de aceitar novos pedidos quando o acesso vence. Renovar não apaga menu, pedidos ou ajustes. Confira Ajustes → Assinatura e renove com um método habilitado ou código válido.</p><p>A compra de código-fonte é uma oferta separada: o download é entregue após verificar a compra; hospedagem e provedores externos exigem configuração própria.</p>` }
+        ]},
+        { id: 'soporte', ic: 'fa-screwdriver-wrench', name: 'Solução de problemas', sub: 'Quando algo não sai', items: [
+            { id: 'tr-store-closed', t: 'Minha loja diz que “não está recebendo pedidos”', b: `<ul><li>Verifique se seu plano está ativo (Ajustes → Assinatura). Se venceu, renove e volte ao ar.</li>
+                <li>Em Filiais, garanta ao menos uma filial ativa.</li>
+                <li>Status “suspenso”? Fale conosco — normalmente é pendência de cobrança.</li></ul>` },
+            { id: 'tr-orders', t: 'Os pedidos não chegam no meu painel', b: `<ul><li>Confirme que está no painel da SUA loja (com várias, cheque o seletor).</li>
+                <li>Faça um pedido de teste você mesmo e observe o painel.</li>
+                <li>O painel precisa de uma aba aberta no navegador para tocar e atualizar ao vivo.</li></ul>` },
+            { id: 'tr-payment-pending', t: "O pagamento continua pendente", b: `<p>Para dinheiro ou links manuais, confirme no painel após verificar o recebimento. Para PayPal, Stripe e Mercado Pago integrados, volte ao checkout para consultar o estado verificado pelo servidor. Um redirecionamento de volta não comprova recebimento. Se a diferença persistir, fale com o suporte com a referência da transação, sem pagar novamente.</p>` },
+            { id: 'tr-no-code', t: "Paguei meu plano e não vejo o código", b: `<ol><li>Procure o recibo e referência no e-mail ou histórico do provedor utilizado; confira valor, moeda e estado.</li><li>Volte à compra com a mesma conta e navegador para recuperar a tentativa.</li><li>Se não resolver, escreva para agent@pizzago.online com a referência e o e-mail da sua conta.</li></ol><p>O código é emitido após verificar o pagamento. Não envie senhas, segredos ou dados completos de cartões, nem repita o pagamento durante a investigação.</p>` }
+        ]}
+        ]
+    }
+    };
+
+    /* ---------- render ---------- */
+    let savedLang = 'es';
+    try { savedLang = localStorage.getItem('pizzago_kb_lang') || 'es'; } catch (_) {}
+    let lang = new URLSearchParams(location.search).get('lang') || savedLang;
+    if (!KB[lang]) lang = 'es';
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    function render() {
+        const data = KB[lang];
+        document.documentElement.lang = lang;
+        try { localStorage.setItem('pizzago_kb_lang', lang); } catch (_) {}
+        document.dispatchEvent(new CustomEvent('pizzago:language', { detail: { lang } }));
+        document.title = data.ui.foot + ' · PizzaGo! System';
+        $('#kb-title').innerHTML = data.ui.title;
+        $('#kb-sub').textContent = data.ui.sub;
+        $('#kb-search').placeholder = data.ui.searchPh;
+        $('#kb-cc-t').textContent = data.ui.contactT;
+        $('#kb-cc-p').textContent = data.ui.contactP;
+        $('#kb-foot').textContent = data.ui.foot;
+        $('#kb-wa').href = 'https://wa.me/' + (typeof BRAND !== 'undefined' ? BRAND.whatsapp : '525533355687') + '?text=' +
+            encodeURIComponent(lang === 'en' ? 'Hi! I have a question about PizzaGo.' :
+                lang === 'pt' ? 'Olá! Tenho uma dúvida sobre a PizzaGo.' : '¡Hola! Tengo una duda sobre PizzaGo.');
+        document.querySelectorAll('#lang-tabs button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+
+        $('#kb-toc').innerHTML = data.cats.map(c =>
+            `<a href="#cat-${c.id}" data-cat="${c.id}"><i class="fa-solid ${c.ic}"></i>${esc(c.name)}</a>`).join('');
+
+        $('#kb-content').innerHTML = data.cats.map(c => `
+            <section class="cat" id="cat-${c.id}">
+                <div class="cat-head">
+                    <div class="ic"><i class="fa-solid ${c.ic}"></i></div>
+                    <div><h2>${esc(c.name)}</h2><small>${esc(c.sub)}</small></div>
+                </div>
+                ${c.items.map(a => `
+                <details class="art" id="art-${a.id}">
+                    <summary>${esc(a.t)}</summary>
+                    <div class="art-body">${a.b}</div>
+                </details>`).join('')}
+            </section>`).join('');
+
+        const nr = $('#kb-noresults');
+        nr.style.display = 'none';
+        applySearch();
+
+        const hash = location.hash;
+        if (hash && hash.length > 1) {
+            const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+            if (el) {
+                el.open = true;
+                setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+            }
+        }
+    }
+
+    function applySearch() {
+        const q = $('#kb-search').value.trim().toLowerCase();
+        const data = KB[lang];
+        let any = false;
+        data.cats.forEach(c => {
+            const catEl = document.getElementById('cat-' + c.id);
+            if (!catEl) return;
+            let catAny = false;
+            c.items.forEach(a => {
+                const el = document.getElementById('art-' + a.id);
+                if (!el) return;
+                const hit = !q || (a.t + ' ' + a.b.replace(/<[^>]+>/g, ' ')).toLowerCase().includes(q);
+                el.style.display = hit ? '' : 'none';
+                if (hit) { catAny = true; any = true; if (q) el.open = true; }
+            });
+            catEl.style.display = catAny ? '' : 'none';
+        });
+        const nr = $('#kb-noresults');
+        nr.textContent = data.ui.noResults.replace('{q}', q);
+        nr.style.display = any ? 'none' : 'block';
+        $('#kb-contact').style.display = q && !any ? 'none' : '';
+    }
+
+    $('#kb-search').addEventListener('input', applySearch);
+    document.querySelectorAll('#lang-tabs button').forEach(b =>
+        b.addEventListener('click', () => { lang = b.dataset.lang; render(); }));
+    render();
+    </script>
+    <script src="chat.js"></script>
+<script src="analytics.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/admin", "destination": "https://app.pizzago.online", "type": 308 }
+  ]
+}
